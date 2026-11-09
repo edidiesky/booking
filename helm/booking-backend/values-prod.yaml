@@ -1,0 +1,23 @@
+environment: production
+
+replicaCount: 3
+
+image:
+  tag: prod
+
+env:
+  APP_ENV: production
+  LOG_LEVEL: info
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+
+probes:
+  enabled: true
+  initialDelaySeconds: 20
+  periodSeconds: 10
