@@ -29,3 +29,13 @@ probes:
 env:
   APP_ENV: development
   LOG_LEVEL: debug
+
+redis:
+  enabled: false
+  architecture: standalone
+  auth:
+    enabled: true
+    password: "changeme"
+  master:
+    persistence:
+      enabled: false     

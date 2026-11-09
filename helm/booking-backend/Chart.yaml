@@ -7,3 +7,9 @@ appVersion: "1.0.0" # versioned of the actual app
 keyWords:
   - backend
   - booking
+
+dependencies:
+  - name: redis
+    version: "18.0.0"
+    repository: "https://charts.bitnami.com/bitnami"
+    condition: redis.enabled
