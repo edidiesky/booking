@@ -13,6 +13,8 @@ spec:
     metadata:
       labels:
         {{- include "booking-backend.selectorLabels" . | nindent 8 }}
+      annotations:
+        checksum/env: {{ .Values.env | toYaml | sha256sum }}
     spec:
       containers:
         - name: {{ include "booking-backend.name" . }}
@@ -51,3 +53,4 @@ spec:
       volumes:
         - name: tmp
           emptyDir: {}
+
