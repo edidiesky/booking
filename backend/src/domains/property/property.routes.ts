@@ -49,6 +49,7 @@ propertyRouter.get(
   validate(listTenantPropertiesQuerySchema, "query"),
   GetTenantPropertiesHandler,
 );
+
 propertyRouter.get(
   "/mine/stats",
   authenticate,
