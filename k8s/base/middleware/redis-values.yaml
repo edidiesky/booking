@@ -1,0 +1,23 @@
+image:
+  repository: bitnamilegacy/redis
+
+global:
+  security:
+    allowInsecureImages: true
+
+architecture: standalone
+auth:
+  enabled: true
+  password: "redispass123"
+
+master:
+  persistence:
+    enabled: true
+    storageClass: "gp2"
+    size: 8Gi
+  resources:
+    requests:
+      memory: 64Mi
+      cpu: 50m
+    limits:
+      memory: 256Mi
