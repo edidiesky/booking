@@ -16,9 +16,11 @@ spec:
     spec:
       containers:
         - name: {{ include "booking-backend.name" . }}
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          image: "{{ .Values.images.repository }}:{{ .Values.images.newTag }}"
           ports:
             - containerPort: 4000
+          envFrom:
+            {{- toYaml .Values.envFrom | nindent 12 }}
           env:
             - name: APP_ENV
               value: {{ .Values.env.APP_ENV }}
@@ -34,7 +36,7 @@ spec:
           livenessProbe:
               httpGet:
                 port: {{ .Values.service.targetPort }}
-                path: {{ .Values.probes.readinessPath }}
+                path: {{ .Values.probes.livenessProbe.path }}
               initialDelaySeconds: {{ .Values.probes.initialDelaySeconds }}
               periodSeconds: {{ .Values.probes.periodSeconds }}
           {{- end }}

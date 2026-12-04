@@ -1,0 +1,51 @@
+replicaCount: 1
+
+images:
+  repository: eddyscript/backend
+  newTag: latest
+
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "200m"
+  limits:
+    memory: "256Mi"
+    cpu: "200m"
+
+probes:
+  enabled: true
+  readinessProbe:
+    path: /api/v1/health
+    port: 4000
+    initialDelaySeconds: 10
+    periodSeconds: 10
+  livenessProbe:
+    path: /api/v1/health
+    port: 4000
+    initialDelaySeconds: 10
+    periodSeconds: 10
+
+services:
+  type: ClusterIP
+  port: 80
+  targetPort: 4000
+
+# INJECTING SECRETS (From ESO)
+envFrom:
+  - secretRef:
+      name: booking-db-secret
+  - secretRef:
+      name: redis-secret
+  - secretRef:
+      name: rabbitmq-secret
+
+env:
+  APP_ENV: production
+  LOG_LEVEL: debug
+  # Standard hostnames for K8s Services
+  REDIS_HOST: "redis-master"
+  REDIS_PORT: "6379"
+  RABBITMQ_HOST: "rabbitmq"
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: "user"
+  WEB_ORIGIN: "http://localhost:5173"
