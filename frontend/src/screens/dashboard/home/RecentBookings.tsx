@@ -71,7 +71,7 @@ export default function RecentBookings({ bookings }: Props) {
                   style={{ borderColor: "#f2f0ed" }}
                 >
                   <td
-                    className="px-5 py-3 bold"
+                    className="px-5 py-3"
                     style={{ color: "var(--color-ink)" }}
                   >
                     {b.bookingRef}

@@ -50,7 +50,7 @@ export default function DonutDistributionCard({ title, totalLabel = "Total", tot
         </ResponsiveContainer>
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
           <p className="text-[10px] uppercase tracking-widest" style={{ color: "#a3a6af" }}>{totalLabel}</p>
-          <p className="text-lg bold" style={{ color: "#17191c" }}>{totalValue}</p>
+          <p className="text-lg" style={{ color: "#17191c" }}>{totalValue}</p>
         </div>
       </div>
 

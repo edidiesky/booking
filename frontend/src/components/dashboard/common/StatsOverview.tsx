@@ -97,7 +97,7 @@ export default function StatsOverview({
             </p>
             <div className="w-full flex flex-col gap-2">
               <h4
-                className="text-2xl mt-1 bold lg:text-3xl"
+                className="text-2xl mt-1 lg:text-3xl"
                 style={{ color: "var(--color-ink)" }}
               >
                 {value}

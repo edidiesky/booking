@@ -5,7 +5,7 @@ import logger from "./logger";
 interface FontSet {
   regular: string;
   medium:  string;
-  bold:    string;
+ :    string;
 }
 
 let cachedFonts: FontSet | null = null;
@@ -20,7 +20,7 @@ export function getBase64Fonts(): FontSet {
   const fonts: Record<keyof FontSet, string> = {
     regular: path.join(assetsBase, "Cabinet-regular.ttf"),
     medium:  path.join(assetsBase, "Cabinet-medium.ttf"),
-    bold:    path.join(assetsBase, "Cabinet-bold.ttf"),
+   :    path.join(assetsBase, "Cabinet-bold.ttf"),
   };
 
   for (const [key, fontPath] of Object.entries(fonts)) {
@@ -35,7 +35,7 @@ export function getBase64Fonts(): FontSet {
   cachedFonts = {
     regular: fs.readFileSync(fonts.regular).toString("base64"),
     medium:  fs.readFileSync(fonts.medium).toString("base64"),
-    bold:    fs.readFileSync(fonts.bold).toString("base64"),
+   :    fs.readFileSync(fonts.bold).toString("base64"),
   };
 
   return cachedFonts;

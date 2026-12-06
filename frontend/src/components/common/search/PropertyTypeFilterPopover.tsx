@@ -58,7 +58,7 @@ export default function PropertyTypeFilterPopover({ selected, onApply, label = "
         <div className="absolute left-0 top-full mt-2 w-72 bg-white border rounded-2xl shadow-xl z-30 p-5" style={{ borderColor: "#e8e6e3" }}>
           <div className="flex items-start justify-between mb-1">
             <div>
-              <p className="text-xs lg:text-[13px]   lg:lg-xl bold" style={{ color: "#17191c" }}>Select Property Type</p>
+              <p className="text-xs lg:text-[13px]   lg:lg-xl" style={{ color: "#17191c" }}>Select Property Type</p>
               <p className="text-xs lg:text-[13px]   mt-0.5" style={{ color: "#a3a6af" }}>You can select multiple property types</p>
             </div>
             <button onClick={() => setOpen(false)} className="p-1 rounded-full hover:bg-[#f2f0ed]">

@@ -85,7 +85,7 @@ export default function RoleDetailPanel({ roleId }: Props) {
           </h4>
           {role.isSystem && (
             <span
-              className="text-[10px] bold px-2 py-0.5 rounded-full"
+              className="text-[10px] px-2 py-0.5 rounded-full"
               style={{ backgroundColor: "#f2f0ed", color: "#4c4c4c" }}
             >
               System role

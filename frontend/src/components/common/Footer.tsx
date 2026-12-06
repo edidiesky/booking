@@ -74,7 +74,7 @@ function BigText() {
           color: "var(--color-primary-foreground)",
           fontSize: "clamp(80px, 14vw, 220px)",
         }}
-        className="flex w-max select-none whitespace-nowrap bold leading-none will-change-transform"
+        className="flex w-max select-none whitespace-nowrap leading-none will-change-transform"
       >
         {text}
         <span aria-hidden="true">{text}</span>
@@ -182,7 +182,7 @@ function FooterSection1() {
           style={{ borderColor: "rgba(0,0,0,0.15)" }}
         >
           <p
-            className="text-2xl bold"
+            className="text-2xl"
             style={{ color: "var(--color-primary-foreground)" }}
           >
             How can we help?
@@ -280,7 +280,7 @@ function FooterSection2() {
         <div className="flex flex-col lg:flex-row justify-between gap-8">
           <div className="flex flex-col gap-1 lg:gap-3">
             <span
-              className="text-2xl lg:text-7xl bold"
+              className="text-2xl lg:text-7xl"
               style={{ color: "var(--color-ink)" }}
             >
               Bukkings

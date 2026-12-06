@@ -42,7 +42,7 @@ export default function SettingsLayout({
         <div className="flex items-center justify-between gap-3 px-5 py-5">
           <div className="flex items-center gap-3 min-w-0">
             <span
-              className="w-11 h-11 rounded-full flex items-center justify-center text-xs lg:text-lg bold shrink-0"
+              className="w-11 h-11 rounded-full flex items-center justify-center text-xs lg:text-lg shrink-0"
               style={{ backgroundColor: "var(--color-ink)", color: "var(--color-canvas)" }}
             >
               {headerName.charAt(0).toUpperCase()}
@@ -102,7 +102,7 @@ export default function SettingsLayout({
             <button onClick={() => onSelect("")} className="lg:hidden p-1 -ml-1 rounded-full hover:bg-[#f2f0ed]">
               <ChevronLeft size={18} />
             </button>
-            <h3 className="text-lg lg:text-xl bold" style={{ color: "var(--color-ink)" }}>{panelTitle}</h3>
+            <h3 className="text-lg lg:text-xl" style={{ color: "var(--color-ink)" }}>{panelTitle}</h3>
           </div>
         )}
         <div className=" px-6 py-6 w-full overflow-y-auto">

@@ -52,7 +52,7 @@ export default function RankedListCard({ title, icon, items, emptyLabel = "Nothi
               </div>
 
               {item.badge && (
-                <span className="text-[10px] bold px-2 py-1 rounded-full shrink-0" style={{ backgroundColor: item.badge.bg, color: item.badge.color }}>
+                <span className="text-[10px] px-2 py-1 rounded-full shrink-0" style={{ backgroundColor: item.badge.bg, color: item.badge.color }}>
                   {item.badge.label}
                 </span>
               )}

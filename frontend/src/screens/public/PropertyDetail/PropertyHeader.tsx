@@ -27,7 +27,7 @@ export default function PropertyHeader({ property, roomTypes }: Props) {
     <div className="w-full flex flex-col gap-4">
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
         <div className="flex flex-col gap-2 flex-1">
-          <h1 className="text-3xl md:text-3xl bold text-[#17191c]">
+          <h1 className="text-3xl md:text-3xl text-[#17191c]">
             {property.name}
             <span className="text-xs lg:text-[13px]   pt-2 text-[#777b86] font-normal flex items-center gap-3 mt-1">
               <span className="flex items-center gap-1">
@@ -40,14 +40,14 @@ export default function PropertyHeader({ property, roomTypes }: Props) {
             </span>
           </h1>
           {lowestPrice !== null && (
-            <h1 className="text-xl lg:text-3xl bold text-[#17191c]">
+            <h1 className="text-xl lg:text-3xl text-[#17191c]">
               ₦{Number(lowestPrice).toLocaleString()}
               <span className="text-xs lg:text-[13px]     font-normal text-[#777b86]"> /night</span>
             </h1>
           )}
         </div>
 
-        <span className="text-xs lg:text-[13px]   px-3 py-1 bold rounded-full capitalize self-start"
+        <span className="text-xs lg:text-[13px]   px-3 py-1 rounded-full capitalize self-start"
           style={{ backgroundColor: "var(--color-fog)"}}>
           {TYPE_LABEL[property.property_type ?? property.propertyType ?? "shortlet"]}
         </span>

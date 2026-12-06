@@ -32,7 +32,7 @@ export default function AdminEscrowTableRow({ escrow }: Props) {
       <td className="px-5 py-3 text-xs lg:text-[13px]     whitespace-nowrap" style={{ color: "var(--color-muted-stone)" }}>
         {formatDate(escrow.checkIn)} – {formatDate(escrow.checkOut)}
       </td>
-      <td className="px-5 py-3 bold text-xs lg:text-[13px]      whitespace-nowrap" style={{ color: "var(--color-ink)" }}>
+      <td className="px-5 py-3 text-xs lg:text-[13px]      whitespace-nowrap" style={{ color: "var(--color-ink)" }}>
         {formatCurrency(escrow.amountNgn)}
       </td>
       <td className="px-5 py-3 whitespace-nowrap text-xs lg:text-[13px]   " style={{ color: "var(--color-muted-stone)" }}>

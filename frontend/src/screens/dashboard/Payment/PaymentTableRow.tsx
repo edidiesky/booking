@@ -19,7 +19,7 @@ export default function PaymentTableRow({ payment, onViewDetails }: Props) {
     >
       <td className="px-5 py-3 text-xs lg:text-[13px]     whitespace-nowrap" style={{ color: "var(--color-hint-of-grey)" }}>{payment.id?.slice(0, 10)}...</td>
       <td className="px-5 py-3 text-xs lg:text-[13px]     whitespace-nowrap" style={{ color: "var(--color-muted-stone)" }}>{payment.booking_id?.slice(0, 10)}...</td>
-      <td className="px-5 py-3 bold whitespace-nowrap text-xs lg:text-[13px]   " style={{ color: "var(--color-ink)" }}>{formatCurrency(Number(payment.amount_ngn))}</td>
+      <td className="px-5 py-3 whitespace-nowrap text-xs lg:text-[13px]   " style={{ color: "var(--color-ink)" }}>{formatCurrency(Number(payment.amount_ngn))}</td>
       <td className="px-5 py-3 capitalize text-xs lg:text-[13px]   " style={{ color: "var(--color-muted-stone)" }}>{payment.gateway}</td>
       <td className="px-5 py-3"><StatusBadge status={payment.status} /></td>
       <td className="px-5 py-3 text-xs lg:text-[13px]     whitespace-nowrap" style={{ color: "var(--color-muted-stone)" }}>{formatDate(payment.created_at)}</td>

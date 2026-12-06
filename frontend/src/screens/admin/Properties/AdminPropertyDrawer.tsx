@@ -18,7 +18,7 @@ export default function AdminPropertyDrawer({ property, onClose }: Props) {
             {property.images?.[0] ? <LazyImage src={property.images[0]} alt={property.name} /> : null}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs bold text-[#17191c] truncate">{property.name}</p>
+            <p className="text-xs text-[#17191c] truncate">{property.name}</p>
             <p className="text-xs text-[#777b86]">{property.address.city}, {property.address.state}</p>
           </div>
         </div>
@@ -39,7 +39,7 @@ export default function AdminPropertyDrawer({ property, onClose }: Props) {
       </DrawerSection>
 
       <div className="border-t sticky bottom-0 left-0 bg-white border-[#e8e6e3] px-6 py-4 flex items-center justify-between">
-        <button onClick={onClose} className="text-xs text-[#777b86] bold hover:text-[#17191c]">Close</button>
+        <button onClick={onClose} className="text-xs text-[#777b86] hover:text-[#17191c]">Close</button>
       </div>
     </Drawer>
   );

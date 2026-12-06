@@ -16,7 +16,7 @@ function Field({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between">
       <span className="text-xs" style={{ color: "#a3a6af" }}>{label}</span>
-      <span className="text-xs bold" style={{ color: "#17191c" }}>{value}</span>
+      <span className="text-xs" style={{ color: "#17191c" }}>{value}</span>
     </div>
   );
 }

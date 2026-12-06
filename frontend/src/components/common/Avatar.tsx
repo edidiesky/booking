@@ -37,7 +37,7 @@ export default function Avatar({ src, email, name, size = 40, className = "" }: 
 
   return (
     <span
-      className={`rounded-full flex items-center justify-center shrink-0 bold ${className}`}
+      className={`rounded-full flex items-center justify-center shrink-0 ${className}`}
       style={{
         width: size,
         height: size,

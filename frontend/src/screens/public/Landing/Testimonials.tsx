@@ -185,21 +185,21 @@ function StandardCard({ t }: { t: Testimonial }) {
         />
         <div className="flex flex-col">
           <span
-            className="text-base lg:text-lg bold"
+            className="text-base lg:text-lg"
             style={{ color: "var(--color-ink)" }}
           >
             {t.name}
           </span>
           {t.handle ? (
             <span
-              className="text-sm lg:text-sm bold"
+              className="text-sm lg:text-sm"
               style={{ color: "var(--color-hint-of-grey)" }}
             >
               {t.handle}
             </span>
           ) : t.date ? (
             <span
-              className="text-sm lg:text-sm bold"
+              className="text-sm lg:text-sm"
               style={{ color: "var(--color-hint-of-grey)" }}
             >
               {t.date}
@@ -211,7 +211,7 @@ function StandardCard({ t }: { t: Testimonial }) {
       <div className="flex flex-col gap-2">
         {t.title && (
         <h3
-          className="text-base lg:text-lg  bold"
+          className="text-base lg:text-lg "
           style={{ color: "var(--color-ink)" }}
         >
           {t.title}
@@ -233,7 +233,7 @@ function StandardCard({ t }: { t: Testimonial }) {
 
       </div>
       <p
-        className="text-base lg:text-lg bold leading-relaxed"
+        className="text-base lg:text-lg leading-relaxed"
         style={{ color: "var(--color-muted-stone)" }}
       >
         {t.body}
@@ -251,7 +251,7 @@ function StandardCard({ t }: { t: Testimonial }) {
 //           <AvatarFallback>{t.name[0]}</AvatarFallback>
 //         </Avatar>
 //         <div className="flex items-center gap-1">
-//           <span className="text-sm bold text-white">{t.name}</span>
+//           <span className="text-sm text-white">{t.name}</span>
 //           <CheckCircle2 size={14} color="var(--color-terracotta)" fill="var(--color-terracotta)" />
 //         </div>
 //         <span className="text-xs lg:text-[13px]   ml-auto" style={{ color: "#9a9a9a" }}>{t.date}</span>

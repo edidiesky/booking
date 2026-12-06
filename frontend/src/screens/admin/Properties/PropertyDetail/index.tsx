@@ -45,12 +45,12 @@ export default function PropertyDetail() {
             Properties
           </button>
           <ChevronRight size={13} />
-          <span className="text-[#17191c] bold">{property.name}</span>
+          <span className="text-[#17191c]">{property.name}</span>
         </div>
 
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h4 className="text-xl bold text-[#17191c]">{property.name}</h4>
+            <h4 className="text-xl text-[#17191c]">{property.name}</h4>
             <p className="flex items-center gap-1.5 text-xs lg:text-[13px]     text-[#777b86] mt-1">
               {property.address.street}, {property.address.city},{" "}
               {property.address.state}
@@ -114,10 +114,10 @@ export default function PropertyDetail() {
                         <td className="px-5 py-3 text-[#4c4c4c]">
                           Max {rt.maxOccupancy} guests
                         </td>
-                        <td className={`px-5 py-3 bold ${cfg.className}`}>
+                        <td className={`px-5 py-3 ${cfg.className}`}>
                           {cfg.label}
                         </td>
-                        <td className="px-5 py-3 text-[#17191c] bold whitespace-nowrap">
+                        <td className="px-5 py-3 text-[#17191c] whitespace-nowrap">
                           {formatCurrency(Number(rt.base_price_ngn))}/mo
                         </td>
                         <td className="px-5 py-3 text-[#a3a6af]">
@@ -134,7 +134,7 @@ export default function PropertyDetail() {
           {/* Details + occupancy sidebar, matches image 2 exactly */}
           <div className="flex flex-col gap-4">
             <div className="border border-[#e8e6e3] rounded-xl p-5 flex flex-col gap-3">
-              <p className="text-xs lg:text-[13px]     uppercase text-[#a3a6af] bold">
+              <p className="text-xs lg:text-[13px]     uppercase text-[#a3a6af]">
                 Details
               </p>
               {[
@@ -147,13 +147,13 @@ export default function PropertyDetail() {
               ].map(([label, value]) => (
                 <div key={label} className="flex flex-col gap-0.5">
                   <span className="text-xs lg:text-[13px]     text-[#a3a6af]">{label}</span>
-                  <span className="text-xs lg:text-[13px]     text-[#17191c] bold">{value}</span>
+                  <span className="text-xs lg:text-[13px]     text-[#17191c]">{value}</span>
                 </div>
               ))}
             </div>
 
             <div className="border border-[#e8e6e3] rounded-xl p-5 flex flex-col gap-3">
-              <p className="text-xs lg:text-[13px]     uppercase text-[#a3a6af] bold">
+              <p className="text-xs lg:text-[13px]     uppercase text-[#a3a6af]">
                 Occupancy
               </p>
               {[
@@ -166,7 +166,7 @@ export default function PropertyDetail() {
                   className="flex items-center justify-between text-xs lg:text-[13px]   "
                 >
                   <span className="text-[#777b86]">{label}</span>
-                  <span className="text-[#17191c] bold">{value}</span>
+                  <span className="text-[#17191c]">{value}</span>
                 </div>
               ))}
             </div>

@@ -17,7 +17,7 @@ export default function PaymentTableRow({ payment, onViewDetails }: Props) {
       className="border-b last:border-0 text-[13px] hover:bg-[#fafaf9] transition-colors cursor-pointer"
       style={{ borderColor: "#f2f0ed" }}
     >
-      <td className="px-5 py-3 bold whitespace-nowrap" style={{ color: "var(--color-ink)" }}>
+      <td className="px-5 py-3 whitespace-nowrap" style={{ color: "var(--color-ink)" }}>
         {payment.bookingRef}
       </td>
       <td className="px-5 py-3 whitespace-nowrap" style={{ color: "var(--color-muted-stone)" }}>
@@ -26,7 +26,7 @@ export default function PaymentTableRow({ payment, onViewDetails }: Props) {
       <td className="px-5 py-3 whitespace-nowrap" style={{ color: "var(--color-hint-of-grey)" }}>
         {payment.tenantName}
       </td>
-      <td className="px-5 py-3 bold whitespace-nowrap" style={{ color: "var(--color-ink)" }}>
+      <td className="px-5 py-3 whitespace-nowrap" style={{ color: "var(--color-ink)" }}>
         {formatCurrency(Number(payment.amountNgn))}
       </td>
       <td className="px-5 py-3 capitalize" style={{ color: "var(--color-muted-stone)" }}>

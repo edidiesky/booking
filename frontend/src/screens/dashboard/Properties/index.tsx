@@ -127,7 +127,7 @@ export default function DashboardProperties() {
             <div className="relative">
               <button
                 onClick={() => setShowImportPicker((v) => !v)}
-                className="border border-[#e8e6e3] flex rounded-full items-center gap-2 hover:bg-[#f2f0ed] transition-colors text-[#17191c] text-xs lg:text-[13px] p-2 bold px-6"
+                className="border border-[#e8e6e3] flex rounded-full items-center gap-2 hover:bg-[#f2f0ed] transition-colors text-[#17191c] text-xs lg:text-[13px] p-2 px-6"
               >
                 Bulk Import
               </button>
@@ -207,7 +207,7 @@ export default function DashboardProperties() {
 
             <button
               onClick={handleOpenCreate}
-              className="bg-[var(--color-primary)] flex rounded-full items-center gap-2 hover:opacity-90 text-white text-xs lg:text-[13px] p-2 bold px-6"
+              className="bg-[var(--color-primary)] flex rounded-full items-center gap-2 hover:opacity-90 text-white text-xs lg:text-[13px] p-2 px-6"
             >
               Add Property
             </button>

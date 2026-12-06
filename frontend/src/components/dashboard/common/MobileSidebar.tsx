@@ -52,7 +52,7 @@ export default function MobileSidebar({ isOpen, onClose }: Props) {
             style={{ backgroundColor: "var(--color-canvas)" }}
           >
             <div className="flex items-center justify-between px-4 py-4 border-b" style={{ borderColor: "#ebebeb" }}>
-              <span className="text-lg bold" style={{ color: "var(--color-ink)" }}>
+              <span className="text-lg" style={{ color: "var(--color-ink)" }}>
                 Booking
               </span>
               <button

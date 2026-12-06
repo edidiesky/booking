@@ -19,7 +19,7 @@ export default function PropertyDescription({ property }: Props) {
 
   return (
     <div className="w-full pb-8 border-b border-[#e8e6e3] flex flex-col gap-4">
-      <h3 className="text-xl md:text-xl bold text-[#17191c]">
+      <h3 className="text-xl md:text-xl text-[#17191c]">
         Description
       </h3>
       {sanitized ? (

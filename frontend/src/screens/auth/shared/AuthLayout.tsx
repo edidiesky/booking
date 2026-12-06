@@ -19,7 +19,7 @@ function DefaultLeftPanel() {
   return (
     <div className="flex flex-col gap-4">
       <h3
-        className="text-[28px] bold  text-[#17191c]"
+        className="text-[28px]  text-[#17191c]"
         style={{ letterSpacing: "-0.5px" }}
       >
         Start selling in minutes.
@@ -102,7 +102,7 @@ export default function AuthLayout({
                 {leftContent ?? (
                   <>
                     <h3
-                      className="text-[22px] bold"
+                      className="text-[22px]"
                       style={{ color: "#17191c", letterSpacing: "-0.3px" }}
                     >
                       Create Account

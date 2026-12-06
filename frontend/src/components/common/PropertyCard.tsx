@@ -585,7 +585,7 @@ function DefaultCard({
         )}
         <div className="absolute left-3 top-3 z-10">
           <span
-            className={`rounded-full px-3 py-1 text-sm font-medium capitalize bold ${typeClass}`}
+            className={`rounded-full px-3 py-1 text-sm font-medium capitalize ${typeClass}`}
           >
             {property.property_type ?? property.propertyType}
           </span>
@@ -605,7 +605,7 @@ function DefaultCard({
       <div className="flex w-full flex-col gap-2 px-4 py-8">
         <div className="flex items-start justify-between gap-2">
           <h3
-            className="line-clamp-1 flex-1 text-lg lg:text-xl leading-snug bold"
+            className="line-clamp-1 flex-1 text-xl lg:text-2xl leading-snug"
             style={{ color: "var(--color-ink)" }}
           >
             {property.name}
@@ -613,7 +613,7 @@ function DefaultCard({
         </div>
         {price !== null && (
           <p
-            className="shrink-0 text-lg bold lg:text-2xl"
+            className="shrink-0 text-lg lg:text-2xl"
             style={{ color: "var(--color-ink)" }}
           >
             {formatCurrency(price)}
@@ -627,7 +627,7 @@ function DefaultCard({
         )}
 
         <p
-          className="flex items-center gap-1 text-sm lg:text-base bold"
+          className="flex items-center gap-1 text-sm lg:text-base"
           style={{ color: "var(--color-light-steel)" }}
         >
           <MapPin size={20} />
@@ -641,7 +641,7 @@ function DefaultCard({
                 <IoStar key={i} className="text-[14px] text-[#f5a623]" />
               ))}
             </div>
-            <span className="text-sm bold" style={{ color: "var(--color-ink)" }}>
+            <span className="text-sm" style={{ color: "var(--color-ink)" }}>
               4.7
             </span>
             <span

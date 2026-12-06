@@ -115,7 +115,7 @@ export default function AdminCustomers() {
                     onClick={() => setSelectedGuest(g)}
                     className="border-b border-[#f2f0ed] last:border-0 hover:bg-[#fafaf9] transition-colors cursor-pointer"
                   >
-                    <td className="px-5 py-3 bold" style={{ color: "#17191c" }}>
+                    <td className="px-5 py-3" style={{ color: "#17191c" }}>
                       {g.firstName} {g.lastName}
                     </td>
                     <td className="px-5 py-3" style={{ color: "#777b86" }}>

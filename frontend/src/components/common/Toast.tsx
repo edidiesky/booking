@@ -31,7 +31,7 @@ export default function CustomToast({ message, type, action }: CustomToastProps)
   return (
     <div className={`custom-toast border ${type}`}>
       <Icon />
-      <span className="toast-message bold">{message}</span>
+      <span className="toast-message">{message}</span>
       {action && (
         <button className="toast-action" onClick={action.onClick}>
           {action.label}

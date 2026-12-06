@@ -19,7 +19,7 @@ export default function StatCard({ label, value, trend, data, chartType = "spark
     <div className="flex-1 min-w-[220px] border rounded-xl p-4 flex items-center justify-between gap-4" style={{ borderColor: "#e8e6e3" }}>
       <div className="min-w-0">
         <p className="text-xs" style={{ color: "#777b86" }}>{label}</p>
-        <p className="text-xl bold mt-1 truncate" style={{ color: "#17191c" }}>{value}</p>
+        <p className="text-xl mt-1 truncate" style={{ color: "#17191c" }}>{value}</p>
         {trend && (
           <p className="text-xs lg:text-[13px]   mt-1">
             <span className="bold" style={{ color: trend.positive !== false ? "#16a34a" : "#dc2626" }}>

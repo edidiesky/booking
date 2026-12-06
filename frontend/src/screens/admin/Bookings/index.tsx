@@ -149,10 +149,10 @@ export default function DashboardBookings() {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h4 className="text-lg lg:text-xl bold  text-[#17191c]">
+            <h4 className="text-lg lg:text-xl  text-[#17191c]">
               Bookings
             </h4>
-            <p className="text-xs lg:text-[13px]   text-[#64645f] mt-1 max-w-[420px] bold">
+            <p className="text-xs lg:text-[13px]   text-[#64645f] mt-1 max-w-[420px]">
               Manage guest reservations. Click a row to view details and take
               actions.
             </p>

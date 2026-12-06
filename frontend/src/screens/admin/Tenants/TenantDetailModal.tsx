@@ -47,15 +47,15 @@ export default function TenantDetailModal({ tenantId, onClose }: Props) {
               <div className="grid grid-cols-3 gap-3">
                 <div className="border rounded-xl p-3" style={{ borderColor: "#e8e6e3" }}>
                   <p className="text-xs" style={{ color: "var(--color-hint-of-grey)" }}>Escrow held</p>
-                  <p className="text-sm bold">{formatCurrency(data.data.stats.escrow.held.amountNgn)}</p>
+                  <p className="text-sm">{formatCurrency(data.data.stats.escrow.held.amountNgn)}</p>
                 </div>
                 <div className="border rounded-xl p-3" style={{ borderColor: "#e8e6e3" }}>
                   <p className="text-xs" style={{ color: "var(--color-hint-of-grey)" }}>Released</p>
-                  <p className="text-sm bold">{formatCurrency(data.data.stats.escrow.released.amountNgn)}</p>
+                  <p className="text-sm">{formatCurrency(data.data.stats.escrow.released.amountNgn)}</p>
                 </div>
                 <div className="border rounded-xl p-3" style={{ borderColor: "#e8e6e3" }}>
                   <p className="text-xs" style={{ color: "var(--color-hint-of-grey)" }}>Volume growth</p>
-                  <p className="text-sm bold">{data.data.stats.escrow.volumeGrowthPct}%</p>
+                  <p className="text-sm">{data.data.stats.escrow.volumeGrowthPct}%</p>
                 </div>
               </div>
             </section>

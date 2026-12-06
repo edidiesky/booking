@@ -58,7 +58,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             disabled={disabled}
             ref={ref}
             className={cn(
-              "flex h-[47px] w-full bold bg-[#fafafa] rounded-xl border px-3 py-2 text-xs lg:text-[13px]   ring-offset-background",
+              "flex h-[47px] w-full bg-[#fafafa] rounded-xl border px-3 py-2 text-xs lg:text-[13px]   ring-offset-background",
               "placeholder:text-muted-foreground",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
               "disabled:cursor-not-allowed disabled:opacity-50",
@@ -75,7 +75,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           />
 
           {icon && iconPosition === "right" && !isPassword && (
-            <span className="absolute bold right-3 flex items-center text-muted-foreground pointer-events-none">
+            <span className="absolute right-3 flex items-center text-muted-foreground pointer-events-none">
               {icon}
             </span>
           )}

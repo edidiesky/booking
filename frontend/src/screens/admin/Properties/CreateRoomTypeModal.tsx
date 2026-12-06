@@ -227,7 +227,7 @@ function TagInput({ label, placeholder, tags, onChange }: TagInputProps) {
         {tags.map((tag, i) => (
           <span
             key={i}
-            className="inline-flex items-center gap-1 px-4 rounded-full bold py-1 bg-[#f2f0ed] text-xs lg:text-[13px]     text-[#17191c]"
+            className="inline-flex items-center gap-1 px-4 rounded-full py-1 bg-[#f2f0ed] text-xs lg:text-[13px]     text-[#17191c]"
           >
             {tag}
             <button

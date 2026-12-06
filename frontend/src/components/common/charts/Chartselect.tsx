@@ -53,9 +53,9 @@ export function ChartSelect({
           <SelectItem
             key={toInternal(opt.value)}
             value={toInternal(opt.value)}
-            className="text-sm font-semibold text-gray-500 bold cursor-pointer hover:bg-gray-100 hover:text-gray-700 focus:text-gray-700"
+            className="text-sm font-semibold text-gray-500 cursor-pointer hover:bg-gray-100 hover:text-gray-700 focus:text-gray-700"
           >
-            <div className="flex items-center bold gap-2 my-1">{opt.label}</div>
+            <div className="flex items-center gap-2 my-1">{opt.label}</div>
           </SelectItem>
         ))}
       </SelectContent>
