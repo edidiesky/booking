@@ -10,6 +10,78 @@ import {
   FaGooglePlay,
 } from "react-icons/fa6";
 
+import { useRef } from "react";
+import {
+  motion,
+  useAnimationFrame,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "framer-motion";
+
+const BASE_SPEED = 4; // % of the strip per second; raise it to go faster
+
+// Keeps v looping between min and max
+const wrap = (min: number, max: number, v: number) => {
+  const range = max - min;
+  return ((((v - min) % range) + range) % range) + min;
+};
+
+function BigText() {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
+
+  const baseX = useMotionValue(0);
+  const direction = useRef(-1); 
+
+  const { scrollY } = useScroll();
+  const velocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(velocity, { damping: 50, stiffness: 400 });
+  // Roughly 0 at rest, +5 at 1000px/s down, -5 at 1000px/s up
+  const velocityFactor = useTransform(smoothVelocity, [0, 1000], [0, 5], {
+    clamp: false,
+  });
+
+  // Two identical copies, so one copy = 50% of the strip
+  const x = useTransform(baseX, (v) => `${wrap(-50, 0, v)}%`);
+
+  useAnimationFrame((_, delta) => {
+    if (reduced || !inView) return;
+
+    const vf = velocityFactor.get();
+    // Scrolling up -> right. Anything else (down or idle) -> left.
+    direction.current = vf < -0.05 ? 1 : -1;
+
+    const base = direction.current * BASE_SPEED * (delta / 1000);
+    // Extra push while scrolling, in the same direction
+    baseX.set(baseX.get() + base + base * Math.abs(vf));
+  });
+
+  const text = (
+    <span className="pr-[0.4em]">Book with confidence.</span>
+  );
+
+  return (
+    <div ref={ref} className="w-full overflow-hidden py-8">
+      <motion.div
+        style={{
+          x,
+          color: "var(--color-primary-foreground)",
+          fontSize: "clamp(80px, 14vw, 220px)",
+        }}
+        className="flex w-max select-none whitespace-nowrap bold leading-none will-change-transform"
+      >
+        {text}
+        <span aria-hidden="true">{text}</span>
+      </motion.div>
+    </div>
+  );
+}
 const COLUMNS = [
   {
     title: "Solutions",
@@ -196,17 +268,7 @@ function FooterSection1() {
         </div>
       </div>
 
-      <div className="overflow-hidden w-full py-8">
-        <p
-          className="whitespace-nowrap bold leading-none select-none"
-          style={{
-            color: "var(--color-primary-foreground)",
-            fontSize: "clamp(80px, 14vw, 220px)",
-          }}
-        >
-          Book with confidence.
-        </p>
-      </div>
+      <BigText />
     </div>
   );
 }
@@ -260,7 +322,7 @@ function FooterSection2() {
         </div>
 
         <p
-          className="text-[10px] leading-relaxed"
+          className="text-sm leading-relaxed"
           style={{ color: "var(--color-light-steel)" }}
         >
           Booking Marketplace facilitates reservations between guests and
