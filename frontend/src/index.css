@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Forum&family=Karla:ital,wght@0,200..800;1,200..800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Figtree:ital,wght@0,300..900;1,300..900&family=Forum&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Karla:ital,wght@0,200..800;1,200..800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -85,22 +85,25 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: "Bricolage Grotesque", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 500;
     font-optical-sizing: auto;
-    /* line-height: 1.3;  */
     color: #171717;
+    letter-spacing: -0.04em;
+    line-height: 1.4;
   }
   h1,
   h2 {
     /* font-family: "DM Sans", sans-serif !important; */
-    font-family: "Bricolage Grotesque", sans-serif;
+    font-family: "Inter", sans-serif;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
   }
 
   h3,
   a,
   link {
-    font-family: "Bricolage Grotesque", sans-serif;
+    font-family: "Inter", sans-serif;
   }
 
   h4,
@@ -108,12 +111,12 @@
   h6,
   span,
   p {
-    font-family: "Bricolage Grotesque", sans-serif;
+    font-family: "Inter", sans-serif;
   }
 }
 
 body {
-  font-family: "Bricolage Grotesque", sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 500;
   font-optical-sizing: auto;
   color: #171717;
@@ -125,17 +128,17 @@ button:disabled {
 
 
 .family2 {
-  font-family: "Bricolage Grotesque", sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 500;
 }
 
 tr,
 td {
-  font-family: "Bricolage Grotesque", sans-serif !important;
+  font-family: "Inter", sans-serif !important;
 }
 
 th {
-  font-family: "Bricolage Grotesque", sans-serif !important;
+  font-family: "Inter", sans-serif !important;
 }
 
 .text-dark {
@@ -146,11 +149,11 @@ th {
 }
 
 .bold {
-  font-family: "Bricolage Grotesque", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 .medium {
-  font-family: "Bricolage Grotesque", sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 500;
 }
 
@@ -235,7 +238,7 @@ th {
   padding: 0 1rem;
   border-radius: 10px;
   background-color: #fff !important;
-  font-family: "Bricolage Grotesque", sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 500;
   font-weight: normal;
 }
@@ -332,16 +335,16 @@ html.lenis body {
 }
 
 .max-w-custom {
-  max-width: 1200px;
+  max-width: 1280px;
 }
 
 .rdrMonth {
   width: 100% !important;
   font-size: 14px !important;
-  font-family: "Bricolage Grotesque", sans-serif !important;
+  font-family: "Inter", sans-serif !important;
 }
 .rdrMonthAndYearPickers select {
-  font-family: "Bricolage Grotesque", sans-serif !important;
+  font-family: "Inter", sans-serif !important;
   font-size: 14px !important;
   color: var(--dark-1) !important;
 }
@@ -358,7 +361,7 @@ html.lenis body {
   > .MuiDataGrid-cell {
   max-height: 200px !important;
   min-height: 200px !important;
-  font-family: "Bricolage Grotesque", sans-serif !important;
+  font-family: "Inter", sans-serif !important;
 }
 
 .rdrDateRangePickerWrapper {
@@ -370,7 +373,7 @@ html.lenis body {
   width: 100% !important;
   color: var(--dark-1) !important;
   font-size: 15px !important;
-  font-family: "Bricolage Grotesque", sans-serif !important;
+  font-family: "Inter", sans-serif !important;
 }
 
 .custom-toast {
@@ -437,7 +440,7 @@ html.lenis body {
   padding: 5px 12px;
   border-radius: 6px;
   font-size: 11px;
-  font-family: "Bricolage Grotesque", sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 600;
   cursor: pointer;
   border: 1px solid transparent;
@@ -514,7 +517,7 @@ html.lenis body {
 .driver-popover-next-btn,
 .driver-popover-footer-btn,
 .driver-popover-footer-btn {
-  font-family: "Bricolage Grotesque", sans-serif !important;
+  font-family: "Inter", sans-serif !important;
 }
 
 .Bukkings-tour-popover {
@@ -525,7 +528,7 @@ html.lenis body {
   padding: 20px !important;
   min-width: 280px !important;
   max-width: 340px !important;
-  font-family: "Bricolage Grotesque", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 .Bukkings-tour-popover .driver-popover-title {
