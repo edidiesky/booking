@@ -7,8 +7,10 @@ const SmoothScroll = ({ children }: { children: React.ReactNode }) => {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
-      duration: 2,
+      duration: 1.1,
+      anchors: true,
       easing: (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 1,
