@@ -58,7 +58,7 @@ export default function ScrollReveal({
 
   const words = text.split(" ");
   return (
-    <p ref={ref} className={className} aria-label={text}>
+    <h3 ref={ref} className={className} aria-label={text}>
       {words.map((word, i) => (
         <Word
           key={i}
@@ -67,6 +67,6 @@ export default function ScrollReveal({
           range={[i / words.length, (i + 1) / words.length]}
         />
       ))}
-    </p>
+    </h3>
   );
 }
