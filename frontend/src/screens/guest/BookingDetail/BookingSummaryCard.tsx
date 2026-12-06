@@ -62,7 +62,7 @@ export default function BookingSummaryCard({ booking, isLoading }: Props) {
             <span>{booking.nights} night{booking.nights !== 1 ? "s" : ""}</span>
             <span>{formatCurrency(booking.totalAmountNgn - booking.platformFeeNgn)}</span>
           </div>
-          <div className="w-full text-sm lg:text-base   pb-4 bold flex items-center justify-between text-[#17191c]">
+          <div className="w-full text-sm lg:text-base   pb-4 flex items-center justify-between text-[#17191c]">
             <span>Platform fee</span>
             <span>{formatCurrency(booking.platformFeeNgn)}</span>
           </div>

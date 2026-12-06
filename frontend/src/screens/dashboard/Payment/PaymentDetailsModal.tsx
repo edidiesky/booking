@@ -62,7 +62,7 @@ export default function PaymentDetailsModal({ payment, onClose }: Props) {
 
         <div className="flex-1 flex w-full overflow-y-auto flex-col gap-2">
           <div className="w-full px-6 py-5 border-b flex flex-col gap-4">
-            <p className="text-xs lg:text-[13px]     uppercase text-[#a3a6af] bold">Room</p>
+            <p className="text-xs lg:text-[13px]     uppercase text-[#a3a6af]">Room</p>
             <div className="flex items-center gap-3">
               <div className="w-16 h-16 rounded-lg overflow-hidden bg-[#f2f0ed] shrink-0">
                 {payment.room_type_images?.[0] ? (
@@ -98,7 +98,7 @@ export default function PaymentDetailsModal({ payment, onClose }: Props) {
               ].map(([label, value]) => (
                 <div key={label} className="flex items-center justify-between">
                   <span className="text-xs lg:text-[13px]     text-[#777b86]">{label}</span>
-                  <span className="text-xs lg:text-[13px]     text-[#17191c] bold text-right max-w-[60%] truncate">
+                  <span className="text-xs lg:text-[13px]     text-[#17191c] text-right max-w-[60%] truncate">
                     {value}
                   </span>
                 </div>
@@ -120,7 +120,7 @@ export default function PaymentDetailsModal({ payment, onClose }: Props) {
                 className={`w-full flex items-center gap-8 lg:gap-10`}
               >
                 <p className="text-xs lg:text-[13px]     medium text-[#777b86]">{label}</p>
-                <p className="text-xs lg:text-[13px]     text-[#17191c] bold">{value}</p>
+                <p className="text-xs lg:text-[13px]     text-[#17191c]">{value}</p>
               </div>
             ))}
           </div>
@@ -150,7 +150,7 @@ export default function PaymentDetailsModal({ payment, onClose }: Props) {
           <div className="border-t sticky bottom-0 left-0 border-[#e8e6e3] px-6 py-4 flex items-center justify-between">
             <button
               onClick={onClose}
-              className="text-xs lg:text-[13px]     text-[#777b86] bold hover:text-[#17191c]"
+              className="text-xs lg:text-[13px]     text-[#777b86] hover:text-[#17191c]"
             >
               Cancel
             </button>

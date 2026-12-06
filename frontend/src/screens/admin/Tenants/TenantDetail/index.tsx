@@ -42,7 +42,7 @@ export default function AdminTenantDetail() {
       <div className="flex-1 min-w-0 flex flex-col gap-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl bold" style={{ color: "#17191c" }}>{tenant.name}</h1>
+            <h1 className="text-xl" style={{ color: "#17191c" }}>{tenant.name}</h1>
             <p className="text-xs" style={{ color: "#a3a6af" }}>{tenant.slug}</p>
           </div>
           {(prevId || nextId) && (
@@ -88,15 +88,15 @@ export default function AdminTenantDetail() {
             <div className="grid grid-cols-3 gap-3">
               <div className="border rounded-xl p-3" style={{ borderColor: "#e8e6e3" }}>
                 <p className="text-xs" style={{ color: "#a3a6af" }}>Escrow held</p>
-                <p className="text-sm bold">{formatCurrency(stats.escrow.held.amountNgn)}</p>
+                <p className="text-sm">{formatCurrency(stats.escrow.held.amountNgn)}</p>
               </div>
               <div className="border rounded-xl p-3" style={{ borderColor: "#e8e6e3" }}>
                 <p className="text-xs" style={{ color: "#a3a6af" }}>Released</p>
-                <p className="text-sm bold">{formatCurrency(stats.escrow.released.amountNgn)}</p>
+                <p className="text-sm">{formatCurrency(stats.escrow.released.amountNgn)}</p>
               </div>
               <div className="border rounded-xl p-3" style={{ borderColor: "#e8e6e3" }}>
                 <p className="text-xs" style={{ color: "#a3a6af" }}>Properties</p>
-                <p className="text-sm bold">{stats.properties.count}</p>
+                <p className="text-sm">{stats.properties.count}</p>
               </div>
             </div>
             <div>

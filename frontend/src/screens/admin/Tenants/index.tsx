@@ -92,7 +92,7 @@ export default function AdminTenants() {
               <p className="text-xs lg:text-[13px]     uppercase text-[#a3a6af]">
                 {label}
               </p>
-              <p className="text-xl lg:text-4xl bold text-[#17191c]">{value}</p>
+              <p className="text-xl lg:text-4xl text-[#17191c]">{value}</p>
               <p className="text-xs lg:text-[13px]     medium text-[#a3a6af]">{sub}</p>
             </div>
           ))}
@@ -148,7 +148,7 @@ export default function AdminTenants() {
                     <td className="px-5 py-3">
                       <button
                         onClick={() => setSelectedTenantId(tenant.id)}
-                        className="hover:underline bold"
+                        className="hover:underline"
                         style={{ color: "#17191c" }}
                       >
                         {tenant.name}

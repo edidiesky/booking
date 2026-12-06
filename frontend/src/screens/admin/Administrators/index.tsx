@@ -28,7 +28,7 @@ export default function AdminAdministrators() {
 
       <div className="border border-[#e8e6e3] rounded-xl p-5 flex flex-col gap-5 w-fit min-w-[220px]">
         <p className="text-xs lg:text-[13px]     uppercase text-[#a3a6af]">Total</p>
-        <p className="text-xl lg:text-4xl bold text-[#17191c]">{totalCount}</p>
+        <p className="text-xl lg:text-4xl text-[#17191c]">{totalCount}</p>
         <p className="text-xs lg:text-[13px]     medium text-[#a3a6af]">Active platform administrator accounts</p>
       </div>
 
@@ -68,7 +68,7 @@ export default function AdminAdministrators() {
             ) : (
               administrators.map((a) => (
                 <tr key={a.id} className="border-b hover:bg-[#fafaf9] transition-colors" style={{ borderColor: "#f2f0ed" }}>
-                  <td className="px-5 py-3 bold" style={{ color: "#17191c" }}>{a.firstName} {a.lastName}</td>
+                  <td className="px-5 py-3" style={{ color: "#17191c" }}>{a.firstName} {a.lastName}</td>
                   <td className="px-5 py-3" style={{ color: "var(--color-muted-stone)" }}>{a.email}</td>
                   <td className="px-5 py-3" style={{ color: "var(--color-hint-of-grey)" }}>{formatDate(a.createdAt)}</td>
                   <td className="px-5 py-3 text-right">

@@ -17,7 +17,7 @@ export default function EscrowTableRow({ escrow }: Props) {
           style={{ color: "var(--color-muted-stone)" }}>
         {formatDate(escrow.checkIn)} – {formatDate(escrow.checkOut)}
       </td>
-      <td className="px-5 py-3 bold whitespace-nowrap"
+      <td className="px-5 py-3 whitespace-nowrap"
           style={{ color: "var(--color-ink)" }}>
         {formatCurrency(escrow.amountNgn)}
       </td>

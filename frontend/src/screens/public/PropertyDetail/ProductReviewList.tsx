@@ -153,7 +153,7 @@
 //       <div className="flex items-start justify-between gap-4">
 //         <div className="flex items-center gap-3">
 //           <div
-//             className="h-12 w-12 rounded-full flex items-center justify-center text-white text-xs lg:text-[13px]   lg:text-lg bold shrink-0"
+//             className="h-12 w-12 rounded-full flex items-center justify-center text-white text-xs lg:text-[13px]   lg:text-lg shrink-0"
 //             style={{ backgroundColor: review.reviewerAvatarColor }}
 //           >
 //             {initial}
@@ -161,7 +161,7 @@
 //           <div>
 //             <div className="flex items-center gap-2">
 //               <Stars rating={review.rating} />
-//               <span className="text-xs lg:text-[13px]   lg:text-lg bold">{review.reviewerName}</span>
+//               <span className="text-xs lg:text-[13px]   lg:text-lg">{review.reviewerName}</span>
 //             </div>
 //             {review.purchaseMeta && (
 //               <p className="text-xs lg:text-[13px]   text-[#666] mt-0.5">{review.purchaseMeta}</p>
@@ -273,14 +273,14 @@ function ReviewCard({ review }: { review: Review }) {
           {review.guest_profile_image ? (
             <img src={review.guest_profile_image} alt="" className="h-12 w-12 rounded-full object-cover shrink-0" />
           ) : (
-            <div className="h-12 w-12 rounded-full flex items-center justify-center text-white text-xs lg:text-[13px]   lg:text-lg bold shrink-0 bg-[#171717]">
+            <div className="h-12 w-12 rounded-full flex items-center justify-center text-white text-xs lg:text-[13px]   lg:text-lg shrink-0 bg-[#171717]">
               {initial}
             </div>
           )}
           <div>
             <div className="flex items-center gap-2">
               <Stars rating={review.rating} />
-              <span className="text-xs lg:text-[13px]   lg:text-lg bold">{displayName}</span>
+              <span className="text-xs lg:text-[13px]   lg:text-lg">{displayName}</span>
             </div>
             <p className="text-xs lg:text-[13px]     text-[#171717] mt-0.5">{review.title}</p>
           </div>

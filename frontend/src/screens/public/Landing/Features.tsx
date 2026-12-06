@@ -24,11 +24,11 @@ export default function Features() {
     <section className="w-full py-20" style={{ backgroundColor: "var(--color-fog)" }}>
       <div className="mx-auto px-6 lg:px-8" style={{ maxWidth: "1280px" }}>
         <div className="flex flex-col gap-3 mb-14">
-          <p className="text-xs lg:text-[13px]     uppercase bold"
+          <p className="text-xs lg:text-[13px]     uppercase"
              style={{ color: "var(--color-hint-of-grey)" }}>
             Why Bukking Platform
           </p>
-          <h2 className="text-3xl lg:text-4xl bold"
+          <h2 className="text-3xl lg:text-4xl"
               style={{ color: "var(--color-ink)", letterSpacing: "-0.3px" }}>
             Everything you need for a great stay.
           </h2>

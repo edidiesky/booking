@@ -50,7 +50,7 @@ export default function MultiSelectDropdown({ label, options, selected, onToggle
         {icon}
         {label}
         {!allSelected && (
-          <span className="text-[10px] bold px-1.5 rounded-full" style={{ backgroundColor: "#f2f0ed", color: "#17191c" }}>
+          <span className="text-[10px] px-1.5 rounded-full" style={{ backgroundColor: "#f2f0ed", color: "#17191c" }}>
             {activeCount}/{options.length}
           </span>
         )}

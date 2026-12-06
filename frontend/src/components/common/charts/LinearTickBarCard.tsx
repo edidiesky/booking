@@ -45,7 +45,7 @@ export default function LinearTickBarCard({ title, totalValue, trend, distributi
         <p className="text-xs lg:text-[13px]   " style={{ color: "#17191c" }}>{title}</p>
       </div>
 
-      <p className="text-2xl bold" style={{ color: "#17191c" }}>{totalValue}</p>
+      <p className="text-2xl" style={{ color: "#17191c" }}>{totalValue}</p>
       {trend && (
         <p className="text-xs lg:text-[13px]   mt-1">
           <span className="bold" style={{ color: trend.value >= 0 ? "#16a34a" : "#dc2626" }}>

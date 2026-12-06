@@ -98,7 +98,7 @@ export default function AdminProperties() {
                     onClick={() => setSelectedProperty(property)}
                     className="border-b border-[#f2f0ed] last:border-0 hover:bg-[#fafaf9] transition-colors cursor-pointer"
                   >
-                    <td className="px-5 py-3 bold" style={{ color: "#17191c" }}>{property.name}</td>
+                    <td className="px-5 py-3" style={{ color: "#17191c" }}>{property.name}</td>
                     <td className="px-5 py-3" style={{ color: "#777b86" }}>{property.tenantName}</td>
                     <td className="px-5 py-3 capitalize" style={{ color: "#4c4c4c" }}>{property.property_type}</td>
                     <td className="px-5 py-3" style={{ color: "#777b86" }}>{property.address?.city}, {property.address?.state}</td>

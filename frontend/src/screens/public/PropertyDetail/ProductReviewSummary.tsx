@@ -15,7 +15,7 @@
 // // }: ProductReviewSummaryProps) {
 // //   return (
 // //     <div className="flex flex-col gap-6">
-// //       <h2 className="text-2xl bold text-[#171717]">Reviews for this item</h2>
+// //       <h2 className="text-2xl text-[#171717]">Reviews for this item</h2>
 
 // //       {aiHighlights.length > 0 && (
 // //         <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-xs">
@@ -33,7 +33,7 @@
 // //       <div className="flex flex-wrap items-start gap-10">
 // //         <div className="flex flex-col items-start gap-1 shrink-0">
 // //           <div className="flex items-center gap-2">
-// //             <span className="text-3xl bold text-[#171717]">
+// //             <span className="text-3xl text-[#171717]">
 // //               {stats.averageRating.toFixed(1)}
 // //             </span>
 // //             <Star
@@ -123,7 +123,7 @@
 //             strokeDasharray={`${dash} ${circumference}`}
 //           />
 //         </svg>
-//         <div className="absolute inset-0 flex items-center justify-center text-xs lg:text-[13px]   lg:text-lg bold text-[#171717]">
+//         <div className="absolute inset-0 flex items-center justify-center text-xs lg:text-[13px]   lg:text-lg text-[#171717]">
 //           {value.toFixed(1)}
 //         </div>
 //       </div>
@@ -146,9 +146,9 @@
 
 //   return (
 //     <div className="w-full flex flex-col gap-6">
-//       <h3 className="text-lg lg:text-2xl bold">Reviews for this item</h3>
+//       <h3 className="text-lg lg:text-2xl">Reviews for this item</h3>
 //       <div className="w-full flex flex-col gap-4">
-//         <p className="text-xs lg:text-[13px]   lg:text-lg bold">
+//         <p className="text-xs lg:text-[13px]   lg:text-lg">
 //           What buyers say, summarized by AI:
 //         </p>
 //         <div className="flex flex-wrap gap-2">
@@ -167,7 +167,7 @@
 //       <div className="flex flex-wrap items-center gap-8">
 //         <div className="flex flex-col items-start gap-1">
 //           <div className="flex items-center gap-2">
-//             <span className="text-3xl lg:text-6xl bold text-[#171717]">
+//             <span className="text-3xl lg:text-6xl text-[#171717]">
 //               {overall.toFixed(1)}
 //             </span>
 //             <Star size={22} className="fill-[#F5A623] text-[#F5A623]" />
@@ -185,7 +185,7 @@
 //         </div>
 
 //         <div className="flex flex-col items-center gap-1 rounded-full border-2 border-[#F5A623] h-20 w-20 justify-center">
-//           <span className="text-xs lg:text-[13px]   lg:text-lg bold text-[#171717]">
+//           <span className="text-xs lg:text-[13px]   lg:text-lg text-[#171717]">
 //             {recommendPercent}%
 //           </span>
 //         </div>
@@ -210,12 +210,12 @@ const RATING_LEVELS = [5, 4, 3, 2, 1] as const;
 export default function ProductReviewSummary({ stats }: Props) {
   return (
     <div className="w-full flex flex-col gap-6">
-      <h3 className="text-lg lg:text-2xl bold">Reviews for this room type</h3>
+      <h3 className="text-lg lg:text-2xl">Reviews for this room type</h3>
 
       <div className="flex flex-wrap items-start gap-10">
         <div className="flex flex-col items-start gap-1 shrink-0">
           <div className="flex items-center gap-2">
-            <span className="text-3xl lg:text-5xl bold text-[#171717]">
+            <span className="text-3xl lg:text-5xl text-[#171717]">
               {stats.averageRating.toFixed(1)}
             </span>
             <Star size={22} className="fill-[#F5A623] text-[#F5A623]" />

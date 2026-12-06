@@ -15,7 +15,7 @@ export default function MyFavorites() {
       <Header />
       <main className="flex-1 max-w-screen-xl mx-auto w-full px-4 md:px-0 py-10">
         <h1
-          className="text-xl lg:text-2xl bold mb-6"
+          className="text-xl lg:text-2xl mb-6"
           style={{ color: "#17191c" }}
         >
           My Favorites

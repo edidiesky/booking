@@ -37,7 +37,7 @@ export default function Properties() {
         >
           <div className="flex flex-col gap-2 mb-10">
             <h1
-              className="text-3xl bold"
+              className="text-3xl"
               style={{ color: "var(--color-ink)", letterSpacing: "-0.3px" }}
             >
               Browse Properties

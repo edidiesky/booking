@@ -127,21 +127,21 @@ export default function BookingForm({
 
           {roomTypes.length > 0 && (
             <div className="flex flex-col gap-2 px-2">
-              <p className="text-xs lg:text-[13px]     border-lime-950 bold uppercase text-[#a3a6af]">
+              <p className="text-xs lg:text-[13px]     border-lime-950 uppercase text-[#a3a6af]">
                 Room Type
               </p>
               {roomTypes.map((rt) => (
                 <button
                   key={rt.id}
                   onClick={() => onSelectRoomType(rt)}
-                  className={`text-left px-3 py-2 rounded-xl text-xs lg:text-[13px]     border-lime-950 bold transition-colors ${
+                  className={`text-left px-3 py-2 rounded-xl text-xs lg:text-[13px]     border-lime-950 transition-colors ${
                     selectedRoomType?.id === rt.id
                       ? "border-[#17191c] bg-[#f2f0ed]"
                       : "border-[#e8e6e3] hover:border-[#17191c]"
                   }`}
                 >
-                  <span className="text-[#17191c] bold">{rt.name}</span>
-                  <span className="float-right bold text-[#777b86]">
+                  <span className="text-[#17191c]">{rt.name}</span>
+                  <span className="float-right text-[#777b86]">
                     {formatCurrency(Number(rt.base_price_ngn))}
                   </span>
                 </button>
@@ -159,9 +159,9 @@ export default function BookingForm({
             />
 
             <div className="rounded-b-xl border border-t-0 border-[rgba(0,0,0,0.15)] min-h-[50px] p-3">
-              <span className="text-xs lg:text-[13px]     bold text-[#777b86] uppercase">Guests</span>
+              <span className="text-xs lg:text-[13px]     text-[#777b86] uppercase">Guests</span>
               <div className="flex items-center gap-2 mt-1">
-                <span className="text-xs lg:text-[13px]     border-lime-950 bold text-[#17191c] flex-1">
+                <span className="text-xs lg:text-[13px]     border-lime-950 text-[#17191c] flex-1">
                   {guestCount} guest{guestCount !== 1 ? "s" : ""}
                 </span>
                 <button
@@ -184,7 +184,7 @@ export default function BookingForm({
             <button
               onClick={onBook}
               disabled={isBooking || !selectedRoomType}
-              className="w-full py-4 text-xs lg:text-[13px]     border-lime-950 text-white bg-[var(--color-primary)] rounded-full bold hover:opacity-90 disabled:opacity-50 transition-opacity"
+              className="w-full py-4 text-xs lg:text-[13px]     border-lime-950 text-white bg-[var(--color-primary)] rounded-full hover:opacity-90 disabled:opacity-50 transition-opacity"
             >
               {isBooking
                 ? "Reserving..."
@@ -196,8 +196,8 @@ export default function BookingForm({
 
           {selectedRoomType && nights > 0 && (
             <div className="w-[90%] mx-auto flex flex-col gap-2 pt-2 border-t border-[#e8e6e3] bg-white">
-              <div className="flex items-center bold justify-between text-xs lg:text-[13px]   ">
-                <span className="text-[#4c4c4c] bold">
+              <div className="flex items-center justify-between text-xs lg:text-[13px]   ">
+                <span className="text-[#4c4c4c]">
                   {formatCurrency(Number(selectedRoomType.base_price_ngn))} ×{" "}
                   {nights} night{nights !== 1 ? "s" : ""}
                 </span>
@@ -205,7 +205,7 @@ export default function BookingForm({
                   {formatCurrency(totalAmount)}
                 </span>
               </div>
-              <div className="flex items-center justify-between bold text-xs lg:text-[13px]     border-t pt-2 border-[#e8e6e3]">
+              <div className="flex items-center justify-between text-xs lg:text-[13px]     border-t pt-2 border-[#e8e6e3]">
                 <span className="text-[#17191c]">Total</span>
                 <span className="text-[#17191c]">
                   {formatCurrency(totalAmount)}
@@ -218,13 +218,13 @@ export default function BookingForm({
 
       {/* mobile sticky bottom bar */}
       <div className="w-full fixed bottom-0 left-0 h-20 flex lg:hidden items-center justify-center border-t bg-white/90 backdrop-blur-md z-50">
-        <div className="w-[90%] bold mx-auto flex items-center justify-between">
+        <div className="w-[90%] mx-auto flex items-center justify-between">
           <div className="flex flex-col relative">
-            <h4 className="text-xs lg:text-[13px]     bold text-[#17191c]">
+            <h4 className="text-xs lg:text-[13px]     text-[#17191c]">
               {selectedRoomType
                 ? formatCurrency(Number(selectedRoomType.base_price_ngn))
                 : "Select room"}
-              <span className="text-xs lg:text-[13px]     bold text-[#777b86]">
+              <span className="text-xs lg:text-[13px]     text-[#777b86]">
                 {" "}
                 /night
               </span>

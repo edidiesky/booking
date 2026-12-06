@@ -37,7 +37,7 @@ export default function SellerSection({ tenantId }: Props) {
           <Avatar src={tenant.avatarUrl} name={tenant.name} size={60} />
           <div className="min-w-0">
             <p
-              className="text-xs lg:text-[13px]   lg:text-lg bold truncate"
+              className="text-xs lg:text-[13px]   lg:text-lg truncate"
               style={{ color: "#171717" }}
             >
               {tenant.name}

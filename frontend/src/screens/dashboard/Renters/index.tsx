@@ -22,12 +22,12 @@ export default function DashboardRenters() {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h4 className="text-xl bold text-[#17191c]">Tenants</h4>
+            <h4 className="text-xl text-[#17191c]">Tenants</h4>
             <p className="text-xs lg:text-[13px]   text-[#64645f] mt-1">
               Manage tenant records across your properties.
             </p>
           </div>
-          <button className="bg-[var(--color-primary)] flex bold rounded-full items-center gap-2 hover:opacity-90 text-white text-xs lg:text-[13px]     p-2 px-4">
+          <button className="bg-[var(--color-primary)] flex rounded-full items-center gap-2 hover:opacity-90 text-white text-xs lg:text-[13px]     p-2 px-4">
             Add Tenant
           </button>
         </div>
@@ -53,7 +53,7 @@ export default function DashboardRenters() {
               <p className="text-xs lg:text-[13px]     uppercase text-[#a3a6af]">
                 {label}
               </p>
-              <p className="text-xl lg:text-4xl bold text-[#17191c]">{value}</p>
+              <p className="text-xl lg:text-4xl text-[#17191c]">{value}</p>
               <p className="text-xs lg:text-[13px]     medium text-[#a3a6af]">
                 {sub}
               </p>

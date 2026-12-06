@@ -112,7 +112,7 @@ export default function AdminBookingDrawer({ booking, onClose }: Props) {
             ) : null}
           </div>
           <div className="flex-1 min-w-0 flex flex-col gap-1">
-            <p className="text-sm lg:text-sm bold text-[#17191c] truncate">
+            <p className="text-sm lg:text-sm text-[#17191c] truncate">
               {booking.propertyName}
             </p>
             <p className="text-xs lg:text-[13px]     text-[#777b86] truncate">
@@ -193,7 +193,7 @@ export default function AdminBookingDrawer({ booking, onClose }: Props) {
       <div className="border-t border-[#e8e6e3] bg-white  px-6 py-4 flex items-center justify-between sticky bottom-0 left-0 mt-auto">
         <button
           onClick={onClose}
-          className="text-xs lg:text-[13px]     text-[#777b86] bold hover:text-[#17191c]"
+          className="text-xs lg:text-[13px]     text-[#777b86] hover:text-[#17191c]"
         >
           Close
         </button>
@@ -217,7 +217,7 @@ export default function AdminBookingDrawer({ booking, onClose }: Props) {
               key={target}
               onClick={() => handleTransition(target)}
               disabled={isTransitioning}
-              className="text-xs lg:text-[13px]     bold border-[#17191c] border rounded-full px-4 h-8 hover:opacity-90 disabled:opacity-50 transition-opacity"
+              className="text-xs lg:text-[13px]     border-[#17191c] border rounded-full px-4 h-8 hover:opacity-90 disabled:opacity-50 transition-opacity"
             >
               {isTransitioning
                 ? "Moving..."

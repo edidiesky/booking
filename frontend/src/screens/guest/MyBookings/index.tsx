@@ -51,7 +51,7 @@ export default function MyBookings() {
           <div className="max-w-screen-xl mx-auto flex flex-col gap-12">
             {hasBookings && (
               <div className="flex items-center justify-between gap-4">
-                <h3 className="text-3xl flex-1 md:text-3xl bold text-[#17191c]">
+                <h3 className="text-3xl flex-1 md:text-3xl text-[#17191c]">
                   My Reservations
                   <span className="block pt-3 font-normal text-xs lg:text-[13px]   md:text-xs lg:text-[13px]     text-[#4c4c4c]">
                     Here is your list of booked stays.
