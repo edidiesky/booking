@@ -25,7 +25,8 @@ import {
 } from "@/redux/slices/authSlice";
 import AccountDropdown from "@/components/common/AccountDropdown";
 import { Link } from "react-router-dom";
-import { useRef } from "react";
+import { useRef } from "react"; 
+import AnimateTextWord from "@/components/common/AnimateTextWord";
 
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null);
@@ -246,7 +247,12 @@ function HeroBottom({ progress }: { progress: MotionValue<number> }) {
           <div className="mx-auto flex w-full max-w-custom flex-col gap-10 px-4 lg:px-0">
             <div className="flex w-full flex-col gap-2 border-b border-white/30 pb-12">
               <h1 className="text-[length:clamp(2.5rem,5vw,7rem)] font-medium leading-[1.1] tracking-[-0.04em] text-white">
-                Find the Right Property <br /> With Confidence
+                <AnimateTextWord type="bigtext">
+                  Find The Right Property
+                </AnimateTextWord>
+                 <AnimateTextWord type="bigtext">
+                  With Confidence
+                </AnimateTextWord>
               </h1>
             </div>
             <div className="flex w-full items-center justify-between gap-2">
