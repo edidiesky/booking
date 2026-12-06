@@ -317,7 +317,7 @@ function HomeCard({
       onClick={onOpen}
       className="flex w-full shrink-0 cursor-pointer flex-col gap-2"
     >
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-[#ebebeb]">
+      <div className="relative aspect-square overflow-hidden bg-[#ebebeb]">
         {images[0] ? (
           <img
             src={images[0]}
@@ -393,7 +393,7 @@ function FeaturedCard({
       className="group flex w-full cursor-pointer flex-col gap-3 "
     >
       {/* Image */}
-      <div className="relative h-[240px] aspect-square w-full overflow-hidden rounded-xl bg-[#ebebeb]">
+      <div className="relative h-[240px] aspect-square w-full overflow-hidden bg-[#ebebeb]">
         {images[active] ? (
           <img
             src={images[active]}
@@ -535,7 +535,7 @@ function DefaultCard({
       initial="initial"
       animate={inView ? "animate" : "exit"}
       onClick={onOpen}
-      className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border"
+      className="group flex w-full cursor-pointer flex-col overflow-hidden border"
     >
       <div
         className="relative w-full overflow-hidden"
