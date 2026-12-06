@@ -3,19 +3,24 @@ import { motion, useInView } from "framer-motion";
 import { slideup, LargeSlideup } from "@/constants/framer";
 
 type Props = {
-  children: React.ReactNode;
+  children: string;
   type?: "bigtext" | "bigtext_Center";
+  /** Offset for the stagger, so a second line continues after the first. */
+  startIndex?: number;
 };
 
-export default function AnimateTextWord({ children, type }: Props) {
-  const ref = useRef(null);
+export default function AnimateTextWord({
+  children,
+  type,
+  startIndex = 0,
+}: Props) {
+  const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, {
     margin: "0px 100px -120px 0px",
-    once: true,
+    once: false,
   });
 
-  const text = typeof children === "string" ? children : "";
-  const variant = type === "bigtext" || type === "bigtext_Center" ? LargeSlideup : slideup;
+  const variant = type ? LargeSlideup : slideup;
   const wrapperClass =
     type === "bigtext_Center"
       ? "flex lg:inline-block gap-[4px] flex-wrap w-full items-center lg:space-x-[10px] lg:items-center relative"
@@ -25,17 +30,17 @@ export default function AnimateTextWord({ children, type }: Props) {
 
   return (
     <span ref={ref} className={wrapperClass}>
-      {text.split(" ").map((word, index) => (
-        <div key={index} className="inline-flex hide relative">
+      {children.split(" ").map((word, index) => (
+        <span key={index} className="hide relative inline-flex">
           <motion.span
             variants={variant}
-            custom={index}
+            custom={startIndex + index}
             initial="initial"
             animate={inView ? "animate" : "exit"}
           >
-            {word === " " ? "\u00A0" : word}
+            {word}
           </motion.span>
-        </div>
+        </span>
       ))}
     </span>
   );
