@@ -1,107 +1,69 @@
-import { useRef } from "react";
-import { CalendarCheck, ShieldCheck, Bell, Wallet } from "lucide-react";
 import AnimateTextWord from "@/components/common/AnimateTextWord";
 
-const features = [
+const FEATURES = [
   {
-    tag: "AVAILABILITY CALENDAR",
-    title: "One calendar, every property, no double bookings.",
-    bullets: [
-      "Live availability computed at the moment of checkout, not a cached count",
-      "Automatic 3-hour turnover buffer between guests",
-      "Gantt and month views, both real-time",
-    ],
-    icon: CalendarCheck,
-    bg: "#e8c4b8", color: "#2b1a12",
-    image: "/images/hero/feature1.jpg",
+    icon: "/icons/premium.svg",
+    title: "Verified Listings",
+    body: "We ensures that photos, pricing, and specifications are accurate, giving buyers confidence.",
   },
   {
-    tag: "ESCROW",
-    title: "Guest pays, funds hold, host gets paid at checkout.",
-    bullets: [
-      "Every booking's payment held in escrow until the stay completes",
-      "Automatic payout release, no manual reconciliation",
-      "Full refund handling built in, not bolted on",
-    ],
-    icon: Wallet,
-    bg: "#dde3c0", color: "#1d2212",
-    image: "/images/hero/feature2.jpg",
+    icon: "/icons/advisors.svg",
+    title: "Expert Advisors",
+    body: "Calendars update the moment a booking lands, so nobody double books.",
   },
   {
-    tag: "TEAM & ROLES",
-    title: "Invite staff with exactly the access they need.",
-    bullets: [
-      "Custom roles per tenant, not just admin/staff",
-      "Invitation by email code, no shared logins",
-      "Full activity log of who did what, and when",
-    ],
-    icon: ShieldCheck,
-    bg: "#c9d6e8", color: "#121a24",
-    image: "/images/hero/feature3.jpg",
+    icon: "/icons/insights.svg",
+    title: "Market Insights",
+    body: "We provide comprehensive market analysis including pricing trends, neighborhood growth.",
   },
   {
-    tag: "NOTIFICATIONS",
-    title: "Know the moment a guest checks in, not an hour later.",
-    bullets: [
-      "Real-time bell notifications on booking, check-in, check-out",
-      "Email and SMS for guests, in-app for your team",
-      "Campaign tools for reaching past guests directly",
-    ],
-    icon: Bell,
-    bg: "#e6d3a3", color: "#241c0c",
-    image: "/images/hero/feature4.jpg",
+    icon: "/icons/start.svg",
+    title: "Premium Properties",
+    body: "Funds release to the host when the stay completes. No manual reconciliation.",
+  },
+  {
+    icon: "/icons/search.svg",
+    title: "Easy Property Search",
+    body: "Our advanced search functionality allows to filter by location, property type, price range.",
+  },
+  {
+    icon: "/icons/investment.svg",
+    title: "Investment Guidance",
+    body: "We help investors maximize their real estate returns through detailed property analysis.",
   },
 ];
 
 export default function Expert() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
   return (
-    <section style={{ backgroundColor: "var(--color-canvas)" }}>
-      <div className="mx-auto px-4 lg:px-0 pt-32 pb-20" style={{ maxWidth: "1280px" }}>
-        <span className="text-base lg:text-xl uppercase" style={{ color: "var(--color-light-steel)" }}>
-          Everything you need
-        </span>
-        <h2 className="text-4xl lg:text-5xl mt-2 max-w-2xl" style={{ color: "var(--color-ink)", letterSpacing: "-0.66px" }}>
-          <AnimateTextWord type="bigtext">
-            One platform. Every tool a real booking business needs.
-          </AnimateTextWord>
-        </h2>
-      </div>
-
-      <div ref={containerRef} className="card-stack mx-auto px-6 lg:px-8" style={{ maxWidth: "90rem" }}>
-        {features.map((feature, i) => {
-          return (
-            <div key={i} className="card-stack__item shadow-sm bg-white border" style={{ color: feature.color }}>
-              <div className="card-stack__item-inner">
-                <div className="grid lg:grid-cols-2 gap-16 items-center w-full h-full">
-                  <div className="flex flex-col gap-6">
-                    <span
-                      className="text-base px-3 py-1.5 rounded-full w-fit flex items-center gap-2"
-                      style={{ backgroundColor: `${feature.bg}`, color: feature.color }}
-                    >
-                      {feature.tag}
-                    </span>
-                    <h3 className="text-3xl lg:text-4xl leading-[1.4]" style={{ letterSpacing: "-0.66px" }}>
-                      {feature.title}
-                    </h3>
-                    <ul className="flex flex-col gap-3">
-                      {feature.bullets.map((bullet, j) => (
-                        <li key={j} className="flex items-start gap-3 text-lg leading-relaxed" style={{ opacity: 0.75 }}>
-                          <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style={{ backgroundColor: feature.color }} />
-                          {bullet}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="w-full h-full rounded-[24px] overflow-hidden">
-                    <img src={feature.image} alt={feature.tag} className="w-full h-full object-cover" />
-                  </div>
-                </div>
+    <section className="bg-white pb-24 lg:pb-32">
+      <div
+        className="mx-auto w-full px-4 flex flex-col gap-20 lg:px-0"
+        style={{ maxWidth: "1280px" }}
+      >
+        <div className="flex flex-col gap-8 pb-4">
+          <h2 className="family2 text-4xl capitalize text-[var(--dark-1)] lg:text-7xl">
+            <AnimateTextWord type="bigtext">
+              Our Expert Services
+            </AnimateTextWord>
+          </h2>
+          <p className="text-sm md:text-base max-w-80 text-[var(--primary)]">
+            Bukkings offers a complete range of services designed to simplify
+            property buying, selling, and investing.
+          </p>
+        </div>
+        <div className="mx-auto grid max-w-[1280px] gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-24">
+          {FEATURES.map(({ icon, title, body }) => (
+            <div key={title} className="flex flex-col gap-8">
+              <div className="w-full">
+                <img src={icon} alt={title} className="w-12 lg:w-18" />
+              </div>
+              <div className="flex w-full flex-col gap-4">
+                <h3 className="text-xl lg:text-2xl">{title}</h3>
+                <p className="text-sm lg:text-base">{body}</p>
               </div>
             </div>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </section>
   );
