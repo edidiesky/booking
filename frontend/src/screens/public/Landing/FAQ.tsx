@@ -63,14 +63,18 @@ export default function FAQ() {
         </div>
 
         <div className="flex flex-col gap-4 lg:gap-8">
-          <h2
-            className="text-4xl lg:text-5xl mt-2 max-w-xl text-start "
-            style={{ color: "var(--color-ink)", letterSpacing: "-0.66px" }}
-          >
-            <AnimateTextWord type="bigtext_Center">
-              Not guesswork. Real answers here.
-            </AnimateTextWord>
-          </h2>
+          <div className="flex w-full flex-col gap-12">
+            <h2 className="family2 text-4xl capitalize text-[var(--dark-1)] lg:text-7xl">
+              <AnimateTextWord type="bigtext">Not guesswork.</AnimateTextWord>
+              <AnimateTextWord type="bigtext" startIndex={4}>
+                Real answers here.
+              </AnimateTextWord>
+            </h2>
+            <p className="text-sm text-[var(--primary)] md:text-base">
+              Straight answers on listing, payouts, refunds and team access,
+              before you commit to anything.
+            </p>
+          </div>
 
           <div>
             {FAQS.map((faq, i) => {
@@ -88,7 +92,9 @@ export default function FAQ() {
                       className="w-full flex items-center justify-between text-left py-6"
                       style={{ color: "var(--color-ink)" }}
                     >
-                      <span className="text-lg lg:text-xl">{faq.question}</span>
+                      <span className="text-lg lg:text-2xl">
+                        {faq.question}
+                      </span>
                       <motion.span
                         animate={{ rotate: isOpen ? 45 : 0 }}
                         transition={{ duration: 0.2 }}
