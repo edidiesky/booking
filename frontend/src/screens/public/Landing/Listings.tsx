@@ -26,7 +26,10 @@ const Listing = () => {
       >
         <div className="mb-10 grid w-full grid-cols-1 items-end gap-6 lg:mb-14 lg:grid-cols-2">
           <div className="flex flex-col gap-8 pb-4">
-            <h2 className="family2 text-[clamp(1.75rem,6vw,4.5rem)] capitalize text-[var(--dark-1)]">
+            <h2
+              className="family2 capitalize text-[var(--dark-1)] [&>span]:!flex-nowrap"
+              style={{ fontSize: "clamp(1.75rem, 6vw, 4.5rem)" }}
+            >
               <AnimateTextWord type="bigtext">
                 Explore Neighborhoods
               </AnimateTextWord>
