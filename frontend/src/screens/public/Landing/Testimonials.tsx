@@ -1,6 +1,8 @@
 import { Star, Plus } from "lucide-react";
 import { motion } from "framer-motion";
 import Avatar from "@/components/common/Avatar";
+import AnimateTextWord from "@/components/common/AnimateTextWord";
+import { Link } from "react-router-dom";
 type Testimonial = {
   name: string;
   handle?: string;
@@ -68,24 +70,33 @@ export default function Testimonials() {
       className="w-full py-20 relative overflow-hidden"
       style={{ backgroundColor: "var(--color-canvas)" }}
     >
-      <div className="mx-auto px-6 lg:px-8" style={{ maxWidth: "1280px" }}>
-        <div className="flex flex-col gap-3 mb-14 text-center">
-          <p
-            className="text-xs lg:text-[13px]     uppercase bold"
-            style={{ color: "var(--color-hint-of-grey)" }}
-          >
-            What hosts say
-          </p>
-          <h2
-            className="text-3xl lg:text-5xl mx-auto "
-            style={{
-              color: "var(--color-ink)",
-              letterSpacing: "-0.4px",
-              maxWidth: "640px",
-            }}
-          >
-            Trusted by hosts running real properties, not demos.
-          </h2>
+      <div
+        className="mx-auto w-full px-4 lg:px-0"
+        style={{ maxWidth: "1280px" }}
+      >
+        <div className="mb-10 grid w-full grid-cols-1 items-end gap-6 lg:mb-14 lg:grid-cols-2">
+          <div className="flex flex-col gap-8 pb-4">
+            <h2 className="family2 text-4xl capitalize text-[var(--dark-1)] lg:text-7xl">
+              <AnimateTextWord type="bigtext">
+                Trusted by hosts
+              </AnimateTextWord>
+              <AnimateTextWord type="bigtext" startIndex={4}>
+                running real properties.
+              </AnimateTextWord>
+            </h2>
+            <p className="text-sm text-[var(--primary)] md:text-base">
+              Hosts across Nigeria run availability, payouts and guest messages
+              from one place. Here is what they say about it.
+            </p>
+          </div>
+          <div className="flex lg:justify-end">
+            <Link
+              to="/onboarding"
+              className="btn family1 rounded-full px-6 py-3.5 text-xs font-normal text-white md:px-8 md:text-base"
+            >
+              Become a host
+            </Link>
+          </div>
         </div>
 
         <div className="relative">
@@ -164,7 +175,7 @@ export default function Testimonials() {
 
 function StandardCard({ t }: { t: Testimonial }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col justify-between gap-8">
       <div className="flex items-center gap-3">
         <Avatar
           src={t.avatar}
@@ -173,7 +184,10 @@ function StandardCard({ t }: { t: Testimonial }) {
           size={42}
         />
         <div className="flex flex-col">
-          <span className="text-base lg:text-lg bold" style={{ color: "var(--color-ink)" }}>
+          <span
+            className="text-base lg:text-lg bold"
+            style={{ color: "var(--color-ink)" }}
+          >
             {t.name}
           </span>
           {t.handle ? (
@@ -194,8 +208,12 @@ function StandardCard({ t }: { t: Testimonial }) {
         </div>
       </div>
 
-      {t.title && (
-        <h3 className="text-base lg:text-lg  bold" style={{ color: "var(--color-ink)" }}>
+      <div className="flex flex-col gap-2">
+        {t.title && (
+        <h3
+          className="text-base lg:text-lg  bold"
+          style={{ color: "var(--color-ink)" }}
+        >
           {t.title}
         </h3>
       )}
@@ -213,6 +231,7 @@ function StandardCard({ t }: { t: Testimonial }) {
         </div>
       )}
 
+      </div>
       <p
         className="text-base lg:text-lg bold leading-relaxed"
         style={{ color: "var(--color-muted-stone)" }}
