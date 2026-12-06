@@ -25,14 +25,19 @@ const Listing = () => {
         style={{ maxWidth: "1280px" }}
       >
         <div className="mb-10 grid w-full grid-cols-1 items-end gap-6 lg:mb-14 lg:grid-cols-2">
-          <div className="flex flex-col gap-3">
-            <p className="text-sm md:text-base text-[var(--primary)]">
-              Passionate – Dedicated – Professional
-            </p>
-            <h2 className="family2 text-4xl capitalize text-[var(--dark-1)] lg:text-5xl">
-              <AnimateTextWord type="bigtext">Stays worth</AnimateTextWord>
-              <AnimateTextWord type="bigtext">booking again</AnimateTextWord>
+          <div className="flex flex-col gap-8 pb-4">
+            <h2 className="family2 text-4xl capitalize text-[var(--dark-1)] lg:text-7xl">
+              <AnimateTextWord type="bigtext">
+                Explore Neighborhoods
+              </AnimateTextWord>
+              <AnimateTextWord type="bigtext" startIndex={2}>
+                That Define Lifestyle
+              </AnimateTextWord>
             </h2>
+            <p className="text-sm md:text-base text-[var(--primary)]">
+              Discover some of the most sought-after communities where location,
+              design, and long-term investment potential come together.
+            </p>
           </div>
           <div className="flex lg:justify-end">
             <Link
