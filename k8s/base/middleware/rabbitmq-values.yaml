@@ -1,0 +1,23 @@
+image:
+  repository: bitnamilegacy/rabbitmq
+
+global:
+  security:
+    allowInsecureImages: true
+
+auth:
+  username: user
+  password: "rabbitpass123"
+  erlangCookie: "somesecretcookievalue"
+
+persistence:
+  enabled: true
+  storageClass: "gp2"
+  size: 8Gi
+
+resources:
+  requests:
+    memory: 256Mi
+    cpu: 100m
+  limits:
+    memory: 512Mi
