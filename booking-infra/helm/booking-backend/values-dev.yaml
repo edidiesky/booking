@@ -42,10 +42,15 @@ envFrom:
 env:
   APP_ENV: production
   LOG_LEVEL: debug
-  # Standard hostnames for K8s Services
+  WEB_ORIGIN: "http://localhost:5173"
+  BASE_DOMAIN: "localhost:4000"
+  API_INTERNAL_URL: "http://localhost:4000/api/v1"
+  BACKEND_URL: "http://booking-backend:80"
+  PORT: "4000"
   REDIS_HOST: "redis-master"
   REDIS_PORT: "6379"
   RABBITMQ_HOST: "rabbitmq"
   RABBITMQ_PORT: "5672"
   RABBITMQ_USER: "user"
-  WEB_ORIGIN: "http://localhost:5173"
+  OTEL_ENABLED: "false" 
+  PGSSLMODE: "require"

@@ -2,7 +2,7 @@ terraform {
   required_version = "~> 1.14"
 
   backend "s3" {
-    bucket       = "booking-tfstate-booking-25a5ee53"
+    bucket       = "booking-tfstate-booking-5e8a99fb"
     key          = "booking/dev/terraform.tfstate"
     region       = "us-east-1"
     use_lockfile = true

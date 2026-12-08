@@ -19,27 +19,33 @@ spec:
           image: "{{ .Values.images.repository }}:{{ .Values.images.newTag }}"
           ports:
             - containerPort: 4000
+          
+          # 1. INJECT SECRETS FROM AWS (ESO)
           envFrom:
             {{- toYaml .Values.envFrom | nindent 12 }}
+          
+          # 2. INJECT NON-SECRET ENV VARS DYNAMICALLY
           env:
-            - name: APP_ENV
-              value: {{ .Values.env.APP_ENV }}
-            - name: LOG_LEVEL
-              value: {{ .Values.env.LOG_LEVEL }}
+            {{- range $key, $val := .Values.env }}
+            - name: {{ $key }}
+              value: {{ $val | quote }}
+            {{- end }}
+          
           {{- if eq .Values.probes.enabled true }}
           readinessProbe:
             httpGet:
               port: {{ .Values.service.targetPort }}
-              path: {{ .Values.probes.readinessPath }}
-            initialDelaySeconds: {{ .Values.probes.initialDelaySeconds }}
-            periodSeconds: {{ .Values.probes.periodSeconds }}
+              path: {{ .Values.probes.readinessProbe.path }}
+            initialDelaySeconds: {{ .Values.probes.readinessProbe.initialDelaySeconds }}
+            periodSeconds: {{ .Values.probes.readinessProbe.periodSeconds }}
           livenessProbe:
-              httpGet:
-                port: {{ .Values.service.targetPort }}
-                path: {{ .Values.probes.livenessProbe.path }}
-              initialDelaySeconds: {{ .Values.probes.initialDelaySeconds }}
-              periodSeconds: {{ .Values.probes.periodSeconds }}
+            httpGet:
+              port: {{ .Values.service.targetPort }}
+              path: {{ .Values.probes.livenessProbe.path }}
+            initialDelaySeconds: {{ .Values.probes.livenessProbe.initialDelaySeconds }}
+            periodSeconds: {{ .Values.probes.livenessProbe.periodSeconds }}
           {{- end }}
+          
           resources:
             requests:
               cpu: {{ .Values.resources.requests.cpu }}
@@ -50,6 +56,12 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            - name: rds-ca
+              mountPath: /etc/ssl/rds-ca
+              readOnly: true
       volumes:
         - name: tmp
           emptyDir: {}
+        - name: rds-ca
+          secret:
+            secretName: rds-ca-bundle
