@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
 import Header from "@/components/common/Header";
@@ -10,6 +11,7 @@ import SearchFilterBar, {
   type SearchBarFilters,
 } from "./components/SearchFilterBar";
 import SearchMap from "./components/SearchMap";
+import PlaceCard from "./components/PlaceCard";
 import { useListFavoritedIdsQuery } from "@/redux/services/favoriteApi";
 import { selectAccessToken } from "@/redux/slices/authSlice";
 import type { PropertyWithRoomTypes } from "@/types/api";
@@ -17,7 +19,24 @@ import type { PropertyWithRoomTypes } from "@/types/api";
 export default function SearchPage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [viewMode, setViewMode] = useState<"list" | "map">("list");
+  const [params, setParams] = useSearchParams();
+  const placeId = params.get("place");
+  const [viewMode, setViewMode] = useState<"list" | "map">(placeId ? "map" : "list");
+  const checkIn = params.get("checkIn") ?? undefined;
+  const checkOut = params.get("checkOut") ?? undefined;
+
+  const selectPlace = useCallback(
+    (id: string | null) => {
+      setParams((prev) => {
+        const next = new URLSearchParams(prev);
+        if (id) next.set("place", id);
+        else next.delete("place");
+        return next;
+      });
+      if (id) setViewMode("map");
+    },
+    [setParams],
+  );
 
   const {
     properties,
@@ -57,6 +76,8 @@ export default function SearchPage() {
     bedrooms: filtersState.bedrooms,
     bathrooms: filtersState.bathrooms,
     propertyType: propertyType || undefined,
+    checkIn,
+    checkOut,
   }));
 
   const token = useSelector(selectAccessToken);
@@ -70,6 +91,17 @@ export default function SearchPage() {
   );
 
   const commitBar = () => {
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (bar.checkIn && bar.checkOut) {
+        next.set("checkIn", bar.checkIn);
+        next.set("checkOut", bar.checkOut);
+      } else {
+        next.delete("checkIn");
+        next.delete("checkOut");
+      }
+      return next;
+    });
     setMinPrice(bar.minPrice);
     setMaxPrice(bar.maxPrice);
     setGuests(bar.guests);
@@ -107,13 +139,13 @@ export default function SearchPage() {
     (filtersState.beds != null ? 1 : 0);
 
   return (
-    <div className="flex flex-col  w-full">
+    <div className="public-site flex w-full flex-col">
       <Header />
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35 }}
-        className="flex min-h-screen flex-col bg-white"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.2, ease: "easeOut" }}
+        className="flex min-h-dvh flex-col bg-white"
       >
         <SearchFilterBar
           value={bar}
@@ -188,7 +220,7 @@ export default function SearchPage() {
                       onMouseLeave={() => setActiveId(null)}
                       className={
                         activeId === p.id
-                          ? "rounded-2xl ring-2 ring-[#17191c]"
+                          ? "ring-2 ring-brand-ink"
                           : ""
                       }
                     >
@@ -197,6 +229,7 @@ export default function SearchPage() {
                         index={i}
                         isFavorited={favoritedSet.has(p.id)}
                         variant="search"
+                        onOpen={() => selectPlace(p.id)}
                       />
                     </div>
                   ))}
@@ -205,13 +238,22 @@ export default function SearchPage() {
               </div>
             </div>
 
-            <div className={`sticky top-[57px] h-[calc(100vh-57px)] p-3 pl-0 lg:block ${viewMode === "map" ? "block" : "hidden"}`}>
+            <div className={`sticky top-[57px] h-[calc(100dvh-57px)] p-3 pl-0 lg:block ${viewMode === "map" ? "block" : "hidden"}`}>
               <SearchMap
                 properties={properties}
                 activeId={activeId}
-                onSelect={setActiveId}
-                className="h-full rounded-2xl"
+                selectedId={placeId}
+                onSelect={selectPlace}
+                className="h-full"
               />
+              {placeId && (
+                <PlaceCard
+                  placeId={placeId}
+                  checkIn={checkIn}
+                  checkOut={checkOut}
+                  onClose={() => selectPlace(null)}
+                />
+              )}
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState }                    from "react";
-import { useParams, useNavigate }      from "react-router-dom";
+import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { useSelector }                 from "react-redux";
 import { addDays }                     from "date-fns";
 import { useGetAvailabilityQuery, useGetPropertyByIdQuery }     from "@/redux/services/propertyApi";
@@ -13,11 +13,15 @@ export function usePropertyDetail() {
   const { id }    = useParams<{ id: string }>();
   const navigate  = useNavigate();
   const isAuth    = useSelector(selectIsAuthenticated);
+  const [params]  = useSearchParams();
   const today = new Date();
-  const [dateRange, setDateRange] = useState<{ from: Date; to: Date }>({
-    from: today,
-    to:   addDays(today, 3),
-  });
+  const checkIn  = params.get("checkIn");
+  const checkOut = params.get("checkOut");
+  const [dateRange, setDateRange] = useState<{ from: Date; to: Date }>(
+    checkIn && checkOut
+      ? { from: new Date(checkIn), to: new Date(checkOut) }
+      : { from: today, to: addDays(today, 3) },
+  );
   const [selectedRoomType, setSelectedRoomType] = useState<RoomType | null>(null);
   const [guestCount,       setGuestCount]        = useState(2);
 
@@ -44,7 +48,7 @@ export function usePropertyDetail() {
 
   const handleBook = async () => {
     if (!isAuth) {
-      navigate("/login", { state: { from: `/properties/${id}` } });
+      navigate("/auth", { state: { from: `/properties/${id}` } });
       return;
     }
     if (!selectedRoomType) {

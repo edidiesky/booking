@@ -30,16 +30,16 @@ export default function PropertyGalleryLightbox({ images, index, onClose, onInde
   return (
     <div className="fixed inset-0 z-[6000] bg-black flex flex-col" data-lenis-prevent>
       <div className="flex items-center justify-between px-6 py-5 shrink-0">
-        <button onClick={onClose} className="flex items-center gap-2 text-white text-sm">
+        <button onClick={onClose} className="flex items-center gap-2 text-white text-base">
           <X size={18} />
           Close
         </button>
-        <p className="text-white text-sm">{index + 1} / {images.length}</p>
+        <p className="text-white text-base">{index + 1} / {images.length}</p>
         <div className="flex items-center gap-3">
-          <button className="w-9 h-9 rounded-full flex items-center justify-center border border-white/30 text-white hover:bg-white/10">
+          <button className="w-9 h-9 rounded-xl flex items-center justify-center border border-white/30 text-white hover:bg-white/10">
             <Share2 size={15} />
           </button>
-          <button className="w-9 h-9 rounded-full flex items-center justify-center border border-white/30 text-white hover:bg-white/10">
+          <button className="w-9 h-9 rounded-xl flex items-center justify-center border border-white/30 text-white hover:bg-white/10">
             <Heart size={15} />
           </button>
         </div>
@@ -49,7 +49,7 @@ export default function PropertyGalleryLightbox({ images, index, onClose, onInde
         {images.length > 1 && (
           <button
             onClick={goPrev}
-            className="absolute left-4 lg:left-8 w-11 h-11 rounded-full bg-white flex items-center justify-center hover:opacity-90"
+            className="absolute left-4 lg:left-8 w-11 h-11 rounded-xl bg-white flex items-center justify-center hover:opacity-90"
           >
             <ChevronLeft size={18} />
           </button>
@@ -71,7 +71,7 @@ export default function PropertyGalleryLightbox({ images, index, onClose, onInde
         {images.length > 1 && (
           <button
             onClick={goNext}
-            className="absolute right-4 lg:right-8 w-11 h-11 rounded-full bg-white flex items-center justify-center hover:opacity-90"
+            className="absolute right-4 lg:right-8 w-11 h-11 rounded-xl bg-white flex items-center justify-center hover:opacity-90"
           >
             <ChevronRight size={18} />
           </button>

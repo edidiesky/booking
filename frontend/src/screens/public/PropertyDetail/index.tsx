@@ -64,15 +64,19 @@ export default function PropertyDetail() {
 
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2 text-xs lg:text-[13px]     text-[#777b86] mb-6 hover:text-[#17191c] transition-colors"
+            className="flex items-center gap-2 text-sm lg:text-base    text-[#777b86] mb-6 hover:text-[#17191c] transition-colors"
           >
             <ArrowLeft size={16} /> Back to properties
           </button>
-
           {isLoading || !property ? (
             <Skeleton />
           ) : (
-            <>
+            
+            <div className='flex flex-col gap-8 w-full'>
+               <PropertyHeader
+                    property={property}
+                    roomTypes={roomTypes}
+                  />
               {/* gallery - full width */}
               <div className="w-full mb-10">
                 <PropertyGallery
@@ -85,15 +89,11 @@ export default function PropertyDetail() {
               </div>
 
               {/* two-column layout */}
-              <div className="w-full z-40 flex flex-col-reverse lg:grid lg:grid-cols-[1fr_400px] items-start gap-16">
+              <div className="w-full z-40 flex flex-col-reverse lg:grid lg:grid-cols-[1fr_450px] items-start gap-16">
 
                 {/* ── left column ── */}
                 <div className="flex flex-col gap-12 w-full">
-                  <PropertyHeader
-                    property={property}
-                    roomTypes={roomTypes}
-                  />
-
+                  
                   <PropertyDescription property={property} />
 
                   <PropertyAmenities property={property} />
@@ -130,7 +130,7 @@ export default function PropertyDetail() {
                   isBooking={booking}
                 />
               </div>
-            </>
+            </div>
           )}
         </div>
       </main>

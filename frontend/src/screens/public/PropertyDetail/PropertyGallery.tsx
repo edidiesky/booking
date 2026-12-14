@@ -9,7 +9,7 @@ interface Props {
 }
 
 const GALLERY_HEIGHT = 520;
-const GAP = 8; // matches Tailwind's gap-2
+const GAP = 16; // matches Tailwind's gap-4
 
 export default function PropertyGallery({ images, name }: Props) {
   const [active, setActive] = useState(0);
@@ -19,7 +19,7 @@ export default function PropertyGallery({ images, name }: Props) {
     return (
       <div
         style={{ height: GALLERY_HEIGHT }}
-        className="w-full rounded-xl flex items-center justify-center bg-[#f2f0ed]"
+        className="w-full flex items-center justify-center bg-brand-mist"
       >
         <MapPin size={32} className="text-[#a3a6af]" />
       </div>
@@ -45,33 +45,33 @@ export default function PropertyGallery({ images, name }: Props) {
           <button
             onClick={() => setLightboxIndex(0)}
             style={{ height: GALLERY_HEIGHT }}
-            className="w-full overflow-hidden rounded-xl block"
+            className="w-full overflow-hidden block outline outline-1 -outline-offset-1 outline-black/10"
           >
             <LazyImage src={images[0]} alt={name} />
           </button>
         )}
 
         {count >= 2 && (
-          <div className="w-full grid grid-cols-2 gap-2">
+          <div className="w-full grid grid-cols-2 gap-4">
             <button
               onClick={() => setLightboxIndex(0)}
               style={{ height: GALLERY_HEIGHT }}
-              className="w-full overflow-hidden rounded-xl block"
+              className="w-full overflow-hidden block outline outline-1 -outline-offset-1 outline-black/10"
             >
               <LazyImage src={images[0]} alt={name} />
             </button>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-4">
               {rightSideImages.map((src, i) => (
                 <button
                   key={i}
                   onClick={() => setLightboxIndex(i + 1)}
                   style={{ height: rightTileHeight }}
-                  className="relative w-full overflow-hidden rounded-xl block"
+                  className="relative w-full overflow-hidden block outline outline-1 -outline-offset-1 outline-black/10"
                 >
                   <LazyImage src={src} alt={`${name} ${i + 2}`} />
                   {i === 1 && count > 3 && (
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center text-white text-sm lg:text-base">
+                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center text-white text-base lg:text-base">
                       +{count - 3} more
                     </div>
                   )}
@@ -86,7 +86,7 @@ export default function PropertyGallery({ images, name }: Props) {
       <div className="flex flex-col gap-2 lg:hidden">
         <button
           onClick={() => setLightboxIndex(active)}
-          className="w-full h-[300px] overflow-hidden rounded-xl block"
+          className="w-full h-[300px] overflow-hidden block outline outline-1 -outline-offset-1 outline-black/10"
         >
           <LazyImage src={images[active]} alt={name} />
         </button>

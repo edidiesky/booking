@@ -110,9 +110,9 @@ export default function PropertyCalendar({
 
   return (
     <div className="flex pt-8 md:pt-12 border-t border-[#e8e6e3] bg-white flex-col w-full gap-4">
-      <h3 className="text-xl md:text-xl font-semibold text-[#17191c]">
+      <h3 className="text-3xl md:text-4xl font-semibold text-[#17191c]">
         {nights} night{nights !== 1 ? "s" : ""} in {name}
-        <span className="block text-[#777b86] font-normal text-xs lg:text-[13px]     pt-1">
+        <span className="block text-[#777b86] font-normal text-sm lg:text-base    pt-1">
           {fromLabel} — {toLabel}
         </span>
       </h3>

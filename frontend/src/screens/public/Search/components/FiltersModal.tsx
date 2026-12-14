@@ -68,7 +68,7 @@ function Stepper({
           type="button"
           disabled={!value}
           onClick={() => onChange(value && value > 1 ? value - 1 : undefined)}
-          className="w-8 h-8 rounded-full border border-[#ddd] flex items-center justify-center text-[#222] disabled:opacity-30"
+          className="w-8 h-8 rounded-xl border border-[#ddd] flex items-center justify-center text-[#222] disabled:opacity-30"
         >
           −
         </button>
@@ -76,7 +76,7 @@ function Stepper({
         <button
           type="button"
           onClick={() => onChange(Math.min(8, (value ?? 0) + 1))}
-          className="w-8 h-8 rounded-full border border-[#ddd] flex items-center justify-center text-[#222]"
+          className="w-8 h-8 rounded-xl border border-[#ddd] flex items-center justify-center text-[#222]"
         >
           +
         </button>
@@ -148,7 +148,7 @@ export default function FiltersModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="absolute left-4 w-8 h-8 rounded-full hover:bg-[#f7f7f7] flex items-center justify-center"
+                className="absolute left-4 w-8 h-8 rounded-xl hover:bg-[#f7f7f7] flex items-center justify-center"
               >
                 <X size={16} />
               </button>
@@ -169,7 +169,7 @@ export default function FiltersModal({
                           key={id}
                           type="button"
                           onClick={() => toggleAmenity(id)}
-                          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-[#222] text-[13px]"
+                          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-[#222] text-[13px]"
                         >
                           {a?.label ?? id}
                           <X size={12} />
@@ -341,7 +341,7 @@ export default function FiltersModal({
                         key={a.id}
                         type="button"
                         onClick={() => toggleAmenity(a.id)}
-                        className={`inline-flex items-center gap-2 h-10 px-4 rounded-full border text-[13px] ${
+                        className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl border text-[13px] ${
                           on
                             ? "border-[#222] bg-[#f7f7f7] font-medium"
                             : "border-[#ddd] hover:border-[#222]"
@@ -367,7 +367,7 @@ export default function FiltersModal({
                         key={n}
                         type="button"
                         onClick={() => toggleNeighborhood(n)}
-                        className={`h-10 px-4 rounded-full border text-[13px] ${
+                        className={`h-10 px-4 rounded-xl border text-[13px] ${
                           on
                             ? "border-[#222] bg-[#f7f7f7] font-medium"
                             : "border-[#ddd] hover:border-[#222]"
