@@ -44,49 +44,6 @@ function toSessionDeviceMeta(
   };
 }
 
-export const InitiateOnboardingHandler = asyncHandler(
-  async (req: Request, res: Response): Promise<void> => {
-    const result = await authService.initiateOnboarding(
-      req.body as Parameters<typeof authService.initiateOnboarding>[0],
-    );
-    res.status(200).json({
-      success: true,
-      message: result.message,
-      ...(result.debug ? { debug: result.debug } : {}),
-    });
-  },
-);
-
-export const RegisterGuestHandler = asyncHandler(
-  async (req: Request, res: Response): Promise<void> => {
-    const device = toSessionDeviceMeta(await extractDeviceInfo(req));
-    const result = await authService.registerGuest(
-      req.body as Parameters<typeof authService.registerGuest>[0],
-      device,
-    );
-    res.status(201).json({
-      success: true,
-      message: "Account created.",
-      data: result,
-    });
-  },
-);
-
-export const RegisterHostHandler = asyncHandler(
-  async (req: Request, res: Response): Promise<void> => {
-    const device = toSessionDeviceMeta(await extractDeviceInfo(req));
-    const result = await authService.registerHost(
-      req.body as Parameters<typeof authService.registerHost>[0],
-      device,
-    );
-    res.status(201).json({
-      success: true,
-      message: "Host account and property created.",
-      data: result,
-    });
-  },
-);
-
 export const VerifyTwoFactorLoginHandler = asyncHandler(
   async (req: Request, res: Response): Promise<void> => {
     const { challengeToken, code } = req.body as {
@@ -127,6 +84,48 @@ export const GoogleOAuthHandler = asyncHandler(
   },
 );
 
+export const RequestCodeHandler = asyncHandler(
+  async (req: Request, res: Response): Promise<void> => {
+    await authService.requestCode(
+      req.body as Parameters<typeof authService.requestCode>[0],
+    );
+    res.status(202).json({
+      success: true,
+      message: "If the address can receive email, a code is on its way.",
+    });
+  },
+);
+
+export const VerifyCodeHandler = asyncHandler(
+  async (req: Request, res: Response): Promise<void> => {
+    const { email, code } = req.body as { email: string; code: string };
+    const device = toSessionDeviceMeta(await extractDeviceInfo(req));
+    const result = await authService.verifyCode(email, code, device);
+    res.status(200).json({
+      success: true,
+      message: "Login successful.",
+      data: result,
+    });
+  },
+);
+
+export const BecomeHostHandler = asyncHandler(
+  async (req: Request, res: Response): Promise<void> => {
+    if (!req.user) throw AppError.unauthorized();
+    const device = toSessionDeviceMeta(await extractDeviceInfo(req));
+    const result = await authService.becomeHost(
+      req.user.userId,
+      req.body as Parameters<typeof authService.becomeHost>[1],
+      device,
+    );
+    res.status(201).json({
+      success: true,
+      message: "Workspace created.",
+      data: result,
+    });
+  },
+);
+
 export const VerifyLoginEmailOtpHandler = asyncHandler(
   async (req: Request, res: Response): Promise<void> => {
     const { email, code } = req.body as { email: string; code: string };
@@ -137,18 +136,6 @@ export const VerifyLoginEmailOtpHandler = asyncHandler(
       success: true,
       message: "Login successful.",
       data: tokens,
-    });
-  },
-);
-
-export const ConfirmEmailHandler = asyncHandler(
-  async (req: Request, res: Response): Promise<void> => {
-    await authService.confirmEmail(
-      req.body as Parameters<typeof authService.confirmEmail>[0],
-    );
-    res.status(200).json({
-      success: true,
-      message: "Email verified. You may now complete registration.",
     });
   },
 );
@@ -235,18 +222,6 @@ export const ConfirmPasswordResetHandler = asyncHandler(
   async (req: Request, res: Response): Promise<void> => {
     const result = await authService.confirmPasswordReset(req.body);
     res.status(200).json({ success: true, message: result.message });
-  },
-);
-
-export const ResendOtpHandler = asyncHandler(
-  async (req: Request, res: Response): Promise<void> => {
-    const { email } = req.body as { email: string };
-    const result = await authService.resendOtp(email);
-    res.status(200).json({
-      success: true,
-      message: result.message,
-      ...(result.debug ? { debug: result.debug } : {}),
-    });
   },
 );
 

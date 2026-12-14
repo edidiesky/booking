@@ -21,6 +21,8 @@ import {
   AddCustomDomainHandler,
   VerifyCustomDomainHandler,
   RemoveCustomDomainHandler,
+  SlugAvailableHandler,
+  GetSetupStatusHandler,
 } from "./tenant.controller";
 import { requirePermission } from "../../middleware/require-permission.middleware";
 import { requireInternalSecret } from "../../middleware/internal.middleware";
@@ -51,10 +53,27 @@ const cancellationPolicySchema = Joi.object({
     .required(),
 });
 
+const slugAvailableSchema = Joi.object({
+  slug: Joi.string()
+    .trim()
+    .lowercase()
+    .min(3)
+    .max(50)
+    .pattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    .required(),
+}).required();
+
 const router = Router();
 
 // static routes
 router.get("/me", authenticate, GetMyTenantHandler);
+router.get("/me/setup-status", authenticate, requireTenantMember, GetSetupStatusHandler);
+router.get(
+  "/slug-available",
+  authenticate,
+  validate(slugAvailableSchema, "query"),
+  SlugAvailableHandler,
+);
 router.patch(
   "/me/settings",
   authenticate,

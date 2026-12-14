@@ -1,4 +1,6 @@
 import bcrypt from "bcryptjs";
+import { randomInt } from "crypto";
+import type { PoolClient } from "pg";
 import jwt from "jsonwebtoken";
 import Joi from "joi";
 import { nanoid } from "nanoid";
@@ -30,6 +32,13 @@ import { sessionRepository } from "../session/session.repository";
 import { idleTrackingRepository } from "./idleTracking.repository";
 import { instrumentService } from "../../utils/instrumentService";
 import { measureAuthOp } from "../../utils/metrics";
+import {
+  MAX_ATTEMPTS,
+  clearAttempts,
+  countAttempt,
+  issueAuthCode,
+  verifyAuthCode,
+} from "./authCode";
 
 const googleClient = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID,
@@ -37,25 +46,21 @@ const googleClient = new OAuth2Client(
   process.env.GOOGLE_REDIRECT_URI,
 );
 
+// Compared against when the email is unknown so response time does not
+// reveal whether an account exists.
+const DUMMY_PASSWORD_HASH =
+  "$2a$12$zYoOOh8CJUX/IAK5dssKQOAmO6s2p/bmlGV8Cxv8jaf5svZkvLkqq";
+
 const TWO_FACTOR_CHALLENGE_TTL_SEC = 5 * 60;
 const twoFactorChallengeKey = (token: string) => `2fa-challenge:${token}`;
 
 const JWT_EXPIRY_SEC = 15 * 60;
 const REFRESH_EXPIRY_SEC = 7 * 24 * 60 * 60;
-const ONBOARDING_TTL_SEC = 60 * 60;
 const PASSWORD_RESET_TTL_SEC = 15 * 60;
 
-const onboardingKey = (email: string) => `onboarding:${email}`;
 const refreshKey = (token: string) => `refresh:${token}`;
 const blocklistKey = (userId: string) => `blocklist:${userId}`;
 const passwordResetKey = (token: string) => `password-reset:${token}`;
-
-interface OnboardingState {
-  step: "email_sent" | "email_verified" | "complete";
-  passwordHash: string;
-  token?: string;
-  tokenExpiresAt?: number;
-}
 
 export type SessionDeviceMeta = {
   deviceLabel: string;
@@ -83,28 +88,21 @@ function signAccessToken(
   );
 }
 
-export interface InitiateOnboardingInput {
+export interface RequestCodeInput {
   email: string;
-  password: string;
+  intent: "guest" | "host";
 }
 
-export interface ConfirmEmailInput {
-  email: string;
-  token: string;
-}
-
-export interface RegisterGuestInput {
-  email: string;
-  firstName: string;
-  lastName: string;
-  phone?: string;
-}
-
-export interface RegisterHostInput extends RegisterGuestInput {
+export interface BecomeHostInput {
   tenantName: string;
   tenantSlug: string;
-  platformFeePct?: number;
 }
+
+type TwoFactorChallenge = {
+  twoFactorRequired: true;
+  challengeToken: string;
+  method: "totp";
+};
 
 export interface LoginInput {
   email: string;
@@ -124,341 +122,6 @@ export interface AuthTokens {
 }
 
 export class AuthService {
-  async initiateOnboarding(
-    input: InitiateOnboardingInput,
-  ): Promise<{ message: string; debug?: string }> {
-    const email = input.email.toLowerCase().trim();
-
-    if (await userRepository.emailExists(email)) {
-      throw AppError.conflict("An account with this email already exists.");
-    }
-
-    const passwordHash = await bcrypt.hash(input.password, 12);
-    const token = Math.floor(100_000 + Math.random() * 900_000).toString();
-
-    const state: OnboardingState = {
-      step: "email_sent",
-      passwordHash,
-      token,
-      tokenExpiresAt: Date.now() + 15 * 60 * 1_000,
-    };
-
-    await redisClient.set(
-      onboardingKey(email),
-      JSON.stringify(state),
-      "EX",
-      ONBOARDING_TTL_SEC,
-    );
-
-    logger.info("onboarding_initiated", {
-      event: "onboarding_initiated",
-      email,
-      requestId: requestContext.get()?.requestId,
-    });
-
-    // Fire-and-forget: publish OTP notification
-    // Promise.allSettled ensures a publish failure never breaks registration
-    void Promise.allSettled([
-      publishNotifyAuthOtp({
-        notificationId: uuid(),
-        email,
-        firstName: email.split("@")[0], // best guess before we have a name
-        otp: token,
-      }),
-    ]);
-
-    const isDev = process.env.NODE_ENV !== "production";
-    return {
-      message: "OTP sent to your email. Please verify to continue.",
-      ...(isDev ? { debug: token } : {}),
-    };
-  }
-
-  async confirmEmail(input: ConfirmEmailInput): Promise<void> {
-    const email = input.email.toLowerCase().trim();
-    const raw = await redisClient.get(onboardingKey(email));
-
-    if (!raw)
-      throw AppError.badRequest("No onboarding session found. Please restart.");
-
-    const state = JSON.parse(raw) as OnboardingState;
-
-    if (state.token !== input.token) {
-      throw AppError.badRequest("The OTP provided is not valid.");
-    }
-    if (Date.now() > (state.tokenExpiresAt ?? 0)) {
-      throw AppError.badRequest(
-        "OTP has expired. Please restart the registration.",
-      );
-    }
-
-    state.step = "email_verified";
-    await redisClient.set(
-      onboardingKey(email),
-      JSON.stringify(state),
-      "EX",
-      ONBOARDING_TTL_SEC,
-    );
-
-    logger.info("email_confirmed", {
-      event: "email_confirmed",
-      email,
-      requestId: requestContext.get()?.requestId,
-    });
-  }
-
-  async registerGuest(
-    input: RegisterGuestInput,
-    device?: SessionDeviceMeta,
-  ): Promise<AuthTokens> {
-    const email = input.email.toLowerCase().trim();
-    const raw = await redisClient.get(onboardingKey(email));
-
-    if (!raw)
-      throw AppError.badRequest(
-        "Please verify your email before completing registration.",
-      );
-
-    const state = JSON.parse(raw) as OnboardingState;
-    if (state.step !== "email_verified") {
-      throw AppError.badRequest(
-        "Please verify your email before completing registration.",
-      );
-    }
-
-    const { passwordHash } = state;
-    let userId!: string;
-
-    await withTransaction(async (client) => {
-      if (await userRepository.emailExists(email)) {
-        throw AppError.conflict("An account with this email already exists.");
-      }
-
-      const user = await userRepository.create(
-        {
-          email,
-          passwordHash,
-          userType: "guest",
-          firstName: input.firstName,
-          lastName: input.lastName,
-          phone: input.phone,
-        },
-        client,
-      );
-      userId = user.id;
-
-      await userRepository.updateById(
-        userId,
-        { status: "active", is_email_verified: true },
-        client,
-      );
-      await profileRepository.create(
-        { userId, displayName: `${input.firstName} ${input.lastName}`.trim() },
-        client,
-      );
-      const guestRole = await roleRepository.findBySlug("guest");
-      if (!guestRole) {
-        throw AppError.internal(
-          "guest system role is not seeded. Registration cannot proceed.",
-        );
-      }
-      await userRoleRepository.assign(
-        {
-          userId,
-          tenantId: null,
-          roleId: guestRole.id,
-          assignedBy: userId,
-          reason: "Initial registration",
-        },
-        client,
-      );
-    });
-
-    await redisClient.del(onboardingKey(email));
-    await auditRepository.log({
-      action: "created",
-      resource: "user",
-      resourceId: userId,
-      userId,
-    });
-
-    // Publish welcome notification after successful registration
-    void Promise.allSettled([
-      publishNotifyAuthRegistered({
-        notificationId: uuid(),
-        email,
-        firstName: input.firstName,
-        lastName: input.lastName,
-        userType: "guest",
-      }),
-    ]);
-
-    logger.info("guest_registered", {
-      event: "guest_registered",
-      userId,
-      requestId: requestContext.get()?.requestId,
-    });
-
-    return this._buildTokens(
-      userId,
-      "guest",
-      `${input.firstName} ${input.lastName}`,
-      undefined,
-      device,
-    );
-  }
-
-  async registerHost(
-    input: RegisterHostInput,
-    device?: SessionDeviceMeta,
-  ): Promise<AuthTokens> {
-    const email = input.email.toLowerCase().trim();
-    const raw = await redisClient.get(onboardingKey(email));
-
-    if (!raw)
-      throw AppError.badRequest(
-        "Please verify your email before completing registration.",
-      );
-
-    const state = JSON.parse(raw) as OnboardingState;
-    if (state.step !== "email_verified") {
-      throw AppError.badRequest(
-        "Please verify your email before completing registration.",
-      );
-    }
-
-    if (await tenantRepository.slugExists(input.tenantSlug)) {
-      throw AppError.conflict(
-        "This business URL is already taken. Please choose another.",
-      );
-    }
-
-    const { passwordHash } = state;
-    let userId!: string;
-    let tenantId!: string;
-
-    await withTransaction(async (client) => {
-      if (await userRepository.emailExists(email))
-        throw AppError.conflict("Email already registered.");
-
-      const user = await userRepository.create(
-        {
-          email,
-          passwordHash,
-          userType: "host:admin",
-          firstName: input.firstName,
-          lastName: input.lastName,
-          phone: input.phone,
-        },
-        client,
-      );
-      userId = user.id;
-
-      const tenant = await tenantRepository.create(
-        {
-          slug: input.tenantSlug,
-          name: input.tenantName,
-          ownerUserId: userId,
-          platformFeePct: input.platformFeePct ?? 10.0,
-        },
-        client,
-      );
-      tenantId = tenant.id;
-
-      await userRepository.updateById(
-        userId,
-        { status: "active", is_email_verified: true, tenant_id: tenantId },
-        client,
-      );
-      await profileRepository.create(
-        { userId, displayName: `${input.firstName} ${input.lastName}`.trim() },
-        client,
-      );
-      const hostRole = await roleRepository.findBySlug("host:admin");
-      if (!hostRole) {
-        throw AppError.internal(
-          "host:admin system role is not seeded. Registration cannot proceed.",
-        );
-      }
-
-      const subdomainCandidate = await tenantService.resolveAndClaimSubdomain(
-        tenantId,
-        input.tenantSlug,
-        client,
-      );
-
-      await userRoleRepository.assign(
-        {
-          userId,
-          tenantId,
-          roleId: hostRole.id,
-          assignedBy: userId,
-          reason: "Initial registration",
-        },
-        client,
-      );
-
-      await client.query(
-        `SELECT set_config('app.current_tenant_id', $1, true)`,
-        [tenantId],
-      );
-
-      await auditEventRepository.record(
-        {
-          tenantId,
-          actor: {
-            type: "user",
-            id: userId,
-            email,
-            name: `${input.firstName} ${input.lastName}`.trim(),
-          },
-          action: "tenant.registered",
-          targetType: "tenant",
-          targetId: tenantId,
-          after: { subdomain: subdomainCandidate },
-          outcome: "allowed",
-          requestId: requestContext.get()?.requestId,
-        },
-        client,
-      );
-    });
-
-    await redisClient.del(onboardingKey(email));
-    await auditRepository.log({
-      action: "created",
-      resource: "tenant",
-      resourceId: tenantId,
-      userId,
-    });
-
-    void Promise.allSettled([
-      publishNotifyAuthRegistered({
-        notificationId: uuid(),
-        email,
-        firstName: input.firstName,
-        lastName: input.lastName,
-        userType: "host:admin",
-        tenantName: input.tenantName,
-        tenantSlug: input.tenantSlug,
-      }),
-    ]);
-
-    logger.info("host_registered", {
-      event: "host_registered",
-      userId,
-      tenantId,
-      requestId: requestContext.get()?.requestId,
-    });
-
-    return this._buildTokens(
-      userId,
-      "host:admin",
-      `${input.firstName} ${input.lastName}`,
-      tenantId,
-      device,
-    );
-  }
-
   async refreshToken(
     token: string,
   ): Promise<{ accessToken: string; refreshToken: string }> {
@@ -570,50 +233,6 @@ export class AuthService {
       sessionId,
       requestId: requestContext.get()?.requestId,
     });
-  }
-
-  async resendOtp(email: string): Promise<{ message: string; debug?: string }> {
-    const normalised = email.toLowerCase().trim();
-    const raw = await redisClient.get(onboardingKey(normalised));
-    if (!raw)
-      throw AppError.badRequest(
-        "No onboarding session found. Please restart registration.",
-      );
-
-    const state = JSON.parse(raw) as OnboardingState;
-    const token = Math.floor(100_000 + Math.random() * 900_000).toString();
-
-    state.token = token;
-    state.tokenExpiresAt = Date.now() + 15 * 60 * 1_000;
-
-    await redisClient.set(
-      onboardingKey(normalised),
-      JSON.stringify(state),
-      "EX",
-      ONBOARDING_TTL_SEC,
-    );
-
-    // Re-publish OTP notification
-    void Promise.allSettled([
-      publishNotifyAuthOtp({
-        notificationId: uuid(),
-        email: normalised,
-        firstName: normalised.split("@")[0],
-        otp: token,
-      }),
-    ]);
-
-    logger.info("otp_resent", {
-      event: "otp_resent",
-      email: normalised,
-      requestId: requestContext.get()?.requestId,
-    });
-
-    const isDev = process.env.NODE_ENV !== "production";
-    return {
-      message: "New OTP sent to your email.",
-      ...(isDev ? { debug: token } : {}),
-    };
   }
 
   async _buildTokens(
@@ -821,6 +440,7 @@ export class AuthService {
     const user = await userRepository.findByEmail(email);
 
     if (!user) {
+      await bcrypt.compare(input.password, DUMMY_PASSWORD_HASH);
       await auditRepository.log({
         action: "login",
         resource: "user",
@@ -899,29 +519,9 @@ export class AuthService {
       throw AppError.forbidden("Please verify your email before logging in.");
     }
 
-    if (user.two_factor_enabled) {
-      const challengeToken = nanoid(32);
-      await redisClient.set(
-        twoFactorChallengeKey(challengeToken),
-        user.id,
-        "EX",
-        TWO_FACTOR_CHALLENGE_TTL_SEC,
-      );
-      await auditRepository.log({
-        action: "login",
-        resource: "user",
-        resourceId: user.id,
-        userId: user.id,
-        newValue: { outcome: "2fa_challenge_issued" },
-      });
-      logger.info("two_factor_challenge_issued", {
-        event: "two_factor_challenge_issued",
-        userId: user.id,
-      });
-      return { twoFactorRequired: true, challengeToken, method: "totp" };
-    }
+    if (user.two_factor_enabled) return this.issueTwoFactorChallenge(user.id);
 
-    const otp = String(Math.floor(100000 + Math.random() * 900000));
+    const otp = String(randomInt(100_000, 1_000_000));
     await redisClient.set(
       `login-otp:${user.email}`,
       JSON.stringify({ userId: user.id, otpHash: await bcrypt.hash(otp, 10) }),
@@ -982,6 +582,12 @@ export class AuthService {
 
     const { userId, otpHash } = parsed;
 
+    const used = await countAttempt("login-otp", normalizedEmail, 10 * 60);
+    if (used > MAX_ATTEMPTS) {
+      await redisClient.del(key);
+      throw AppError.badRequest("Too many attempts. Please sign in again.");
+    }
+
     if (!(await bcrypt.compare(code, otpHash))) {
       await auditRepository.log({
         action: "login",
@@ -994,6 +600,7 @@ export class AuthService {
     }
 
     await redisClient.del(key);
+    await clearAttempts("login-otp", normalizedEmail);
 
     const user = await userRepository.findById(userId);
     if (!user) throw AppError.notFound("User.");
@@ -1301,6 +908,317 @@ export class AuthService {
 
     return { secret, qrCodeDataUrl };
   }
+  private async provisionGuest(
+    client: PoolClient,
+    input: {
+      email: string;
+      passwordHash: string;
+      firstName?: string;
+      lastName?: string;
+      phone?: string;
+      googleId?: string;
+      reason: string;
+    },
+  ): Promise<{ id: string; name: string }> {
+    const user = await userRepository.create(
+      {
+        email: input.email,
+        passwordHash: input.passwordHash,
+        userType: "guest",
+        firstName: input.firstName,
+        lastName: input.lastName,
+        phone: input.phone,
+      },
+      client,
+    );
+    await userRepository.updateById(
+      user.id,
+      {
+        status: "active",
+        is_email_verified: true,
+        google_id: input.googleId,
+      },
+      client,
+    );
+    const name = [input.firstName, input.lastName].filter(Boolean).join(" ");
+    await profileRepository.create(
+      { userId: user.id, displayName: name || undefined },
+      client,
+    );
+    const guestRole = await roleRepository.findBySlug("guest");
+    if (!guestRole) {
+      throw AppError.internal(
+        "guest system role is not seeded. Registration cannot proceed.",
+      );
+    }
+    await userRoleRepository.assign(
+      {
+        userId: user.id,
+        tenantId: null,
+        roleId: guestRole.id,
+        assignedBy: user.id,
+        reason: input.reason,
+      },
+      client,
+    );
+    return { id: user.id, name };
+  }
+
+  /** Creates the tenant, claims its subdomain and makes the user its admin. */
+  private async provisionTenant(
+    client: PoolClient,
+    input: {
+      userId: string;
+      email: string;
+      ownerName: string;
+      tenantName: string;
+      tenantSlug: string;
+      reason: string;
+    },
+  ): Promise<string> {
+    const tenant = await tenantRepository.create(
+      {
+        slug: input.tenantSlug,
+        name: input.tenantName,
+        ownerUserId: input.userId,
+      },
+      client,
+    );
+    await userRepository.updateById(
+      input.userId,
+      { tenant_id: tenant.id },
+      client,
+    );
+    const hostRole = await roleRepository.findBySlug("host:admin");
+    if (!hostRole) {
+      throw AppError.internal(
+        "host:admin system role is not seeded. Registration cannot proceed.",
+      );
+    }
+    const subdomain = await tenantService.resolveAndClaimSubdomain(
+      tenant.id,
+      input.tenantSlug,
+      client,
+    );
+    await userRoleRepository.assign(
+      {
+        userId: input.userId,
+        tenantId: tenant.id,
+        roleId: hostRole.id,
+        assignedBy: input.userId,
+        reason: input.reason,
+      },
+      client,
+    );
+    await client.query(
+      `SELECT set_config('app.current_tenant_id', $1, true)`,
+      [tenant.id],
+    );
+    await auditEventRepository.record(
+      {
+        tenantId: tenant.id,
+        actor: {
+          type: "user",
+          id: input.userId,
+          email: input.email,
+          name: input.ownerName,
+        },
+        action: "tenant.registered",
+        targetType: "tenant",
+        targetId: tenant.id,
+        after: { subdomain },
+        outcome: "allowed",
+        requestId: requestContext.get()?.requestId,
+      },
+      client,
+    );
+    return tenant.id;
+  }
+
+  private async issueTwoFactorChallenge(
+    userId: string,
+  ): Promise<TwoFactorChallenge> {
+    const challengeToken = nanoid(32);
+    await redisClient.set(
+      twoFactorChallengeKey(challengeToken),
+      userId,
+      "EX",
+      TWO_FACTOR_CHALLENGE_TTL_SEC,
+    );
+    await auditRepository.log({
+      action: "login",
+      resource: "user",
+      resourceId: userId,
+      userId,
+      newValue: { outcome: "2fa_challenge_issued" },
+    });
+    logger.info("two_factor_challenge_issued", {
+      event: "two_factor_challenge_issued",
+      userId,
+    });
+    return { twoFactorRequired: true, challengeToken, method: "totp" };
+  }
+
+  /**
+   * Always resolves the same way, whether or not the email has an account or
+   * the request was throttled, so the endpoint cannot be used to probe emails.
+   */
+  async requestCode(input: RequestCodeInput): Promise<void> {
+    const email = input.email.toLowerCase().trim();
+    const code = await issueAuthCode(email);
+    if (!code) return;
+
+    if (process.env.NODE_ENV === "development") {
+      logger.info("auth_code_dev_only", { event: "auth_code_dev_only", email, code });
+      return;
+    }
+    publishNotifyAuthOtp({
+      notificationId: uuid(),
+      email,
+      firstName: "there",
+      otp: code,
+    });
+  }
+
+  /** Signs in with an emailed code, creating a guest account on first use. */
+  async verifyCode(
+    emailInput: string,
+    code: string,
+    device?: SessionDeviceMeta,
+  ): Promise<AuthTokens | TwoFactorChallenge> {
+    const email = emailInput.toLowerCase().trim();
+    await verifyAuthCode(email, code);
+
+    let user = await userRepository.findByEmail(email);
+
+    if (!user) {
+      const passwordHash = await bcrypt.hash(nanoid(32), 12);
+      let userId!: string;
+      await withTransaction(async (client) => {
+        const guest = await this.provisionGuest(client, {
+          email,
+          passwordHash,
+          reason: "Signed up with email code",
+        });
+        userId = guest.id;
+      });
+      await auditRepository.log({
+        action: "created",
+        resource: "user",
+        resourceId: userId,
+        userId,
+      });
+      publishNotifyAuthRegistered({
+        notificationId: uuid(),
+        email,
+        firstName: "there",
+        lastName: "",
+        userType: "guest",
+      });
+      user = await userRepository.findByIdWithSecrets(userId);
+      if (!user) throw AppError.internal("User creation failed unexpectedly.");
+    } else {
+      if (user.status === "suspended")
+        throw AppError.forbidden(
+          "Your account has been suspended. Contact support.",
+        );
+      if (user.status === "inactive")
+        throw AppError.forbidden("Your account is inactive.");
+      if (!user.is_email_verified) {
+        await userRepository.updateById(user.id, { is_email_verified: true });
+      }
+    }
+
+    if (user.two_factor_enabled) return this.issueTwoFactorChallenge(user.id);
+
+    await userRepository.updateById(user.id, { last_active_at: new Date() });
+    await auditRepository.log({
+      action: "login",
+      resource: "user",
+      resourceId: user.id,
+      userId: user.id,
+      newValue: { outcome: "success", via: "email_code" },
+    });
+    logger.info("user_logged_in_email_code", {
+      event: "user_logged_in_email_code",
+      userId: user.id,
+      requestId: requestContext.get()?.requestId,
+    });
+
+    const name = [user.first_name, user.last_name].filter(Boolean).join(" ");
+    return this._buildTokens(
+      user.id,
+      user.user_type,
+      name,
+      user.tenant_id ?? undefined,
+      device,
+    );
+  }
+
+  /** Upgrades the signed in guest to a host admin and re-issues tokens. */
+  async becomeHost(
+    userId: string,
+    input: BecomeHostInput,
+    device?: SessionDeviceMeta,
+  ): Promise<AuthTokens> {
+    const user = await userRepository.findById(userId);
+    if (!user) throw AppError.notFound("User.");
+    if (user.user_type !== "guest") {
+      throw AppError.conflict("This account already has a workspace.");
+    }
+    if (
+      (await tenantRepository.slugExists(input.tenantSlug)) ||
+      (await tenantRepository.findBySubdomain(input.tenantSlug))
+    ) {
+      throw AppError.conflict(
+        "This business URL is already taken. Please choose another.",
+      );
+    }
+
+    let tenantId!: string;
+    await withTransaction(async (client) => {
+      const promoted = await userRepository.promoteGuestToHost(userId, client);
+      if (!promoted) {
+        throw AppError.conflict("This account already has a workspace.");
+      }
+      tenantId = await this.provisionTenant(client, {
+        userId,
+        email: user.email,
+        ownerName: [user.first_name, user.last_name].filter(Boolean).join(" "),
+        tenantName: input.tenantName,
+        tenantSlug: input.tenantSlug,
+        reason: "Upgraded from guest",
+      });
+    });
+
+    // Other sessions still carry a guest token, so drop them.
+    await sessionVersionRepository.bump(userId);
+    await auditRepository.log({
+      action: "created",
+      resource: "tenant",
+      resourceId: tenantId,
+      userId,
+    });
+    publishNotifyAuthRegistered({
+      notificationId: uuid(),
+      email: user.email,
+      firstName: user.first_name || "there",
+      lastName: user.last_name ?? "",
+      tenantName: input.tenantName,
+      tenantSlug: input.tenantSlug,
+      userType: "host:admin",
+    });
+    logger.info("host_workspace_created", {
+      event: "host_workspace_created",
+      userId,
+      tenantId,
+      requestId: requestContext.get()?.requestId,
+    });
+
+    const name = [user.first_name, user.last_name].filter(Boolean).join(" ");
+    return this._buildTokens(userId, "host:admin", name, tenantId, device);
+  }
+
   async loginWithGoogle(
     code: string,
     codeVerifier: string,
@@ -1340,18 +1258,19 @@ export class AuthService {
         // never-revealed value, this account can only ever log in via
         // Google unless a separate "set a password" flow is added later.
         const randomPassword = await bcrypt.hash(nanoid(32), 12);
-        const created = await userRepository.create({
-          email: payload.email,
-          passwordHash: randomPassword,
-          userType: "guest",
-          firstName: payload.given_name,
-          lastName: payload.family_name,
+        let createdId!: string;
+        await withTransaction(async (client) => {
+          const guest = await this.provisionGuest(client, {
+            email: payload.email!,
+            passwordHash: randomPassword,
+            firstName: payload.given_name,
+            lastName: payload.family_name,
+            googleId: payload.sub,
+            reason: "Signed up with Google",
+          });
+          createdId = guest.id;
         });
-        await userRepository.updateById(created.id, {
-          google_id: payload.sub,
-          is_email_verified: true,
-        });
-        user = await userRepository.findByIdWithSecrets(created.id);
+        user = await userRepository.findByIdWithSecrets(createdId);
         if (!user)
           throw AppError.internal("User creation failed unexpectedly.");
       }
@@ -1389,13 +1308,8 @@ export class AuthService {
 }
 
 export const authService = instrumentService(new AuthService(), measureAuthOp, {
-  initiateOnboarding: "initiate_onboarding",
-  confirmEmail: "confirm_email",
-  registerGuest: "register_guest",
-  registerHost: "register_host",
   refreshToken: "refresh_token",
   logout: "logout",
-  resendOtp: "resend_otp",
   changePassword: "change_password",
   requestPasswordReset: "request_password_reset",
   confirmPasswordReset: "confirm_password_reset",
@@ -1403,5 +1317,8 @@ export const authService = instrumentService(new AuthService(), measureAuthOp, {
   verifyLoginEmailOtp: "verify_email_otp",
   verifyTwoFactorLogin: "verify_totp",
   loginWithGoogle: "login_google",
+  requestCode: "request_code",
+  verifyCode: "verify_code",
+  becomeHost: "become_host",
   disableTwoFactor: "disable_2fa",
 });

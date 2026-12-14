@@ -22,6 +22,33 @@ import {
 } from "../../utils/domainVerification";
 import { PoolClient } from "pg";
 export const tenantService = {
+  async getSetupStatus(tenantId: string) {
+    const row = await tenantRepository.getSetupStatus(tenantId);
+    if (!row) throw AppError.notFound("Workspace.");
+    return {
+      property: row.has_property,
+      payouts: row.has_payout,
+      team: row.has_teammate,
+    };
+  },
+
+  async checkSlugAvailable(
+    slug: string,
+  ): Promise<{ available: boolean; suggestion?: string }> {
+    const taken = async (candidate: string) =>
+      (await tenantRepository.slugExists(candidate)) ||
+      Boolean(await tenantRepository.findBySubdomain(candidate));
+
+    if (!(await taken(slug))) return { available: true };
+    for (let n = 1; n <= 10; n++) {
+      const candidate = `${slug.slice(0, 46)}-${n}`;
+      if (!(await taken(candidate))) {
+        return { available: false, suggestion: candidate };
+      }
+    }
+    return { available: false };
+  },
+
   async getMyTenant(tenantId: string) {
     const tenant = await tenantRepository.findById(tenantId);
     if (!tenant) throw AppError.notFound("Tenant not found.");

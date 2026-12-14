@@ -93,6 +93,23 @@ export const UpdateCancellationPolicyHandler = asyncHandler(
   },
 );
 
+export const GetSetupStatusHandler = asyncHandler(
+  async (req: Request, res: Response): Promise<void> => {
+    const tenantId = req.tenantId ?? req.user?.tenantId;
+    if (!tenantId) throw AppError.badRequest("Tenant context required.");
+    const data = await tenantService.getSetupStatus(tenantId);
+    res.status(200).json({ success: true, data });
+  },
+);
+
+export const SlugAvailableHandler = asyncHandler(
+  async (req: Request, res: Response): Promise<void> => {
+    const { slug } = req.query as { slug: string };
+    const data = await tenantService.checkSlugAvailable(slug);
+    res.status(200).json({ success: true, data });
+  },
+);
+
 export const ClaimSubdomainHandler = asyncHandler(
   async (req: Request, res: Response): Promise<void> => {
     if (!req.tenantId || !req.user)

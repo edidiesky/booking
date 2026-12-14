@@ -2,10 +2,6 @@ import { Router } from "express";
 import { validate } from "../../middleware/validate.middleware";
 import { authenticate } from "../../middleware/auth.middleware";
 import {
-  InitiateOnboardingHandler,
-  ConfirmEmailHandler,
-  RegisterGuestHandler,
-  RegisterHostHandler,
   LoginHandler,
   RefreshTokenHandler,
   LogoutHandler,
@@ -13,56 +9,43 @@ import {
   ChangePasswordHandler,
   RequestPasswordResetHandler,
   ConfirmPasswordResetHandler,
-  ResendOtpHandler,
   SetupTwoFactorHandler,
   VerifyEnableTwoFactorHandler,
   DisableTwoFactorHandler,
   VerifyTwoFactorLoginHandler,
   GoogleOAuthHandler,
   VerifyLoginEmailOtpHandler,
+  RequestCodeHandler,
+  VerifyCodeHandler,
+  BecomeHostHandler,
 } from "./auth.controller";
 import {
-  initiateSchema,
-  confirmEmailSchema,
-  registerGuestSchema,
-  registerHostSchema,
   loginSchema,
   refreshSchema,
-  resendOtpSchema,
   verifyEnableTwoFactorSchema,
   disableTwoFactorSchema,
   verifyTwoFactorLoginSchema,
   oauthGoogleSchema,
   verifyLoginEmailOtpSchema,
+  requestCodeSchema,
+  verifyCodeSchema,
+  becomeHostSchema,
 } from "./auth.validator";
 
 const router = Router();
 router.post("/oauth/google", validate(oauthGoogleSchema), GoogleOAuthHandler);
 router.post(
-  "/onboarding/initiate",
-  validate(initiateSchema),
-  InitiateOnboardingHandler,
-);
-router.post(
-  "/onboarding/confirm",
-  validate(confirmEmailSchema),
-  ConfirmEmailHandler,
-);
-router.post("/onboarding/resend", validate(resendOtpSchema), ResendOtpHandler);
-router.post(
-  "/register/guest",
-  validate(registerGuestSchema),
-  RegisterGuestHandler,
-);
-router.post(
-  "/register/host",
-  validate(registerHostSchema),
-  RegisterHostHandler,
-);
-router.post(
   "/login/verify-email-otp",
   validate(verifyLoginEmailOtpSchema),
   VerifyLoginEmailOtpHandler,
+);
+router.post("/code/request", validate(requestCodeSchema), RequestCodeHandler);
+router.post("/code/verify", validate(verifyCodeSchema), VerifyCodeHandler);
+router.post(
+  "/host/setup",
+  authenticate,
+  validate(becomeHostSchema),
+  BecomeHostHandler,
 );
 router.post("/login", validate(loginSchema), LoginHandler);
 router.post("/refresh", validate(refreshSchema), RefreshTokenHandler);
