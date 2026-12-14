@@ -14,18 +14,18 @@ export default function AdminHeader() {
           style={{ color: "var(--color-muted-stone)" }}
         >
           <Search size={15} />
-          <span className="text-xs hidden sm:block">Search or press ⌘K</span>
+          <span className="text-sm hidden sm:block">Search or press ⌘K</span>
         </button>
 
         <div className="flex items-center gap-3">
-          <span className="text-[10px] px-2.5 py-1 rounded-full" style={{ backgroundColor: "#fee2e2", color: "#991b1b" }}>
+          <span className="text-[10px] bold px-2.5 py-1 rounded-xl" style={{ backgroundColor: "#fee2e2", color: "#991b1b" }}>
             Platform Admin
           </span>
           <Link
             to="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center gap-1.5 text-xs px-4 py-1.5 rounded-full border transition-opacity hover:opacity-70"
+            className="hidden sm:flex items-center gap-1.5 text-sm bold px-4 py-1.5 rounded-xl border transition-opacity hover:opacity-70"
             style={{ color: "var(--color-muted-stone)", borderColor: "var(--color-fog)" }}
           >
             View site

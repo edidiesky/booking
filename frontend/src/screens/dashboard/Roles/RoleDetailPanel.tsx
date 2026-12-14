@@ -78,14 +78,14 @@ export default function RoleDetailPanel({ roleId }: Props) {
       <div>
         <div className="flex items-center gap-2">
           <h4
-            className="text-xs lg:text-base"
+            className="text-sm lg:text-base"
             style={{ color: "var(--color-ink)" }}
           >
             {role.name}
           </h4>
           {role.isSystem && (
             <span
-              className="text-[10px] px-2 py-0.5 rounded-full"
+              className="text-[10px] bold px-2 py-0.5 rounded-xl"
               style={{ backgroundColor: "#f2f0ed", color: "#4c4c4c" }}
             >
               System role
@@ -94,7 +94,7 @@ export default function RoleDetailPanel({ roleId }: Props) {
         </div>
         {role.description && (
           <p
-            className="text-xs lg:text-[13px]   mt-1"
+            className="text-sm lg:text-base  mt-1"
             style={{ color: "#777b86" }}
           >
             {role.description}
@@ -103,7 +103,7 @@ export default function RoleDetailPanel({ roleId }: Props) {
       </div>
 
       <div
-        className="flex items-center gap-2 text-xs"
+        className="flex items-center gap-2 text-sm"
         style={{ color: "#777b86" }}
       >
         <Users size={13} />
@@ -116,7 +116,7 @@ export default function RoleDetailPanel({ roleId }: Props) {
           {members.map((m) => (
             <span
               key={m.userId}
-              className="text-xs lg:text-[13px]   px-2.5 py-1 rounded-full"
+              className="text-sm lg:text-base  px-2.5 py-1 rounded-xl"
               style={{ backgroundColor: "#f2f0ed", color: "var(--color-ink)" }}
             >
               {[m.firstName, m.lastName].filter(Boolean).join(" ") ||
@@ -129,7 +129,7 @@ export default function RoleDetailPanel({ roleId }: Props) {
 
       <div className="border-t pt-5" style={{ borderColor: "#f2f0ed" }}>
         <p
-          className="text-xs lg:text-[13px]  mb-4"
+          className="text-sm lg:text-base mb-4"
           style={{ color: "#166534" }}
         >
           Included Permissions
@@ -138,7 +138,7 @@ export default function RoleDetailPanel({ roleId }: Props) {
           {Object.entries(grouped).map(([category, perms]) => (
             <div key={category}>
               <p
-                className="text-xs lg:text-[13px]     mb-2"
+                className="text-sm lg:text-base    mb-2"
                 style={{ color: "var(--color-ink)" }}
               >
                 {category}
@@ -151,7 +151,7 @@ export default function RoleDetailPanel({ roleId }: Props) {
                       key={p.id}
                       onClick={() => toggle(p.id)}
                       title={p.description}
-                      className="flex items-center gap-1.5 text-xs lg:text-[13px]     px-3 py-1.5 rounded-full border transition-colors"
+                      className="flex items-center gap-1.5 text-sm lg:text-base    px-3 py-1.5 rounded-xl border transition-colors"
                       style={
                         included
                           ? {
@@ -184,7 +184,7 @@ export default function RoleDetailPanel({ roleId }: Props) {
         >
           <button
             onClick={() => setSelectedIds(originalIds)}
-            className="text-xs lg:text-[13px]     px-4 py-2"
+            className="text-sm lg:text-base    px-4 py-2"
             style={{ color: "#777b86" }}
           >
             Discard
@@ -192,7 +192,7 @@ export default function RoleDetailPanel({ roleId }: Props) {
           <button
             onClick={handleSave}
             disabled={saving}
-            className="text-xs lg:text-[13px]     px-5 py-2 rounded-full disabled:opacity-50"
+            className="text-sm lg:text-base    px-5 py-2 rounded-xl disabled:opacity-50"
             style={{
               backgroundColor: "var(--color-ink)",
               color: "var(--color-canvas)",

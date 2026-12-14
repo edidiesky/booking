@@ -48,7 +48,7 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMobileOpen(true)}
-            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#f2f0ed] transition-colors"
+            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-xl hover:bg-[#f2f0ed] transition-colors"
           >
             <Menu size={18} style={{ color: "var(--color-ink)" }} />
           </button>
@@ -58,7 +58,7 @@ export default function Header() {
             style={{ color: "var(--color-muted-stone)" }}
           >
             <Search size={15} />
-            <span className="text-xs lg:text-[13px]   hidden sm:block">
+            <span className="text-sm lg:text-base  hidden sm:block">
               Search or press ⌘K
             </span>
           </button> */}
@@ -71,7 +71,7 @@ export default function Header() {
           {storefrontUrl && (
             <button
               onClick={handleCopyStorefrontLink}
-              className="hidden sm:flex items-center gap-1.5 text-xs lg:text-[13px] px-4 py-1.5 rounded-full border transition-opacity hover:opacity-70"
+              className="hidden sm:flex items-center gap-1.5 text-sm lg:text-basepx-4 py-1.5 rounded-xl border transition-opacity hover:opacity-70"
               style={{
                 color: copied ? "var(--color-ink)" : "var(--color-muted-stone)",
                 borderColor: "var(--color-fog)",
@@ -88,7 +88,7 @@ export default function Header() {
             to="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center gap-1.5 text-xs lg:text-[13px]     px-4 py-1.5 rounded-full border transition-opacity hover:opacity-70"
+            className="hidden sm:flex items-center gap-1.5 text-sm lg:text-base    px-4 py-1.5 rounded-xl border transition-opacity hover:opacity-70"
             style={{
               color: "var(--color-muted-stone)",
               borderColor: "var(--color-fog)",

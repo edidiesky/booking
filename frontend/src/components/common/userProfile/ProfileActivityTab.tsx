@@ -14,7 +14,7 @@ export default function ProfileActivityTab({ userId }: Props) {
 
   if (isLoading) {
     return (
-      <div className="p-6 text-xs text-[#a3a6af]">Loading activity...</div>
+      <div className="p-6 text-sm text-[#a3a6af]">Loading activity...</div>
     );
   }
 
@@ -33,7 +33,7 @@ export default function ProfileActivityTab({ userId }: Props) {
         <div key={e.id} className="flex gap-3">
           <div className="flex flex-col items-center pt-1">
             <span
-              className="w-2 h-2 rounded-full shrink-0"
+              className="w-2 h-2 rounded-xl shrink-0"
               style={{
                 backgroundColor: e.outcome === "denied" ? "#dc2626" : "#22c55e",
               }}
@@ -43,13 +43,13 @@ export default function ProfileActivityTab({ userId }: Props) {
             className="min-w-0 flex-1 pb-3 border-b last:border-0"
             style={{ borderColor: "#f2f0ed" }}
           >
-            <p className="text-sm text-[#17191c] ">{e.action}</p>
+            <p className="text-base text-[#17191c] ">{e.action}</p>
             {e.changedFields && e.changedFields.length > 0 && (
-              <p className="text-xs text-[#a3a6af] mt-0.5">
+              <p className="text-sm text-[#a3a6af] mt-0.5">
                 Changed: {e.changedFields.join(", ")}
               </p>
             )}
-            <p className="text-xs text-[#a3a6af] mt-0.5">
+            <p className="text-sm text-[#a3a6af] mt-0.5">
               {new Date(e.occurredAt).toLocaleString()}
             </p>
           </div>

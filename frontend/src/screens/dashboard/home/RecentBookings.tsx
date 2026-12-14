@@ -21,10 +21,10 @@ export default function RecentBookings({ bookings }: Props) {
         className="flex items-center justify-between px-5 py-4 border-b"
         style={{ borderColor: "#e8e6e3" }}
       >
-        <p className="text-base font-bold lg:text-sm">Recent Bookings</p>
+        <p className="text-base font-bold lg:text-base">Recent Bookings</p>
         <button
           onClick={() => navigate("/dashboard/bookings")}
-          className="text-xs lg:text-[13px]   transition-opacity hover:opacity-70"
+          className="text-sm lg:text-base  transition-opacity hover:opacity-70"
           style={{ color: "var(--color-terracotta)" }}
         >
           View all
@@ -32,14 +32,14 @@ export default function RecentBookings({ bookings }: Props) {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-xs">
+        <table className="w-full text-sm">
           <thead>
             <tr className="border-b" style={{ borderColor: "#f2f0ed" }}>
               {["Reference", "Check-in", "Check-out", "Amount", "Status"].map(
                 (h) => (
                   <th
                     key={h}
-                    className="px-5 py-3 text-left text-xs lg:text-xsuppercase whitespace-nowrap"
+                    className="px-5 py-3 text-left text-sm lg:text-sm uppercase whitespace-nowrap"
                     style={{ color: "var(--color-hint-of-grey)" }}
                   >
                     {h}
@@ -53,7 +53,7 @@ export default function RecentBookings({ bookings }: Props) {
               <tr>
                 <td
                   colSpan={5}
-                  className="px-5 py-10 text-center text-xs"
+                  className="px-5 py-10 text-center text-sm"
                   style={{ color: "#000" }}
                 >
                   <EmptyState
@@ -71,7 +71,7 @@ export default function RecentBookings({ bookings }: Props) {
                   style={{ borderColor: "#f2f0ed" }}
                 >
                   <td
-                    className="px-5 py-3"
+                    className="px-5 py-3 bold"
                     style={{ color: "var(--color-ink)" }}
                   >
                     {b.bookingRef}

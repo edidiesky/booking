@@ -84,7 +84,7 @@ export default function Testimonials() {
                 running real properties.
               </AnimateTextWord>
             </h2>
-            <p className="text-sm text-[var(--primary)] md:text-base">
+            <p className="text-base text-[var(--primary)] md:text-base">
               Hosts across Nigeria run availability, payouts and guest messages
               from one place. Here is what they say about it.
             </p>
@@ -92,7 +92,7 @@ export default function Testimonials() {
           <div className="flex lg:justify-end">
             <Link
               to="/onboarding"
-              className="btn family1 rounded-full px-6 py-3.5 text-xs font-normal text-white md:px-8 md:text-base"
+              className="btn family1 rounded-xl px-6 py-3.5 text-sm font-normal text-white md:px-8 md:text-base"
             >
               Become a host
             </Link>
@@ -138,7 +138,7 @@ export default function Testimonials() {
           style={{ marginTop: "-56px" }}
         >
           <div
-            className="flex items-center gap-4 rounded-full pl-2 pr-5 py-2"
+            className="flex items-center gap-4 rounded-xl pl-2 pr-5 py-2"
             style={{
               backgroundColor: "var(--color-ink)",
               boxShadow: "var(--shadow-steep)",
@@ -154,11 +154,11 @@ export default function Testimonials() {
                 />
               ))}
             </div>
-            <span className="text-sm text-white">
+            <span className="text-base text-white">
               2,000+ hosts trust the platform
             </span>
             <button
-              className="flex items-center gap-1 text-sm rounded-full px-3 py-1"
+              className="flex items-center gap-1 text-base rounded-xl px-3 py-1"
               style={{
                 backgroundColor: "var(--color-terracotta)",
                 color: "var(--color-ink)",
@@ -192,14 +192,14 @@ function StandardCard({ t }: { t: Testimonial }) {
           </span>
           {t.handle ? (
             <span
-              className="text-sm lg:text-sm"
+              className="text-base lg:text-base"
               style={{ color: "var(--color-hint-of-grey)" }}
             >
               {t.handle}
             </span>
           ) : t.date ? (
             <span
-              className="text-sm lg:text-sm"
+              className="text-base lg:text-base"
               style={{ color: "var(--color-hint-of-grey)" }}
             >
               {t.date}
@@ -251,12 +251,12 @@ function StandardCard({ t }: { t: Testimonial }) {
 //           <AvatarFallback>{t.name[0]}</AvatarFallback>
 //         </Avatar>
 //         <div className="flex items-center gap-1">
-//           <span className="text-sm text-white">{t.name}</span>
+//           <span className="text-base text-white">{t.name}</span>
 //           <CheckCircle2 size={14} color="var(--color-terracotta)" fill="var(--color-terracotta)" />
 //         </div>
-//         <span className="text-xs lg:text-[13px]   ml-auto" style={{ color: "#9a9a9a" }}>{t.date}</span>
+//         <span className="text-sm lg:text-base  ml-auto" style={{ color: "#9a9a9a" }}>{t.date}</span>
 //       </div>
-//       <p className="text-sm text-white">{t.body}</p>
+//       <p className="text-base text-white">{t.body}</p>
 //       <div className="w-full rounded-lg overflow-hidden" style={{ height: "160px", backgroundColor: "#2a2a2a" }} />
 //     </div>
 //   );

@@ -77,6 +77,7 @@ interface Props {
   index?: number;
   isFavorited?: boolean;
   variant?: PropertyCardVariant;
+  onOpen?: () => void;
 }
 
 /** id / loose label → lucide icon */
@@ -152,11 +153,11 @@ function resolveAmenity(raw: string): {
 function AmenityChip({ raw }: { raw: string }) {
   const { label, Icon } = resolveAmenity(raw);
   return (
-    <span className="inline-flex items-center gap-1 text-sm lg:text-[13px] text-[#777b86]">
+    <span className="inline-flex items-center gap-1 text-base lg:text-[13px] text-[#777b86]">
       {Icon ? (
         <Icon size={20} className="shrink-0 text-[#a3a6af]" />
       ) : (
-        <span className="inline-block h-1 w-1 shrink-0 rounded-full bg-[#c4c6ce]" />
+        <span className="inline-block h-1 w-1 shrink-0 rounded-xl bg-[#c4c6ce]" />
       )}
       {label}
     </span>
@@ -245,7 +246,7 @@ function SearchCard({
           <h3 className="line-clamp-1 text-lg font-semibold text-[#17191c] lg:text-xl">
             {property.name}
           </h3>
-          <p className="line-clamp-1 text-sm text-[#777b86] lg:text-base">
+          <p className="line-clamp-1 text-base text-[#777b86] lg:text-base">
             {type.charAt(0).toUpperCase() + type.slice(1)}
             {city ? ` in ${city}` : ""}
             {country ? `, ${country}` : ""}
@@ -264,13 +265,13 @@ function SearchCard({
             {Array.from({ length: 5 }).map((_, i) => (
               <span
                 key={i}
-                className={`h-2 w-2 rounded-full ${
+                className={`h-2 w-2 rounded-xl ${
                   i < filled ? "bg-[#22c55e]" : "bg-[#e5e7eb]"
                 }`}
               />
             ))}
           </div>
-          <span className="text-sm font-medium text-[#17191c]">
+          <span className="text-base font-medium text-[#17191c]">
             {rating.toFixed(1)}
             <span className="text-[#a3a6af]">/5</span>
           </span>
@@ -278,13 +279,13 @@ function SearchCard({
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-0.5">
           {rt?.bedrooms != null && (
-            <span className="inline-flex items-center gap-1 text-sm lg:text-base text-[#777b86]">
+            <span className="inline-flex items-center gap-1 text-base lg:text-base text-[#777b86]">
               <BedDouble size={20} className="text-[#a3a6af]" />
               {rt.bedrooms} Bed
             </span>
           )}
           {rt?.bathrooms != null && (
-            <span className="inline-flex items-center gap-1 text-sm lg:text-base text-[#777b86]">
+            <span className="inline-flex items-center gap-1 text-base lg:text-base text-[#777b86]">
               <Bath size={20} className="text-[#a3a6af]" />
               {rt.bathrooms} Bath
             </span>
@@ -317,7 +318,7 @@ function HomeCard({
       onClick={onOpen}
       className="flex w-full shrink-0 cursor-pointer flex-col gap-2"
     >
-      <div className="relative aspect-square overflow-hidden bg-[#ebebeb]">
+      <div className="relative aspect-square overflow-hidden rounded-xl bg-[#ebebeb]">
         {images[0] ? (
           <img
             src={images[0]}
@@ -345,7 +346,7 @@ function HomeCard({
           <p className="truncate text-[14px] font-semibold text-[#222]">
             {city ? `Stay in ${city}` : property.name}
           </p>
-          <span className="inline-flex shrink-0 items-center gap-0.5 text-sm">
+          <span className="inline-flex shrink-0 items-center gap-0.5 text-base">
             <IoStar className="text-[11px]" />
             {rating.toFixed(1)}
           </span>
@@ -393,7 +394,7 @@ function FeaturedCard({
       className="group flex w-full cursor-pointer flex-col gap-3 "
     >
       {/* Image */}
-      <div className="relative h-[240px] aspect-square w-full overflow-hidden bg-[#ebebeb]">
+      <div className="relative h-[240px] aspect-square w-full overflow-hidden rounded-xl bg-[#ebebeb]">
         {images[active] ? (
           <img
             src={images[active]}
@@ -406,7 +407,7 @@ function FeaturedCard({
           </div>
         )}
 
-        <span className="absolute left-3 top-3 z-10 rounded-full bg-white px-4 py-1.5 text-sm font-medium capitalize text-[#17191c] shadow-sm">
+        <span className="absolute left-3 top-3 z-10 rounded-xl bg-white px-4 py-1.5 text-base font-medium capitalize text-[#17191c] shadow-sm">
           {type}
         </span>
 
@@ -433,7 +434,7 @@ function FeaturedCard({
                 aria-label={`Show image ${i + 1}`}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => setActive(i)}
-                className={`rounded-full transition-all ${
+                className={`rounded-xl transition-all ${
                   i === active ? "h-2 w-2 bg-white" : "h-1.5 w-1.5 bg-white/60"
                 }`}
               />
@@ -448,8 +449,8 @@ function FeaturedCard({
           {property.name}
         </h3>
 
-        <p className="flex items-center gap-1.5 text-sm text-[#777b86]">
-          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#a3a6af]">
+        <p className="flex items-center gap-1.5 text-base text-[#777b86]">
+          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-xl bg-[#a3a6af]">
             <MapPin size={12} className="text-white" />
           </span>
           <span className="truncate">
@@ -460,13 +461,13 @@ function FeaturedCard({
 
         <div className="flex flex-wrap items-center gap-2">
           {stat && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e8e6e3] px-3 py-1.5 text-sm text-[#17191c]">
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#e8e6e3] px-3 py-1.5 text-base text-[#17191c]">
               <stat.Icon size={16} className="text-[#777b86]" />
               {stat.text}
             </span>
           )}
           {moreCount > 0 && (
-            <span className="inline-flex items-center rounded-full border border-[#e8e6e3] px-3 py-1.5 text-sm text-[#17191c]">
+            <span className="inline-flex items-center rounded-xl border border-[#e8e6e3] px-3 py-1.5 text-base text-[#17191c]">
               +{moreCount} More
             </span>
           )}
@@ -475,7 +476,7 @@ function FeaturedCard({
         {price != null && (
           <p className="pt-1 text-lg font-bold text-[#17191c]">
             {formatCurrency(price)}
-            <span className="text-xs font-semibold text-[#17191c]">
+            <span className="text-sm font-semibold text-[#17191c]">
               {" "}
               /night
             </span>
@@ -535,7 +536,7 @@ function DefaultCard({
       initial="initial"
       animate={inView ? "animate" : "exit"}
       onClick={onOpen}
-      className="group flex w-full cursor-pointer flex-col overflow-hidden border"
+      className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border"
     >
       <div
         className="relative w-full overflow-hidden"
@@ -585,7 +586,7 @@ function DefaultCard({
         )}
         <div className="absolute left-3 top-3 z-10">
           <span
-            className={`rounded-full px-3 py-1 text-sm font-medium capitalize ${typeClass}`}
+            className={`rounded-xl px-3 py-1 text-base font-medium capitalize bold ${typeClass}`}
           >
             {property.property_type ?? property.propertyType}
           </span>
@@ -605,7 +606,7 @@ function DefaultCard({
       <div className="flex w-full flex-col gap-2 px-4 py-8">
         <div className="flex items-start justify-between gap-2">
           <h3
-            className="line-clamp-1 flex-1 text-xl lg:text-2xl leading-snug"
+            className="line-clamp-1 flex-1 text-lg lg:text-xl leading-snug bold"
             style={{ color: "var(--color-ink)" }}
           >
             {property.name}
@@ -613,12 +614,12 @@ function DefaultCard({
         </div>
         {price !== null && (
           <p
-            className="shrink-0 text-lg lg:text-2xl"
+            className="shrink-0 text-lg bold lg:text-2xl"
             style={{ color: "var(--color-ink)" }}
           >
             {formatCurrency(price)}
             <span
-              className="text-sm font-normal"
+              className="text-base font-normal"
               style={{ color: "var(--color-light-steel)" }}
             >
               /night
@@ -627,7 +628,7 @@ function DefaultCard({
         )}
 
         <p
-          className="flex items-center gap-1 text-sm lg:text-base"
+          className="flex items-center gap-1 text-base lg:text-base bold"
           style={{ color: "var(--color-light-steel)" }}
         >
           <MapPin size={20} />
@@ -641,11 +642,11 @@ function DefaultCard({
                 <IoStar key={i} className="text-[14px] text-[#f5a623]" />
               ))}
             </div>
-            <span className="text-sm" style={{ color: "var(--color-ink)" }}>
+            <span className="text-base bold" style={{ color: "var(--color-ink)" }}>
               4.7
             </span>
             <span
-              className="text-sm"
+              className="text-base"
               style={{ color: "var(--color-light-steel)" }}
             >
               87 reviews
@@ -669,9 +670,10 @@ export default function PropertyCard({
   index = 0,
   isFavorited = false,
   variant = "default",
+  onOpen: onOpenOverride,
 }: Props) {
   const navigate = useNavigate();
-  const onOpen = () => navigate(`/properties/${property.id}`);
+  const onOpen = onOpenOverride ?? (() => navigate(`/properties/${property.id}`));
 
   if (variant === "search") {
     return (

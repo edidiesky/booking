@@ -10,7 +10,7 @@ function AmenitiesPicker({
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <span className="text-xs lg:text-[13px] text-[#17191c]">Amenities</span>
+        <span className="text-sm lg:text-basetext-[#17191c]">Amenities</span>
         <p className="text-[12px] text-[#777b86] mt-0.5">
           Select all that apply for this room type.
         </p>
@@ -34,7 +34,7 @@ function AmenitiesPicker({
                         : [...selected, a.id],
                     )
                   }
-                  className={`h-9 rounded-full border px-3.5 text-[12px] transition-colors ${
+                  className={`h-9 rounded-xl border px-3.5 text-[12px] transition-colors ${
                     on
                       ? "border-[#17191c] bg-[#f7f7f5] font-medium text-[#17191c]"
                       : "border-[#e8e6e3] text-[#444] hover:border-[#c4c6ce]"

@@ -191,21 +191,21 @@ function FooterSection1() {
           <div className="flex items-center gap-6 flex-wrap">
             <Link
               to="/contact"
-              className="text-xs lg:text-[13px]   "
+              className="text-sm lg:text-base  "
               style={{ color: "var(--color-primary-foreground)" }}
             >
               Contact us
             </Link>
             <Link
               to="/help"
-              className="text-xs lg:text-[13px]   "
+              className="text-sm lg:text-base  "
               style={{ color: "var(--color-primary-foreground)" }}
             >
               Help center
             </Link>
             <Link
               to="/status"
-              className="text-xs lg:text-[13px]   "
+              className="text-sm lg:text-base  "
               style={{ color: "var(--color-primary-foreground)" }}
             >
               Status
@@ -218,7 +218,7 @@ function FooterSection1() {
                 key={label}
                 href="#"
                 aria-label={label}
-                className="w-9 h-9 rounded-full flex items-center justify-center"
+                className="w-9 h-9 rounded-xl flex items-center justify-center"
                 style={{
                   backgroundColor: "var(--color-primary-foreground)",
                   color: "var(--color-primary)",
@@ -230,13 +230,13 @@ function FooterSection1() {
           </div>
 
           <div
-            className="flex items-center gap-1.5 px-4 py-3 rounded-full"
+            className="flex items-center gap-1.5 px-4 py-3 rounded-xl"
             style={{ backgroundColor: "var(--color-primary-foreground)" }}
           >
             <FaApple size={16} style={{ color: "var(--color-primary)" }} />
             <FaGooglePlay size={14} style={{ color: "var(--color-primary)" }} />
             <span
-              className="text-xs lg:text-[13px]     ml-1"
+              className="text-sm lg:text-base    ml-1"
               style={{ color: "var(--color-primary)" }}
             >
               Get the app
@@ -248,7 +248,7 @@ function FooterSection1() {
           {COLUMNS.map((col) => (
             <div key={col.title} className="flex flex-col gap-3">
               <p
-                className="text-xs lg:text-[13px]     uppercase tracking-wide"
+                className="text-sm lg:text-base    uppercase tracking-wide"
                 style={{ color: "rgba(0,0,0,0.5)" }}
               >
                 {col.title}
@@ -257,7 +257,7 @@ function FooterSection1() {
                 <Link
                   key={link.label}
                   to={link.to}
-                  className="text-xs lg:text-[13px]     hover:underline"
+                  className="text-sm lg:text-base    hover:underline"
                   style={{ color: "var(--color-primary-foreground)" }}
                 >
                   {link.label}
@@ -286,7 +286,7 @@ function FooterSection2() {
               Bukkings
             </span>
             <p
-              className="text-xs lg:text-[13px]   "
+              className="text-sm lg:text-base  "
               style={{ color: "var(--color-light-steel)" }}
             >
               © {new Date().getFullYear()} Bukkings
@@ -294,7 +294,7 @@ function FooterSection2() {
           </div>
 
           <div
-            className="grid grid-cols-2 sm:grid-cols-3 gap-x-12 gap-y-2 text-xs"
+            className="grid grid-cols-2 sm:grid-cols-3 gap-x-12 gap-y-2 text-sm"
             style={{ color: "var(--color-muted-stone)" }}
           >
             <Link to="/cookies" className="hover:underline">
@@ -322,7 +322,7 @@ function FooterSection2() {
         </div>
 
         <p
-          className="text-sm leading-relaxed"
+          className="text-base leading-relaxed"
           style={{ color: "var(--color-light-steel)" }}
         >
           Booking Marketplace facilitates reservations between guests and

@@ -16,7 +16,7 @@ export default function ProfileTabs({ active, onChange }: Props) {
         <button
           key={tab.key}
           onClick={() => onChange(tab.key)}
-          className="px-3 py-2.5 text-xs lg:text-sm border-b-2 transition-colors"
+          className="px-3 py-2.5 text-sm lg:text-base border-b-2 transition-colors"
           style={{
             borderColor: active === tab.key ? "var(--color-ink)" : "transparent",
             color: active === tab.key ? "#17191c" : "#a3a6af",

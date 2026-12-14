@@ -147,10 +147,10 @@ function ChartLegendRow({
         return (
           <div key={key.datakey} className="flex items-center gap-1.5">
             <div
-              className="w-3 h-3 rounded-full shrink-0"
+              className="w-3 h-3 rounded-xl shrink-0"
               style={{ backgroundColor: key.color }}
             />
-            <span className="text-xs lg:text-[13px]     text-[#4c4c4c]">
+            <span className="text-sm lg:text-base    text-[#4c4c4c]">
               {label}
             </span>
           </div>
@@ -177,7 +177,7 @@ function ChartBody({
     return (
       <div className="flex flex-col items-center justify-center py-8 gap-3">
         <img src="/assets/icons/card.png" className="w-50 h-50" alt="" />
-        <p className="text-xs lg:text-[13px]     text-[#a3a6af]">
+        <p className="text-sm lg:text-base    text-[#a3a6af]">
           {emptyMessage}
         </p>
       </div>
@@ -203,7 +203,7 @@ function ChartBody({
             minTickGap={32}
             tick={{
               fontSize: 13,
-              fontFamily: "Bricolage Grotesque",
+              fontFamily: "Inter",
               fill: "#777b86",
             }}
             tickFormatter={(v) => formatDate(v)}
@@ -215,7 +215,7 @@ function ChartBody({
             width={isCurrency ? 70 : 55}
             tick={{
               fontSize: 13,
-              fontFamily: "Bricolage Grotesque",
+              fontFamily: "Inter",
               fill: "#777b86",
             }}
             tickFormatter={(v: number) =>
@@ -289,8 +289,8 @@ export function BarChartStacked({
     >
       <div className="px-5 py-4 w-full flex items-start justify-between gap-4">
         <div className="w-full">
-          <p className="text-sm font-bold">{title}</p>
-          <p className="text-xs lg:text-[13px]  medium text-[#777b86] mt-0.5">
+          <p className="text-base font-bold">{title}</p>
+          <p className="text-sm lg:text-base medium text-[#777b86] mt-0.5">
             {description}
           </p>
         </div>

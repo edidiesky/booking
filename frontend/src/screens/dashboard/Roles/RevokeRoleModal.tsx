@@ -32,7 +32,7 @@ export default function RevokeRoleModal({
           <h3 className="text-base font-medium text-[#17191c]">
             Remove Member
           </h3>
-          <p className="text-xs lg:text-[13px] text-[#777b86] mt-1">
+          <p className="text-sm lg:text-basetext-[#777b86] mt-1">
             This action is irreversible. Removing this member will permanently
             revoke their access.
           </p>
@@ -43,7 +43,7 @@ export default function RevokeRoleModal({
             type="button"
             onClick={onClose}
             disabled={isRevoking}
-            className="flex-1 h-10 text-xs lg:text-[13px] rounded-lg text-[#4c4c4c] border border-[#e8e6e3] hover:bg-[#f2f0ed] transition-colors disabled:opacity-50"
+            className="flex-1 h-10 text-sm lg:text-baserounded-lg text-[#4c4c4c] border border-[#e8e6e3] hover:bg-[#f2f0ed] transition-colors disabled:opacity-50"
           >
             Cancel
           </button>
@@ -51,7 +51,7 @@ export default function RevokeRoleModal({
             type="button"
             onClick={handleConfirm}
             disabled={isRevoking}
-            className="flex-1 h-10 text-xs lg:text-[13px] rounded-lg bg-red-600 text-white hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+            className="flex-1 h-10 text-sm lg:text-baserounded-lg bg-red-600 text-white hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {isRevoking ? (
               <>

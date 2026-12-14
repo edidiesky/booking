@@ -63,7 +63,7 @@ export default function CustomDomainSection({ info }: Props) {
       className="flex flex-col gap-3 pt-4 border-t"
       style={{ borderColor: "#f2f0ed" }}
     >
-      <p className="text-xs lg:text-[13px] font-semibold text-[#17191c]">
+      <p className="text-sm lg:text-basefont-semibold text-[#17191c]">
         Custom domain
       </p>
 
@@ -73,14 +73,14 @@ export default function CustomDomainSection({ info }: Props) {
             value={domain}
             onChange={(e) => setDomain(e.target.value)}
             placeholder="yourstore.com"
-            className="h-10 px-3 text-xs lg:text-[13px] border rounded-lg outline-none flex-1"
+            className="h-10 px-3 text-sm lg:text-baseborder rounded-lg outline-none flex-1"
             style={{ borderColor: "#e8e6e3", color: "#17191c" }}
           />
           <button
             type="button"
             onClick={handleAdd}
             disabled={adding || !domain.trim()}
-            className="h-10 px-4 rounded-lg text-xs lg:text-[13px] text-white disabled:opacity-50 flex items-center gap-2"
+            className="h-10 px-4 rounded-lg text-sm lg:text-basetext-white disabled:opacity-50 flex items-center gap-2"
             style={{ backgroundColor: "var(--color-ink)" }}
           >
             {adding && <Loader2 size={13} className="animate-spin" />}
@@ -91,7 +91,7 @@ export default function CustomDomainSection({ info }: Props) {
         <>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs lg:text-[13px] text-[#17191c]">
+              <p className="text-sm lg:text-basetext-[#17191c]">
                 {info.customDomain}
               </p>
               <p
@@ -106,7 +106,7 @@ export default function CustomDomainSection({ info }: Props) {
                   type="button"
                   onClick={handleVerify}
                   disabled={verifying}
-                  className="h-9 px-3 rounded-lg text-xs border disabled:opacity-50"
+                  className="h-9 px-3 rounded-lg text-sm border disabled:opacity-50"
                   style={{ borderColor: "#e8e6e3", color: "#17191c" }}
                 >
                   {verifying ? "Checking..." : "Verify now"}
@@ -116,7 +116,7 @@ export default function CustomDomainSection({ info }: Props) {
                 type="button"
                 onClick={handleRemove}
                 disabled={removing}
-                className="h-9 px-3 rounded-lg text-xs text-red-600 disabled:opacity-50"
+                className="h-9 px-3 rounded-lg text-sm text-red-600 disabled:opacity-50"
               >
                 Remove
               </button>

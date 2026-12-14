@@ -52,12 +52,12 @@ export default function MobileSidebar({ isOpen, onClose }: Props) {
             style={{ backgroundColor: "var(--color-canvas)" }}
           >
             <div className="flex items-center justify-between px-4 py-4 border-b" style={{ borderColor: "#ebebeb" }}>
-              <span className="text-lg" style={{ color: "var(--color-ink)" }}>
+              <span className="text-lg bold" style={{ color: "var(--color-ink)" }}>
                 Booking
               </span>
               <button
                 onClick={onClose}
-                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f2f0ed] transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-[#f2f0ed] transition-colors"
               >
                 <X size={18} style={{ color: "var(--color-ink)" }} />
               </button>

@@ -22,12 +22,12 @@ export default function DashboardRenters() {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h4 className="text-xl text-[#17191c]">Tenants</h4>
-            <p className="text-xs lg:text-[13px]   text-[#64645f] mt-1">
+            <h4 className="text-xl bold text-[#17191c]">Tenants</h4>
+            <p className="text-sm lg:text-base  text-[#64645f] mt-1">
               Manage tenant records across your properties.
             </p>
           </div>
-          <button className="bg-[var(--color-primary)] flex rounded-full items-center gap-2 hover:opacity-90 text-white text-xs lg:text-[13px]     p-2 px-4">
+          <button className="bg-[var(--color-primary)] flex bold rounded-xl items-center gap-2 hover:opacity-90 text-white text-sm lg:text-base    p-2 px-4">
             Add Tenant
           </button>
         </div>
@@ -50,11 +50,11 @@ export default function DashboardRenters() {
               key={label as string}
               className="border border-[#e8e6e3] rounded-xl p-5 flex flex-col gap-5"
             >
-              <p className="text-xs lg:text-[13px]     uppercase text-[#a3a6af]">
+              <p className="text-sm lg:text-base    uppercase text-[#a3a6af]">
                 {label}
               </p>
-              <p className="text-xl lg:text-4xl text-[#17191c]">{value}</p>
-              <p className="text-xs lg:text-[13px]     medium text-[#a3a6af]">
+              <p className="text-xl lg:text-4xl bold text-[#17191c]">{value}</p>
+              <p className="text-sm lg:text-base    medium text-[#a3a6af]">
                 {sub}
               </p>
             </div>
@@ -66,17 +66,17 @@ export default function DashboardRenters() {
           placeholder="Search tenants..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full max-w-xs h-9 px-3 text-xs lg:text-[13px]     border border-[#e8e6e3] rounded-lg outline-none"
+          className="w-full max-w-xs h-9 px-3 text-sm lg:text-base    border border-[#e8e6e3] rounded-lg outline-none"
         />
 
         <div className="border border-[#e8e6e3] rounded-xl overflow-hidden">
-          <table className="w-full text-xs">
+          <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-[#e8e6e3]">
                 {["Tenant", "Contact", "Emergency", "Added", ""].map((h) => (
                   <th
                     key={h}
-                    className="px-5 py-3 text-left text-xs lg:text-xs text-[#a3a6af] uppercase"
+                    className="px-5 py-3 text-left text-sm lg:text-sm text-[#a3a6af] uppercase"
                   >
                     {h}
                   </th>
@@ -96,7 +96,7 @@ export default function DashboardRenters() {
                 <tr>
                   <td
                     colSpan={5}
-                    className="px-5 py-10 text-center text-xs lg:text-[13px]     text-[#a3a6af]"
+                    className="px-5 py-10 text-center text-sm lg:text-base    text-[#a3a6af]"
                   >
                     <EmptyState
                       title="Tenants"
@@ -113,7 +113,7 @@ export default function DashboardRenters() {
                   >
                     <td className="px-5 py-3">
                       <p className="bold text-[#17191c]">{r.full_name}</p>
-                      <p className="text-xs lg:text-[13px]     text-[#777b86]">
+                      <p className="text-sm lg:text-base    text-[#777b86]">
                         {r.email}
                       </p>
                     </td>

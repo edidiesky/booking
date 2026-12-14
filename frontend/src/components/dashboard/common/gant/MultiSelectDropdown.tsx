@@ -44,13 +44,13 @@ export default function MultiSelectDropdown({ label, options, selected, onToggle
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="h-9 px-3 rounded-lg text-xs lg:text-[13px]     flex items-center gap-1.5 border transition-colors hover:bg-[#fafaf9]"
+        className="h-9 px-3 rounded-lg text-sm lg:text-base    flex items-center gap-1.5 border transition-colors hover:bg-[#fafaf9]"
         style={{ borderColor: "#e8e6e3", color: "#17191c" }}
       >
         {icon}
         {label}
         {!allSelected && (
-          <span className="text-[10px] px-1.5 rounded-full" style={{ backgroundColor: "#f2f0ed", color: "#17191c" }}>
+          <span className="text-[10px] bold px-1.5 rounded-xl" style={{ backgroundColor: "#f2f0ed", color: "#17191c" }}>
             {activeCount}/{options.length}
           </span>
         )}
@@ -71,7 +71,7 @@ export default function MultiSelectDropdown({ label, options, selected, onToggle
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search room types..."
-                  className="w-full h-8 pl-7 pr-2 text-xs lg:text-[13px]     rounded-lg border outline-none"
+                  className="w-full h-8 pl-7 pr-2 text-sm lg:text-base    rounded-lg border outline-none"
                   style={{ borderColor: "#e8e6e3" }}
                 />
               </div>
@@ -80,16 +80,16 @@ export default function MultiSelectDropdown({ label, options, selected, onToggle
           {visibleOptions.map((opt) => (
             <label
               key={opt.value}
-              className="flex items-center gap-2 text-xs lg:text-[13px]     px-3 py-2 hover:bg-[#f2f0ed] cursor-pointer"
+              className="flex items-center gap-2 text-sm lg:text-base    px-3 py-2 hover:bg-[#f2f0ed] cursor-pointer"
               style={{ color: "#17191c" }}
             >
               <input type="checkbox" checked={selected.has(opt.value)} onChange={() => onToggle(opt.value)} />
-              {opt.color && <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: opt.color }} />}
+              {opt.color && <span className="w-2 h-2 rounded-xl shrink-0" style={{ backgroundColor: opt.color }} />}
               {opt.label}
             </label>
           ))}
           {visibleOptions.length === 0 && (
-            <p className="text-xs lg:text-[13px]     px-3 py-2" style={{ color: "#a3a6af" }}>
+            <p className="text-sm lg:text-base    px-3 py-2" style={{ color: "#a3a6af" }}>
               {options.length === 0 ? "Nothing to filter yet." : "No matches."}
             </p>
           )}
@@ -98,7 +98,7 @@ export default function MultiSelectDropdown({ label, options, selected, onToggle
               <div className="border-t my-1" style={{ borderColor: "#f2f0ed" }} />
               <button
                 onClick={onSelectAll}
-                className="text-xs lg:text-[13px]     text-left px-3 py-1.5 hover:bg-[#f2f0ed]"
+                className="text-sm lg:text-base    text-left px-3 py-1.5 hover:bg-[#f2f0ed]"
                 style={{ color: "#777b86" }}
               >
                 {allSelected ? "Clear all" : "Check all"}

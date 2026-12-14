@@ -37,7 +37,7 @@ const Listing = () => {
                 That Define Lifestyle
               </AnimateTextWord>
             </h2>
-            <p className="text-sm md:text-base text-[var(--primary)]">
+            <p className="text-base md:text-base text-[var(--primary)]">
               Discover some of the most sought-after communities where location,
               design, and long-term investment potential come together.
             </p>
@@ -45,7 +45,7 @@ const Listing = () => {
           <div className="flex lg:justify-end">
             <Link
               to="/search"
-              className="btn family1 rounded-full px-6 py-3.5 text-xs font-normal text-white md:px-8 md:text-base"
+              className="btn family1 rounded-xl px-6 py-3.5 text-sm font-normal text-white md:px-8 md:text-base"
             >
               Browse all Homes
             </Link>

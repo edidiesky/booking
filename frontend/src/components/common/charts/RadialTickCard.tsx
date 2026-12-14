@@ -73,7 +73,7 @@ export default function RadialTickCard({
       className="rounded-2xl p-5 flex flex-col gap-4 border"
     >
       <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold" style={{ color: "#17191c" }}>
+        <p className="text-base font-semibold" style={{ color: "#17191c" }}>
           {title}
         </p>
       </div>
@@ -84,7 +84,7 @@ export default function RadialTickCard({
       >
         {/* Soft disc behind the ticks so the ring reads as a widget, not a line art */}
         <div
-          className="absolute rounded-full"
+          className="absolute rounded-xl"
           style={{
             width: 150,
             height: 150,
@@ -96,7 +96,7 @@ export default function RadialTickCard({
 
         {hovered && (
           <div
-            className="absolute top-1 left-1/2 z-10 -translate-x-1/2 rounded-lg px-3 py-1.5 text-xs shadow-md"
+            className="absolute top-1 left-1/2 z-10 -translate-x-1/2 rounded-lg px-3 py-1.5 text-sm shadow-md"
             style={{
               background: "#17191c",
               color: "#fff",
@@ -178,7 +178,7 @@ export default function RadialTickCard({
             key={i}
             onMouseEnter={() => setHovered(s)}
             onMouseLeave={() => setHovered(null)}
-            className="flex items-center justify-between text-xs lg:text-[13px] py-1.5 px-2 rounded-lg cursor-default"
+            className="flex items-center justify-between text-sm lg:text-basepy-1.5 px-2 rounded-lg cursor-default"
             style={{
               background:
                 hovered === s ? "rgba(255,255,255,0.7)" : "transparent",
@@ -187,7 +187,7 @@ export default function RadialTickCard({
           >
             <span className="flex items-center gap-2" style={{ color: "#4c4c4c" }}>
               <span
-                className="w-2.5 h-2.5 rounded-full shrink-0 ring-2 ring-white"
+                className="w-2.5 h-2.5 rounded-xl shrink-0 ring-2 ring-white"
                 style={{ backgroundColor: colorFor(s, i) }}
               />
               {s.label}

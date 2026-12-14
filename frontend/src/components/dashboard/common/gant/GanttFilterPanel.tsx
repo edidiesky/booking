@@ -41,7 +41,7 @@ export default function GanttFilterDropdown({ propertyId, currentSortMode, curre
     <div className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 h-8 px-3 text-xs lg:text-[13px]     border rounded-full hover:bg-[#f2f0ed] transition-colors"
+        className="flex items-center gap-1.5 h-8 px-3 text-sm lg:text-base    border rounded-xl hover:bg-[#f2f0ed] transition-colors"
         style={{ borderColor: "#e8e6e3", color: "#17191c" }}
       >
         Filter rooms
@@ -50,7 +50,7 @@ export default function GanttFilterDropdown({ propertyId, currentSortMode, curre
 
       {open && (
         <div
-          className="absolute right-0 mt-1.5 w-64 bg-white border rounded-xl shadow-lg z-30 p-3 text-xs"
+          className="absolute right-0 mt-1.5 w-64 bg-white border rounded-xl shadow-lg z-30 p-3 text-sm"
           style={{ borderColor: "#e8e6e3" }}
         >
           <p className="bold mb-1.5" style={{ color: "#17191c" }}>Sort by</p>

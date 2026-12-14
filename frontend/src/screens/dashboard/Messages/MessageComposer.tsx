@@ -42,7 +42,7 @@ export function MessageComposer({
       <div className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border border-[#e8e6e3] bg-[#fafaf9] px-3 py-2 focus-within:border-[#c4c6ce] focus-within:bg-white">
         <button
           type="button"
-          className="mb-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#777b86] hover:bg-[#f0f0ee]"
+          className="mb-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[#777b86] hover:bg-[#f0f0ee]"
           aria-label="Attach"
         >
           <Paperclip size={18} />
@@ -59,7 +59,7 @@ export function MessageComposer({
 
         <button
           type="button"
-          className="mb-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#777b86] hover:bg-[#f0f0ee]"
+          className="mb-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[#777b86] hover:bg-[#f0f0ee]"
           aria-label="Emoji"
         >
           <Smile size={18} />
@@ -70,7 +70,7 @@ export function MessageComposer({
           onClick={handleSend}
           disabled={!value.trim()}
           aria-label="Send message"
-          className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-white transition-opacity hover:bg-black disabled:opacity-40"
+          className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white transition-opacity hover:bg-black disabled:opacity-40"
         >
           <SendHorizontal size={16} />
         </button>

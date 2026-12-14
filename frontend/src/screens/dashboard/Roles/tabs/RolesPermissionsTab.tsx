@@ -36,7 +36,7 @@ export default function RolesPermissionsTab() {
       {/* Compact header — no competing page-level title under Settings */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p
-          className="text-xs lg:text-[13px] max-w-xl"
+          className="text-sm lg:text-basemax-w-xl"
           style={{ color: "var(--color-muted-stone)" }}
         >
           Define what each role can access. Select a role to view or edit its
@@ -45,7 +45,7 @@ export default function RolesPermissionsTab() {
         <button
           type="button"
           onClick={() => setShowCreateRole(true)}
-          className="flex items-center gap-2 h-9 px-4 rounded-full text-xs lg:text-[13px] transition-opacity hover:opacity-80 shrink-0 self-start sm:self-auto"
+          className="flex items-center gap-2 h-9 px-4 rounded-xl text-sm lg:text-basetransition-opacity hover:opacity-80 shrink-0 self-start sm:self-auto"
           style={{
             backgroundColor: "var(--color-ink)",
             color: "var(--color-canvas)",
@@ -65,7 +65,7 @@ export default function RolesPermissionsTab() {
               key={t.key}
               type="button"
               onClick={() => setScope(t.key)}
-              className="h-8 px-4 rounded-full text-xs lg:text-[13px] transition-colors"
+              className="h-8 px-4 rounded-xl text-sm lg:text-basetransition-colors"
               style={{
                 backgroundColor: active ? "var(--color-ink)" : "transparent",
                 color: active
@@ -87,7 +87,7 @@ export default function RolesPermissionsTab() {
         />
       ) : visibleRoles.length === 0 ? (
         <div
-          className="rounded-xl border p-10 text-center text-xs"
+          className="rounded-xl border p-10 text-center text-sm"
           style={{ borderColor: "#e8e6e3", color: "var(--color-muted-stone)" }}
         >
           <EmptyState

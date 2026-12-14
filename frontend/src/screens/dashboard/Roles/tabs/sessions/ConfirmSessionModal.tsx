@@ -78,7 +78,7 @@ export default function ConfirmSessionModal({
           >
             {copy.title}
           </h3>
-          <p className="text-xs lg:text-[13px] text-[#777b86] mt-1">
+          <p className="text-sm lg:text-basetext-[#777b86] mt-1">
             {copy.body}
           </p>
         </div>
@@ -88,7 +88,7 @@ export default function ConfirmSessionModal({
             type="button"
             onClick={onClose}
             disabled={isWorking}
-            className="flex-1 h-10 text-xs lg:text-[13px] rounded-lg text-[#4c4c4c] border border-[#e8e6e3] hover:bg-[#f2f0ed] transition-colors disabled:opacity-50"
+            className="flex-1 h-10 text-sm lg:text-baserounded-lg text-[#4c4c4c] border border-[#e8e6e3] hover:bg-[#f2f0ed] transition-colors disabled:opacity-50"
           >
             Cancel
           </button>
@@ -96,7 +96,7 @@ export default function ConfirmSessionModal({
             type="button"
             onClick={() => void onConfirm()}
             disabled={isWorking}
-            className="flex-1 h-10 text-xs lg:text-[13px] rounded-lg bg-red-600 text-white hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+            className="flex-1 h-10 text-sm lg:text-baserounded-lg bg-red-600 text-white hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {isWorking ? (
               <>

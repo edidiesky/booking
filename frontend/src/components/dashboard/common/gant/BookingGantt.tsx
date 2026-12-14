@@ -123,14 +123,14 @@ export default function BookingGantt({ onSelectBooking }: Props) {
         style={{ borderColor: "#e8e6e3" }}
       >
         <div
-          className="flex items-center gap-1 rounded-full border p-0.5"
+          className="flex items-center gap-1 rounded-xl border p-0.5"
           style={{ borderColor: "#e8e6e3" }}
         >
           {(["day", "week", "month"] as GanttView[]).map((v) => (
             <button
               key={v}
               onClick={() => setView(v)}
-              className="px-3 h-7 text-xs lg:text-[13px]     rounded-full capitalize transition-colors"
+              className="px-3 h-7 text-sm lg:text-base    rounded-xl capitalize transition-colors"
               style={{
                 backgroundColor: view === v ? "#17191c" : "transparent",
                 color: view === v ? "#fff" : "#777b86",
@@ -161,7 +161,7 @@ export default function BookingGantt({ onSelectBooking }: Props) {
             searchable
           />
           <label
-            className="flex items-center gap-1.5 text-xs lg:text-[13px]   px-2"
+            className="flex items-center gap-1.5 text-sm lg:text-base  px-2"
             style={{ color: "#777b86" }}
           >
             Max rows
@@ -175,28 +175,28 @@ export default function BookingGantt({ onSelectBooking }: Props) {
                   Math.max(1, Math.min(50, Number(e.target.value) || 1)),
                 )
               }
-              className="w-12 h-7 border rounded-full px-2 text-xs lg:text-[13px]   outline-none"
+              className="w-12 h-7 border rounded-xl px-2 text-sm lg:text-base  outline-none"
               style={{ borderColor: "#e8e6e3" }}
             />
           </label>
           <div className="flex items-center gap-1">
             <button
               onClick={goPrevious}
-              className="w-7 h-7 flex items-center justify-center rounded-full border hover:bg-[#f2f0ed]"
+              className="w-7 h-7 flex items-center justify-center rounded-xl border hover:bg-[#f2f0ed]"
               style={{ borderColor: "#e8e6e3" }}
             >
               <ChevronLeft size={14} />
             </button>
             <button
               onClick={goToday}
-              className="h-7 px-3 text-xs lg:text-[13px]   rounded-full border hover:bg-[#f2f0ed]"
+              className="h-7 px-3 text-sm lg:text-base  rounded-xl border hover:bg-[#f2f0ed]"
               style={{ borderColor: "#e8e6e3", color: "#17191c" }}
             >
               Today
             </button>
             <button
               onClick={goNext}
-              className="w-7 h-7 flex items-center justify-center rounded-full border hover:bg-[#f2f0ed]"
+              className="w-7 h-7 flex items-center justify-center rounded-xl border hover:bg-[#f2f0ed]"
               style={{ borderColor: "#e8e6e3" }}
             >
               <ChevronRight size={14} />
@@ -212,7 +212,7 @@ export default function BookingGantt({ onSelectBooking }: Props) {
           style={{ width: ROOM_COL_WIDTH, borderColor: "#e8e6e3" }}
         >
           <div
-            className="h-9 border-b flex items-center px-3 text-xs lg:text-[13px]   "
+            className="h-9 border-b flex items-center px-3 text-sm lg:text-base  "
             style={{ borderColor: "#e8e6e3", color: "#a3a6af" }}
           >
             Room
@@ -245,7 +245,7 @@ export default function BookingGantt({ onSelectBooking }: Props) {
                 )}
                 <div className="min-w-0">
                   <p
-                    className="text-xs lg:text-[13px]     truncate"
+                    className="text-sm lg:text-base    truncate"
                     style={{ color: "#17191c" }}
                   >
                     {row.roomTypeName}
@@ -272,7 +272,7 @@ export default function BookingGantt({ onSelectBooking }: Props) {
               {days.map((day) => (
                 <div
                   key={day.toISOString()}
-                  className="shrink-0 h-9 flex items-center justify-center border-r text-xs"
+                  className="shrink-0 h-9 flex items-center justify-center border-r text-sm"
                   style={{
                     width: isHour ? unitWidth * 24 : unitWidth,
                     borderColor: "#f2f0ed",
@@ -301,13 +301,13 @@ export default function BookingGantt({ onSelectBooking }: Props) {
                 >
                   <CalendarX2 size={22} style={{ color: "#d1d1d1" }} />
                   <p
-                    className="text-xs lg:text-[13px]   "
+                    className="text-sm lg:text-base  "
                     style={{ color: "#17191c" }}
                   >
                     No bookings yet
                   </p>
                   <p
-                    className="text-xs lg:text-[13px]   max-w-xs"
+                    className="text-sm lg:text-base  max-w-xs"
                     style={{ color: "#a3a6af" }}
                   >
                     Bookings will show up here on this timeline once guests
@@ -365,7 +365,7 @@ export default function BookingGantt({ onSelectBooking }: Props) {
           </div>
 
           {(loadingMore || reachedCap) && (
-            <div className="px-3 py-1.5 text-xs" style={{ color: "#a3a6af" }}>
+            <div className="px-3 py-1.5 text-sm" style={{ color: "#a3a6af" }}>
               {loadingMore
                 ? "Loading more..."
                 : `Reached the maximum ${config.capLabel}, use Previous/Next to move further out.`}

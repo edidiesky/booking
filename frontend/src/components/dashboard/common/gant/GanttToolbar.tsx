@@ -39,17 +39,17 @@ export default function GanttToolbar({
   return (
     <div className="border-b" style={{ borderColor: "#e8e6e3" }}>
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <p className="text-xs lg:text-[13px]     whitespace-nowrap" style={{ color: "#17191c" }}>
+        <p className="text-sm lg:text-base    whitespace-nowrap" style={{ color: "#17191c" }}>
           {format(windowStart, "MMM d")} – {format(addDays(windowStart, visibleDays - 1), "MMM d, yyyy")}
         </p>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center rounded-full border p-0.5" style={{ borderColor: "#e8e6e3" }}>
+          <div className="flex items-center rounded-xl border p-0.5" style={{ borderColor: "#e8e6e3" }}>
             {VIEWS.map((v) => (
               <button
                 key={v.key}
                 onClick={() => onViewChange(v.key)}
-                className="h-7 px-3 rounded-full text-xs lg:text-[13px]     transition-colors"
+                className="h-7 px-3 rounded-xl text-sm lg:text-base    transition-colors"
                 style={{
                   backgroundColor: view === v.key ? "#17191c" : "transparent",
                   color: view === v.key ? "#fff" : "#777b86",
@@ -74,7 +74,7 @@ export default function GanttToolbar({
             onToggle={onToggleStatus}
           />
 
-          <button onClick={onReset} className="text-xs lg:text-[13px]     underline" style={{ color: "#777b86" }}>
+          <button onClick={onReset} className="text-sm lg:text-base    underline" style={{ color: "#777b86" }}>
             Reset
           </button>
         </div>
@@ -85,13 +85,13 @@ export default function GanttToolbar({
           forming one continuous corner instead of floating at whatever
           width its content happens to need. */}
       <div className="flex items-center gap-1 px-4 py-2 border-t" style={{ width: LABEL_COLUMN_PX + 32, borderColor: "#f2f0ed" }}>
-        <button onClick={() => onWindowChange(subDays(windowStart, visibleDays))} className="p-1 rounded-full hover:bg-[#f2f0ed] shrink-0">
+        <button onClick={() => onWindowChange(subDays(windowStart, visibleDays))} className="p-1 rounded-xl hover:bg-[#f2f0ed] shrink-0">
           <ChevronLeft size={14} />
         </button>
-        <button onClick={() => onWindowChange(new Date())} className="h-7 flex-1 rounded-full text-xs lg:text-[13px]     border" style={{ borderColor: "#e8e6e3" }}>
+        <button onClick={() => onWindowChange(new Date())} className="h-7 flex-1 rounded-xl text-sm lg:text-base    border" style={{ borderColor: "#e8e6e3" }}>
           Today
         </button>
-        <button onClick={() => onWindowChange(addDays(windowStart, visibleDays))} className="p-1 rounded-full hover:bg-[#f2f0ed] shrink-0">
+        <button onClick={() => onWindowChange(addDays(windowStart, visibleDays))} className="p-1 rounded-xl hover:bg-[#f2f0ed] shrink-0">
           <ChevronRight size={14} />
         </button>
       </div>

@@ -39,30 +39,30 @@ export default function PropertyTableRow({
     >
       <td className="px-5 py-3 text-[#17191c] whitespace-nowrap">
         <div className="flex flex-col gap-0.5">
-          <span className="text-sm lg:text-[13px]     medium">
+          <span className="   medium">
             {property.name}
           </span>
           {roomCount > 0 && (
-            <span className="text-sm lg:text-[13px]     text-[#a3a6af]">
+            <span className="   text-[#a3a6af]">
               {roomCount} room type{roomCount !== 1 ? "s" : ""}
             </span>
           )}
         </div>
       </td>
-      <td className="px-5 py-3 capitalize text-sm lg:text-[13px]     text-[#4c4c4c]">
+      <td className="px-5 py-3 capitalize    text-[#4c4c4c]">
         {property.property_type}
       </td>
-      <td className="px-5 py-3 text-sm lg:text-[13px]     text-[#777b86] whitespace-nowrap">
+      <td className="px-5 py-3    text-[#777b86] whitespace-nowrap">
         {property.address.city}, {property.address.state}
       </td>
       <td className="px-5 py-3">
         <span
-          className={`text-sm lg:text-[13px]     medium px-3 py-1 rounded-full ${cfg.className}`}
+          className={`   medium px-3 py-1 rounded-xl ${cfg.className}`}
         >
           {cfg.label}
         </span>
       </td>
-      <td className="px-5 py-3 text-sm lg:text-[13px]     text-[#777b86]">
+      <td className="px-5 py-3    text-[#777b86]">
         {formatDateTime(property.createdAt)}
       </td>
       <td className="px-5 py-3 text-right">

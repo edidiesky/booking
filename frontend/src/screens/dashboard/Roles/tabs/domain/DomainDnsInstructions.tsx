@@ -7,7 +7,7 @@ interface Props {
 
 export default function DomainDnsInstructions({ domain, token }: Props) {
   return (
-    <div className="rounded-lg p-3 text-sm flex flex-col gap-2" style={{ backgroundColor: "#f7f7f8" }}>
+    <div className="rounded-lg p-3 text-base flex flex-col gap-2" style={{ backgroundColor: "#f7f7f8" }}>
       <p className="text-[#777b86]">Add these two DNS records at your domain provider:</p>
       <div>
         <p className="text-[#a3a6af]">CNAME</p>

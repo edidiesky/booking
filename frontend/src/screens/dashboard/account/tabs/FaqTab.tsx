@@ -22,14 +22,14 @@ export default function FaqTab() {
               onClick={() => setOpenIndex(open ? null : i)}
               className="w-full flex items-center justify-between px-4 py-3 text-left"
             >
-              <span className="text-xs lg:text-[13px]   " style={{ color: "var(--color-ink)" }}>{item.q}</span>
+              <span className="text-sm lg:text-base  " style={{ color: "var(--color-ink)" }}>{item.q}</span>
               <ChevronDown
                 size={14}
                 style={{ color: "#a3a6af", transform: open ? "rotate(180deg)" : "none", transition: "transform 0.15s" }}
               />
             </button>
             {open && (
-              <p className="px-4 pb-3 text-xs" style={{ color: "#777b86" }}>{item.a}</p>
+              <p className="px-4 pb-3 text-sm" style={{ color: "#777b86" }}>{item.a}</p>
             )}
           </div>
         );

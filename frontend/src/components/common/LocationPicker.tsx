@@ -112,7 +112,7 @@ export default function LocationPicker({
         <MapFlyTo latitude={latitude} longitude={longitude} />
       </MapContainer>
       <p
-        className="px-3 py-2 text-xs lg:text-[13px]"
+        className="px-3 py-2 text-sm lg:text-[13px]"
         style={{ color: "#777b86" }}
       >
         {hasCoords

@@ -87,7 +87,7 @@ export default function DashboardNotifications() {
           unreadCount > 0 ? (
             <button
               onClick={() => markAllRead()}
-              className="flex items-center gap-1.5 h-9 px-4 rounded-full text-xs lg:text-[13px]     border transition-colors hover:bg-[#f2f0ed]"
+              className="flex items-center gap-1.5 h-9 px-4 rounded-xl text-sm lg:text-base    border transition-colors hover:bg-[#f2f0ed]"
               style={{ borderColor: "#e8e6e3", color: "#17191c" }}
             >
               <CheckCheck size={13} />
@@ -101,7 +101,7 @@ export default function DashboardNotifications() {
         className="border rounded-xl overflow-hidden"
         style={{ borderColor: "#e8e6e3" }}
       >
-        <table className="w-full text-xs">
+        <table className="w-full text-sm">
           <thead>
             <tr className="border-b" style={{ borderColor: "#e8e6e3" }}>
               <th
@@ -221,7 +221,7 @@ export default function DashboardNotifications() {
             {getPageWindow(page, totalPages).map((p, i) =>
               p === "ellipsis" ? (
                 <PaginationItem key={`e-${i}`}>
-                  <span className="px-2 text-xs" style={{ color: "#a3a6af" }}>
+                  <span className="px-2 text-sm" style={{ color: "#a3a6af" }}>
                     ...
                   </span>
                 </PaginationItem>

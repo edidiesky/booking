@@ -1,7 +1,7 @@
 
 export default function EmptyIcon() {
   return (
-    <div className="size-[88.604px] rounded-full bg-foreground-01 mx-auto relative">
+    <div className="size-[88.604px] rounded-xl bg-foreground-01 mx-auto relative">
       <span className="text-surface-primary absolute top-[31px] -left-4">
         <svg
           width="72"

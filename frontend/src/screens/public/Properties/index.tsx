@@ -43,7 +43,7 @@ export default function Properties() {
               Browse Properties
             </h1>
             <p
-              className="text-xs"
+              className="text-sm"
               style={{ color: "var(--color-light-steel)" }}
             >
               {allCount} propert{allCount === 1 ? "y" : "ies"} available

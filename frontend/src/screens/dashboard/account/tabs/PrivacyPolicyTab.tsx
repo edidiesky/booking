@@ -1,7 +1,7 @@
 
 export default function PrivacyPolicyTab() {
   return (
-    <div className="flex flex-col gap-4 text-xs" style={{ color: "#4c4c4c" }}>
+    <div className="flex flex-col gap-4 text-sm" style={{ color: "#4c4c4c" }}>
       {/* <p style={{ color: "#991b1b" }} className="bold">
         Placeholder content, replace with your actual Privacy Policy before launch.
       </p> */}

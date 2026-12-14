@@ -32,16 +32,16 @@ export function EmptyState({
       )}
     >
       {/* {illustration ?? (
-        <div className="flex size-14 items-center justify-center rounded-full bg-muted">
+        <div className="flex size-14 items-center justify-center rounded-xl bg-muted">
           <Icon className="size-6 text-muted-foreground" aria-hidden="true" />
         </div>
       )} */}
       <EmptyIcon/>
 
       <div className="space-y-2">
-        <p className="text-sm font-medium">{title}</p>
+        <p className="text-base font-medium">{title}</p>
         {description && (
-          <p className="max-w-sm text-xs text-muted-foreground lg:text-xs">
+          <p className="max-w-sm text-sm text-muted-foreground lg:text-sm">
             {description}
           </p>
         )}

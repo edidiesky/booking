@@ -27,7 +27,7 @@ export default function DonutDistributionCard({ title, totalLabel = "Total", tot
     <div className="border rounded-xl p-4" style={{ borderColor: "#e8e6e3" }}>
       <div className="flex items-center gap-2 mb-4">
         {icon}
-        <p className="text-xs lg:text-[13px]   " style={{ color: "#17191c" }}>{title}</p>
+        <p className="text-sm lg:text-base  " style={{ color: "#17191c" }}>{title}</p>
       </div>
 
       <div className="relative h-40">
@@ -50,15 +50,15 @@ export default function DonutDistributionCard({ title, totalLabel = "Total", tot
         </ResponsiveContainer>
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
           <p className="text-[10px] uppercase tracking-widest" style={{ color: "#a3a6af" }}>{totalLabel}</p>
-          <p className="text-lg" style={{ color: "#17191c" }}>{totalValue}</p>
+          <p className="text-lg bold" style={{ color: "#17191c" }}>{totalValue}</p>
         </div>
       </div>
 
       <div className="flex flex-col gap-2 mt-4">
         {segments.map((s, i) => (
-          <div key={i} className="flex items-center justify-between text-xs">
+          <div key={i} className="flex items-center justify-between text-sm">
             <span className="flex items-center gap-2" style={{ color: "#4c4c4c" }}>
-              <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
+              <span className="w-2 h-2 rounded-xl shrink-0" style={{ backgroundColor: s.color }} />
               {s.label}
             </span>
             <span className="flex items-center gap-2">

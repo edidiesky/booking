@@ -33,7 +33,7 @@ export default function InviteRoleSelect({ roles, value, onChange }: Props) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full h-10 px-3 flex items-center justify-between text-xs lg:text-[13px] border rounded-lg outline-none"
+        className="w-full h-10 px-3 flex items-center justify-between text-sm lg:text-baseborder rounded-lg outline-none"
         style={{ borderColor: "#e8e6e3", color: "#17191c" }}
       >
         <span className="flex items-center gap-2">
@@ -59,7 +59,7 @@ export default function InviteRoleSelect({ roles, value, onChange }: Props) {
                 key={r.id}
                 type="button"
                 onClick={() => { onChange(r.id); setOpen(false); }}
-                className="w-full flex items-center gap-2 px-3 py-2 text-xs lg:text-[13px] text-left hover:bg-[#f2f0ed]"
+                className="w-full flex items-center gap-2 px-3 py-2 text-sm lg:text-basetext-left hover:bg-[#f2f0ed]"
                 style={{ color: "#17191c", backgroundColor: r.id === value ? "#f2f0ed" : "transparent" }}
               >
                 <Icon size={13} className="text-[#777b86]" />

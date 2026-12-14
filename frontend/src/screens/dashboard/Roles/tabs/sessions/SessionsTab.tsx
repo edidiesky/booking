@@ -95,11 +95,11 @@ export default function SessionsTab() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-sm font-medium" style={{ color: "var(--color-ink)" }}>
+          <h2 className="text-base font-medium" style={{ color: "var(--color-ink)" }}>
             Active sessions
           </h2>
           <p
-            className="text-xs lg:text-[13px] mt-0.5"
+            className="text-sm lg:text-basemt-0.5"
             style={{ color: "var(--color-muted-stone)" }}
           >
             Devices currently signed in to your account. Select a row for details.
@@ -111,7 +111,7 @@ export default function SessionsTab() {
             type="button"
             onClick={() => setPending({ kind: "others", count: otherCount })}
             disabled={otherCount === 0 || isWorking}
-            className="h-9 px-3 rounded-lg border text-xs lg:text-[13px] inline-flex items-center gap-1.5 hover:bg-[#fafaf9] disabled:opacity-50"
+            className="h-9 px-3 rounded-lg border text-sm lg:text-baseinline-flex items-center gap-1.5 hover:bg-[#fafaf9] disabled:opacity-50"
             style={{ borderColor: "var(--color-fog)", color: "var(--color-ink)" }}
           >
             <LogOut size={13} />
@@ -121,7 +121,7 @@ export default function SessionsTab() {
             type="button"
             onClick={() => setPending({ kind: "all" })}
             disabled={isWorking || sessions.length === 0}
-            className="h-9 px-4 rounded-lg text-xs lg:text-[13px] text-white inline-flex items-center gap-1.5 bg-red-600 transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="h-9 px-4 rounded-lg text-sm lg:text-basetext-white inline-flex items-center gap-1.5 bg-red-600 transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             Log out everywhere
           </button>
@@ -132,13 +132,13 @@ export default function SessionsTab() {
         className="border rounded-xl overflow-x-auto"
         style={{ borderColor: "var(--color-fog)" }}
       >
-        <table className="w-full text-xs">
+        <table className="w-full text-sm">
           <thead>
             <tr className="border-b" style={{ borderColor: "var(--color-fog)" }}>
               {HEADERS.map((h, i) => (
                 <th
                   key={h || `h-${i}`}
-                  className="px-4 py-3 text-left text-xs font-medium whitespace-nowrap"
+                  className="px-4 py-3 text-left text-sm font-medium whitespace-nowrap"
                   style={{ color: "var(--color-muted-stone)" }}
                 >
                   {h}
@@ -167,13 +167,13 @@ export default function SessionsTab() {
             ) : isError ? (
               <tr>
                 <td colSpan={HEADERS.length} className="px-5 py-12 text-center">
-                  <p className="text-xs lg:text-[13px] text-[#777b86]">
+                  <p className="text-sm lg:text-basetext-[#777b86]">
                     Could not load your sessions.
                   </p>
                   <button
                     type="button"
                     onClick={() => void refetch()}
-                    className="mt-2 text-xs lg:text-[13px] underline underline-offset-4"
+                    className="mt-2 text-sm lg:text-baseunderline underline-offset-4"
                     style={{ color: "var(--color-ink)" }}
                   >
                     Try again
@@ -185,7 +185,7 @@ export default function SessionsTab() {
                 <td colSpan={HEADERS.length} className="px-5 py-12 text-center">
                   <div className="flex items-center justify-center gap-2 mb-1">
                     <MonitorSmartphone size={16} className="text-[#777b86]" />
-                    <span className="text-sm font-medium text-[#17191c]">
+                    <span className="text-base font-medium text-[#17191c]">
                       No active sessions
                     </span>
                   </div>
@@ -211,21 +211,21 @@ export default function SessionsTab() {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div
-                          className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+                          className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
                           style={{ backgroundColor: "#f7f7f5" }}
                         >
                           <Icon size={15} style={{ color: "#5B5B66" }} />
                         </div>
                         <div className="flex items-center gap-2 min-w-0">
                           <span
-                            className="text-xs lg:text-[13px] font-medium truncate"
+                            className="text-sm lg:text-basefont-medium truncate"
                             style={{ color: "var(--color-ink)" }}
                           >
                             {s.deviceLabel}
                           </span>
                           {s.isCurrent && (
                             <span
-                              className="text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap"
+                              className="text-[11px] font-medium px-2 py-0.5 rounded-xl whitespace-nowrap"
                               style={{ backgroundColor: "#e6f7ed", color: "#1a7a3f" }}
                             >
                               This device
@@ -234,19 +234,19 @@ export default function SessionsTab() {
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-xs lg:text-[13px] whitespace-nowrap">
+                    <td className="px-4 py-3 text-sm lg:text-basewhitespace-nowrap">
                       {describeClient(s)}
                     </td>
-                    <td className="px-4 py-3 text-xs lg:text-[13px] whitespace-nowrap">
+                    <td className="px-4 py-3 text-sm lg:text-basewhitespace-nowrap">
                       {describeLocation(s)}
                     </td>
-                    <td className="px-4 py-3 text-xs lg:text-[13px] whitespace-nowrap ">
+                    <td className="px-4 py-3 text-sm lg:text-basewhitespace-nowrap ">
                       {describeIp(s.ipAddress)}
                     </td>
-                    <td className="px-4 py-3 text-xs lg:text-[13px] whitespace-nowrap">
+                    <td className="px-4 py-3 text-sm lg:text-basewhitespace-nowrap">
                       {formatDateTime(s.createdAt)}
                     </td>
-                    <td className="px-4 py-3 text-xs lg:text-[13px] whitespace-nowrap">
+                    <td className="px-4 py-3 text-sm lg:text-basewhitespace-nowrap">
                       <span
                         style={{
                           color: s.isCurrent ? "#1a7a3f" : "var(--color-muted-stone)",
@@ -266,7 +266,7 @@ export default function SessionsTab() {
                           }}
                           onKeyDown={(e) => e.stopPropagation()}
                           disabled={isWorking}
-                          className="text-xs lg:text-[13px] font-medium text-[#c0392b] hover:underline disabled:opacity-50"
+                          className="text-sm lg:text-basefont-medium text-[#c0392b] hover:underline disabled:opacity-50"
                         >
                           Log out
                         </button>

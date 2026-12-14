@@ -71,7 +71,7 @@ export default function PropertyPerformanceModal({
               <h3 className="text-base font-semibold text-[#17191c] truncate">
                 {property.name}
               </h3>
-              <p className="text-xs lg:text-[13px]    text-[#a3a6af]">
+              <p className="text-sm lg:text-base   text-[#a3a6af]">
                 ID {property.id.slice(0, 8)} · Created{" "}
                 {new Date(property.createdAt).toLocaleDateString()} · Updated{" "}
                 {new Date(property.updatedAt).toLocaleDateString()}
@@ -80,7 +80,7 @@ export default function PropertyPerformanceModal({
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f2f0ed] transition-colors shrink-0"
+            className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-[#f2f0ed] transition-colors shrink-0"
           >
             <X size={18} />
           </button>
@@ -93,7 +93,7 @@ export default function PropertyPerformanceModal({
             fabricating a feature that isn't real. */}
           <div className="mx-6 mt-4 flex items-start gap-3 bg-[#fdf6e3] border border-[#f3e5b0] rounded-xl px-4 py-3">
             <Sparkles size={16} className="text-[#92400e] shrink-0 mt-0.5" />
-            <p className="text-xs lg:text-[13px]    text-[#92400e]">
+            <p className="text-sm lg:text-base   text-[#92400e]">
               Placeholder data. Real per-property analytics require a backend
               endpoint that doesn't exist yet, everything shown below is a
               stand-in, not a live number.
@@ -135,14 +135,14 @@ export default function PropertyPerformanceModal({
             />
 
             <div className="border border-[#e8e6e3] rounded-2xl p-5">
-              <p className="text-xs lg:text-[13px]    text-[#17191c] mb-4">
+              <p className="text-sm lg:text-base   text-[#17191c] mb-4">
                 Sale comparison
               </p>
               <div className="flex flex-col gap-3">
                 {PLACEHOLDER_COMPARISON.map((row) => (
                   <div
                     key={row.name}
-                    className="flex items-center justify-between text-xs lg:text-[13px]   "
+                    className="flex items-center justify-between text-sm lg:text-base  "
                   >
                     <span className="text-[#4c4c4c]">{row.name}</span>
                     <span className="font-semibold text-[#17191c]">

@@ -87,13 +87,13 @@ export default function DashboardEscrow() {
         className="border rounded-xl overflow-x-auto"
         style={{ borderColor: "#e8e6e3" }}
       >
-        <table className="w-full text-xs">
+        <table className="w-full text-sm">
           <thead>
             <tr className="border-b" style={{ borderColor: "#e8e6e3" }}>
               {HEADERS.map((h) => (
                 <th
                   key={h}
-                  className="px-5 py-3 text-left text-xs lg:text-xsuppercase whitespace-nowrap"
+                  className="px-5 py-3 text-left text-sm lg:text-sm uppercase whitespace-nowrap"
                   style={{ color: "var(--color-hint-of-grey)" }}
                 >
                   {h}
@@ -123,7 +123,7 @@ export default function DashboardEscrow() {
               <tr>
                 <td
                   colSpan={HEADERS.length}
-                  className="px-5 py-12 text-center text-xs"
+                  className="px-5 py-12 text-center text-sm"
                   style={{ color: "var(--color-hint-of-grey)" }}
                 >
                   <EmptyState

@@ -6,7 +6,7 @@ export default function DomainSettingsTab() {
   const { data, isLoading } = useGetDomainInfoQuery();
 
   if (isLoading || !data) {
-    return <div className="p-6 text-xs text-[#a3a6af]">Loading domain settings...</div>;
+    return <div className="p-6 text-sm text-[#a3a6af]">Loading domain settings...</div>;
   }
 
   return (

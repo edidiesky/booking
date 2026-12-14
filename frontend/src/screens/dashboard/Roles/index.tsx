@@ -7,12 +7,14 @@ import {
   MonitorSmartphone,
   LifeBuoy,
   Globe,
+  Palette,
 } from "lucide-react";
 import TeamManagementTab from "./tabs/TeamManagementTab";
 import RolesPermissionsTab from "./tabs/RolesPermissionsTab";
 import DomainSettingsTab from "./tabs/domain/DomainSettingsTab";
+import StorefrontTab from "./tabs/storefront/StorefrontTab";
 import SessionsTab from "./tabs/sessions/SessionsTab";
-type TopTab = "general" | "team" | "roles" | "domain" | "sessions" | "support";
+type TopTab = "general" | "team" | "roles" | "domain" | "storefront" | "sessions" | "support";
 
 const TOP_TABS: {
   key: TopTab;
@@ -20,6 +22,7 @@ const TOP_TABS: {
   icon: typeof Users;
 }[] = [
   { key: "domain", label: "Domain", icon: Globe },
+  { key: "storefront", label: "Storefront", icon: Palette },
   { key: "general", label: "General", icon: Settings2 },
   { key: "team", label: "Team", icon: Users },
   { key: "roles", label: "Roles", icon: ShieldCheck },
@@ -57,7 +60,7 @@ export default function DashboardRoles() {
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className="flex items-center gap-2 px-4 py-3 text-xs lg:text-[13px] relative -mb-px whitespace-nowrap"
+              className="flex items-center gap-2 px-4 py-3 text-sm lg:text-baserelative -mb-px whitespace-nowrap"
               style={{
                 color: active ? "var(--color-ink)" : "var(--color-muted-stone)",
                 borderBottom: active
@@ -78,6 +81,8 @@ export default function DashboardRoles() {
       )}
 
       {activeTab === "domain" && <DomainSettingsTab />}
+
+      {activeTab === "storefront" && <StorefrontTab />}
 
       {activeTab === "roles" && <RolesPermissionsTab />}
 
@@ -112,9 +117,9 @@ function PlaceholderTab({
     >
       <div className="flex items-center justify-center gap-2 mb-2">
         <ShieldCheck size={18} className="text-[#777b86]" />
-        <h3 className="text-sm font-medium text-[#17191c]">{title}</h3>
+        <h3 className="text-base font-medium text-[#17191c]">{title}</h3>
       </div>
-      <p className="text-xs lg:text-[13px] text-[#777b86] max-w-md mx-auto">
+      <p className="text-sm lg:text-basetext-[#777b86] max-w-md mx-auto">
         {description}
       </p>
     </div>

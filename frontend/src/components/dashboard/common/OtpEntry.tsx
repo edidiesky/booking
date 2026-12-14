@@ -24,7 +24,7 @@ export default function OtpEntry({ purpose, onDone, onCancel }: Props) {
 
   return (
     <div className="flex flex-col gap-3 p-4 rounded-xl border mt-3" style={{ borderColor: "#e8e6e3", backgroundColor: "#fafaf9" }}>
-      <p className="text-xs" style={{ color: "#777b86" }}>Enter the 6-digit code we sent you.</p>
+      <p className="text-sm" style={{ color: "#777b86" }}>Enter the 6-digit code we sent you.</p>
       <div className="flex items-center gap-2">
         <Input
           value={code}
@@ -35,12 +35,12 @@ export default function OtpEntry({ purpose, onDone, onCancel }: Props) {
         <button
           onClick={handleVerify}
           disabled={code.length !== 6 || isLoading}
-          className="h-10 px-4 rounded-lg text-xs lg:text-[13px]     disabled:opacity-50"
+          className="h-10 px-4 rounded-lg text-sm lg:text-base    disabled:opacity-50"
           style={{ backgroundColor: "var(--color-ink)", color: "var(--color-canvas)" }}
         >
           Confirm
         </button>
-        <button onClick={onCancel} className="h-10 px-3 text-xs" style={{ color: "#777b86" }}>
+        <button onClick={onCancel} className="h-10 px-3 text-sm" style={{ color: "#777b86" }}>
           Cancel
         </button>
       </div>

@@ -34,10 +34,10 @@ export default function SubdomainClaimForm({ currentSubdomain }: Props) {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="yourname"
-          className="h-10 px-3 text-xs lg:text-sm border rounded-lg outline-none flex-1"
+          className="h-10 px-3 text-sm lg:text-base border rounded-lg outline-none flex-1"
           style={{ borderColor: "#e8e6e3", color: "#17191c" }}
         />
-        <span className="text-xs text-[#a3a6af] whitespace-nowrap">
+        <span className="text-sm text-[#a3a6af] whitespace-nowrap">
           .{PLATFORM_DOMAIN}
         </span>
         <button
@@ -46,7 +46,7 @@ export default function SubdomainClaimForm({ currentSubdomain }: Props) {
           disabled={
             isLoading || !value.trim() || value.trim() === currentSubdomain
           }
-          className="h-10 px-4 rounded-lg text-xs lg:text-sm text-white disabled:opacity-50 flex items-center gap-2"
+          className="h-10 px-4 rounded-lg text-sm lg:text-base text-white disabled:opacity-50 flex items-center gap-2"
           style={{ backgroundColor: "var(--color-ink)" }}
         >
           {isLoading && <Loader2 size={13} className="animate-spin" />}

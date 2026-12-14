@@ -52,10 +52,10 @@ export default function ProfileSidebar({ user }: Props) {
 
       {user.profile?.bio && (
         <div className="flex flex-col gap-2">
-          <p className="text-xs lg:text-[13px] font-semibold text-[#17191c]">
+          <p className="text-sm lg:text-basefont-semibold text-[#17191c]">
             Bio
           </p>
-          <p className="text-xs text-[#777b86] leading-relaxed">
+          <p className="text-sm text-[#777b86] leading-relaxed">
             {user.profile.bio}
           </p>
         </div>

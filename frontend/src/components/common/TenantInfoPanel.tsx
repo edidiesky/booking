@@ -15,8 +15,8 @@ interface Props {
 function Field({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between">
-      <span className="text-xs" style={{ color: "#a3a6af" }}>{label}</span>
-      <span className="text-xs" style={{ color: "#17191c" }}>{value}</span>
+      <span className="text-sm" style={{ color: "#a3a6af" }}>{label}</span>
+      <span className="text-sm bold" style={{ color: "#17191c" }}>{value}</span>
     </div>
   );
 }
@@ -32,18 +32,18 @@ export default function TenantInfoPanel({ tenant, ownerContact }: Props) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <p className="text-xs uppercase mb-3" style={{ color: "#a3a6af" }}>Business Information</p>
+        <p className="text-sm uppercase mb-3" style={{ color: "#a3a6af" }}>Business Information</p>
         <div className="flex flex-col gap-3">
           <Field label="Name"          value={tenant.name} />
           <Field label="Slug"          value={tenant.slug} />
-          <Field label="Status"        value={<span className={`px-2 py-0.5 rounded-full ${cfg.className}`}>{cfg.label}</span>} />
+          <Field label="Status"        value={<span className={`px-2 py-0.5 rounded-xl ${cfg.className}`}>{cfg.label}</span>} />
           <Field label="Platform fee"  value={`${tenant.platformFeePct}%`} />
           <Field label="Created"       value={new Date(tenant.createdAt).toLocaleDateString("en-NG", { year: "numeric", month: "short", day: "numeric" })} />
         </div>
       </div>
 
       <div>
-        <p className="text-xs uppercase mb-3" style={{ color: "#a3a6af" }}>Settings</p>
+        <p className="text-sm uppercase mb-3" style={{ color: "#a3a6af" }}>Settings</p>
         <div className="flex flex-col gap-3">
           <Field label="Timezone" value={tenant.settings.timezone} />
           <Field label="Currency" value={tenant.settings.currency} />
@@ -53,7 +53,7 @@ export default function TenantInfoPanel({ tenant, ownerContact }: Props) {
 
       {ownerContact && (
         <div>
-          <p className="text-xs uppercase mb-3" style={{ color: "#a3a6af" }}>Owner Contact</p>
+          <p className="text-sm uppercase mb-3" style={{ color: "#a3a6af" }}>Owner Contact</p>
           <div className="flex flex-col gap-3">
             <Field label="Name"  value={`${ownerContact.firstName} ${ownerContact.lastName}`} />
             <Field label="Email" value={<a href={`mailto:${ownerContact.email}`} className="underline">{ownerContact.email}</a>} />

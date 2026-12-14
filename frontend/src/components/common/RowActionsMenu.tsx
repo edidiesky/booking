@@ -24,7 +24,7 @@ export default function RowActionsMenu({ actions }: Props) {
       <DropdownMenuTrigger asChild>
         <button
           onClick={(e) => e.stopPropagation()}
-          className="w-8 h-8 flex items-center justify-center hover:bg-[#f2f0ed] transition-colors rounded-full outline-none"
+          className="w-8 h-8 flex items-center justify-center hover:bg-[#f2f0ed] transition-colors rounded-xl outline-none"
         >
           <MoreHorizontal size={16} className="text-[#4c4c4c]" />
         </button>
@@ -37,7 +37,7 @@ export default function RowActionsMenu({ actions }: Props) {
               {action.separator && i > 0 && <DropdownMenuSeparator className="my-1 border-[#f2f0ed]" />}
               <DropdownMenuItem
                 onClick={(e) => { e.stopPropagation(); action.onClick(); }}
-                className={`flex items-center gap-2 p-3 text-sm font-bold cursor-pointer rounded-lg outline-none ${
+                className={`flex items-center gap-2 p-3 text-base font-bold cursor-pointer rounded-lg outline-none ${
                   action.variant === "danger"
                     ? "text-red-600 hover:bg-red-50"
                     : "text-[#17191c] hover:bg-[#f2f0ed]"

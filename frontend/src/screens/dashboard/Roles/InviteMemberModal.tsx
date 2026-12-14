@@ -50,7 +50,7 @@ export default function InviteMemberModal({ roles, onClose, onSubmit, isSaving }
         <div className="w-full flex px-8 items-start justify-between gap-1">
           <div>
             <h3 className="text-lg text-[#17191c]">Invite Member</h3>
-            <p className="text-xs lg:text-[13px] text-[#777b86] mt-1 max-w-[380px]">
+            <p className="text-sm lg:text-basetext-[#777b86] mt-1 max-w-[380px]">
               Invite team members by entering their emails, separated by commas, and assign roles.
             </p>
           </div>
@@ -66,19 +66,19 @@ export default function InviteMemberModal({ roles, onClose, onSubmit, isSaving }
 
         <div className="w-full flex flex-col gap-4 px-8 pb-8">
           <div className="flex flex-col gap-1">
-            <label className="text-xs" style={{ color: "#777b86" }}>Email</label>
+            <label className="text-sm" style={{ color: "#777b86" }}>Email</label>
             <input
               value={emailsRaw}
               onChange={(e) => setEmailsRaw(e.target.value)}
               placeholder="user@company.com, user@company.com"
-              className="w-full h-10 px-3 text-xs lg:text-[13px] border rounded-lg outline-none"
+              className="w-full h-10 px-3 text-sm lg:text-baseborder rounded-lg outline-none"
               style={{ borderColor: "#e8e6e3", color: "#17191c" }}
               autoComplete="email"
             />
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-xs" style={{ color: "#777b86" }}>Role</label>
+            <label className="text-sm" style={{ color: "#777b86" }}>Role</label>
             <InviteRoleSelect roles={roles} value={roleId} onChange={setRoleId} />
           </div>
 
@@ -88,7 +88,7 @@ export default function InviteMemberModal({ roles, onClose, onSubmit, isSaving }
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-4 rounded-full text-xs lg:text-[13px] border transition-opacity hover:opacity-80"
+              className="h-9 px-4 rounded-xl text-sm lg:text-baseborder transition-opacity hover:opacity-80"
               style={{ borderColor: "#e8e6e3", color: "#17191c" }}
             >
               Cancel
@@ -97,7 +97,7 @@ export default function InviteMemberModal({ roles, onClose, onSubmit, isSaving }
               type="button"
               onClick={handleSend}
               disabled={isSaving || emails.length === 0 || !roleId}
-              className="h-9 px-5 rounded-full text-xs lg:text-[13px] text-white transition-opacity hover:opacity-90 disabled:opacity-50 flex items-center gap-2"
+              className="h-9 px-5 rounded-xl text-sm lg:text-basetext-white transition-opacity hover:opacity-90 disabled:opacity-50 flex items-center gap-2"
               style={{ backgroundColor: "var(--color-ink)" }}
             >
               {isSaving && <Loader2 size={14} className="animate-spin" />}
