@@ -95,26 +95,26 @@
   h1,
   h2, h3 {
     /* font-family: "DM Sans", sans-serif !important; */
-    font-family: "Inter Tight", sans-serif;
+    font-family: "Bricolage Grotesque", sans-serif;
     letter-spacing: -0.04em;
     line-height: 1.1;
   }
 
   a,
   link {
-    font-family: "Inter", sans-serif;
+    font-family: "Bricolage Grotesque", sans-serif;
   }
 
   h4,
   h5,
   h6,
   p {
-    font-family: "Inter", sans-serif;
+    font-family: "Bricolage Grotesque", sans-serif;
   }
 }
 
 body {
-  font-family: "Inter", sans-serif;
+  font-family: "Bricolage Grotesque", sans-serif;
   font-weight: 500;
   font-optical-sizing: auto;
   color: #171717;
@@ -126,18 +126,18 @@ button:disabled {
 
 
 .family2 {
-  font-family: "Inter", sans-serif;
+  font-family: "Bricolage Grotesque", sans-serif;
   font-weight: 500;
 }
 
 tr,
+th,
+tbody,
 td {
-  font-family: "Inter", sans-serif !important;
+  font-family: "Bricolage Grotesque", sans-serif !important;
+  font-size: 14px !important;
 }
 
-th {
-  font-family: "Inter", sans-serif !important;
-}
 
 .text-dark {
   color: var(--dark-1);
@@ -147,11 +147,11 @@ th {
 }
 
 .bold {
-  font-family: "Inter", sans-serif;
+  font-family: "Bricolage Grotesque", sans-serif;
 }
 
 .medium {
-  font-family: "Inter", sans-serif;
+  font-family: "Bricolage Grotesque", sans-serif;
   font-weight: 500;
 }
 
@@ -167,7 +167,7 @@ th {
   transition: all 0.1s;
   cursor: pointer;
 }
-
+  
 .btn.btn_2 {
   background-color: #f8e600;
   color: #000;
@@ -383,7 +383,7 @@ html.lenis body {
   padding: 14px 16px;
   border-radius: 10px;
   background-color: #ffffff;
-  font-size: 12px;
+  font-size: 15px;
   /* line-height: 1.4; */
   color: #292929;
 }
@@ -437,8 +437,7 @@ html.lenis body {
   flex-shrink: 0;
   padding: 5px 12px;
   border-radius: 6px;
-  font-size: 11px;
-  font-family: "Inter", sans-serif;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   border: 1px solid transparent;
