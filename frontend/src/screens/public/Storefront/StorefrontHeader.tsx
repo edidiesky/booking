@@ -2,7 +2,7 @@ import { ChevronRight } from "lucide-react";
 
 interface Props {
   tenantName: string | null;
-  tenantSlug?: string | null;
+  host?: string | null;
   avatarUrl?: string | null;
 }
 
@@ -18,7 +18,7 @@ function TenantAvatar({
       <img
         src={avatarUrl}
         alt={name ?? "Storefront"}
-        className="h-10 w-10 rounded-full object-cover border border-[#e8e6e3]"
+        className="size-10 rounded-sf-card object-cover outline outline-1 -outline-offset-1 outline-black/10"
       />
     );
   }
@@ -26,8 +26,7 @@ function TenantAvatar({
   const initial = (name?.trim()?.[0] ?? "?").toUpperCase();
   return (
     <div
-      className="flex h-10 w-10 items-center justify-center rounded-full text-lg font-semibold text-white"
-      style={{ backgroundColor: "#6C5CE7" }}
+      className="flex size-10 items-center justify-center rounded-sf-card bg-sf-primary text-lg font-semibold text-sf-on-primary"
     >
       {initial}
     </div>
@@ -36,27 +35,23 @@ function TenantAvatar({
 
 export default function StorefrontHeader({
   tenantName,
-  tenantSlug,
+  host,
   avatarUrl,
 }: Props) {
   return (
-    <div className="flex items-center gap-2.5 px-4 lg:px-6 py-3 border-b border-[#f2f0ed]">
+    <div className="flex items-center gap-2.5 px-4 lg:px-6 py-3 border-b border-sf-border">
       <div
         className="mx-auto w-full px-4 flex items-center gap-2.5"
         style={{ maxWidth: "1280px" }}
       >
         <TenantAvatar name={tenantName} avatarUrl={avatarUrl} />
         <div className="flex flex-col leading-tight">
-          <span className="text-base font-semibold text-[#17171A]">
+          <span className="text-base font-semibold text-sf-text">
             {tenantName ?? "Storefront"}
           </span>
-          {tenantSlug && (
-            <span className="text-sm text-[#8A8A94]">
-              {tenantSlug}.bukkings.space
-            </span>
-          )}
+          {host && <span className="text-base text-sf-muted">{host}</span>}
         </div>
-        <ChevronRight size={16} className="text-[#B4B4BC] ml-1" />
+        <ChevronRight size={16} className="ml-1 text-sf-muted" aria-hidden />
       </div>
     </div>
   );

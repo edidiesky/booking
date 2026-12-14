@@ -13,6 +13,7 @@ import FiltersModal, {
 import StorefrontHeader from "./StorefrontHeader";
 import StorefrontSkeletonGrid from "./StorefrontSkeletonGrid";
 import { useTenantContext } from "@/hooks/useTenantContext";
+import { useApplyStorefrontTheme } from "@/hooks/useApplyStorefrontTheme";
 import { useGetPropertiesQuery } from "@/redux/services/propertyApi";
 import { PROPERTY_TYPES } from "@/constants/amenities";
 
@@ -31,10 +32,13 @@ export default function TenantStorefront() {
   const {
     tenantId,
     tenantName,
-    subdomain,
+    host,
+    avatarUrl,
+    config,
     isLoading: tenantLoading,
-    isUnresolvedSubdomain,
+    isUnresolvedHost,
   } = useTenantContext();
+  useApplyStorefrontTheme(config, tenantName);
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("");
   const [view, setView] = useState<"list" | "map">("list");
@@ -80,8 +84,8 @@ export default function TenantStorefront() {
 
   if (tenantLoading) {
     return (
-      <div className="flex flex-col min-h-screen">
-        <StorefrontHeader tenantName={null} tenantSlug={null} />
+      <div className="sf-scope flex min-h-dvh flex-col bg-sf-surface text-sf-text">
+        <StorefrontHeader tenantName={null} host={null} />
         <div className="flex-1 max-w-[1600px] mx-auto w-full px-4 lg:px-6 py-8">
           <StorefrontSkeletonGrid />
         </div>
@@ -89,17 +93,16 @@ export default function TenantStorefront() {
     );
   }
 
-  if (isUnresolvedSubdomain) {
+  if (isUnresolvedHost) {
     return (
-      <div className="flex flex-col min-h-screen">
-        <StorefrontHeader tenantName={tenantName} tenantSlug={subdomain} />
+      <div className="sf-scope flex min-h-dvh flex-col bg-sf-surface text-sf-text">
+        <StorefrontHeader tenantName={tenantName} host={host} />
         <div className="flex-1 flex flex-col items-center justify-center gap-2 py-24">
-          <h1 className="text-lg font-semibold text-[#17171A]">
+          <h1 className="text-lg font-semibold text-sf-text">
             This storefront doesn't exist
           </h1>
-          <p className="text-sm text-[#777b86]">
-            The subdomain you're on isn't linked to a seller. Check the link and
-            try again.
+          <p className="text-base text-sf-muted">
+            This address isn't linked to a seller. Check the link and try again.
           </p>
         </div>
       </div>
@@ -107,37 +110,37 @@ export default function TenantStorefront() {
   }
 
   return (
-    <div className="flex flex-col  min-h-screen">
-      <StorefrontHeader tenantName={tenantName} tenantSlug={subdomain} />
+    <div className="sf-scope flex min-h-dvh flex-col bg-sf-surface text-sf-text">
+      <StorefrontHeader tenantName={tenantName} host={host} avatarUrl={avatarUrl} />
 
-      <div className="sticky top-0 z-30 border-b border-[#ebebeb] bg-white">
+      <div className="sticky top-0 z-30 border-b border-sf-border bg-sf-surface">
         <div className="mx-auto w-full px-4" style={{ maxWidth: "1280px" }}>
           <div className="mx-auto flex w-full flex-wrap items-center gap-3 px-4 py-3 lg:px-6">
             <div className="relative flex-1 min-w-[200px] max-w-sm">
               <Search
                 size={15}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#a3a6af]"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sf-muted"
               />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={`Search ${tenantName ?? "listings"}`}
-                className="h-10 w-full rounded-full border border-[#e8e6e3] pl-9 pr-3 text-[13px] outline-none focus:border-[#c4c6ce]"
+                className="h-10 w-full rounded-sf border border-sf-border bg-sf-surface pl-9 pr-3 text-[13px] outline-none focus:border-sf-muted"
               />
             </div>
 
             <button
               onClick={() => setFiltersOpen(true)}
-              className={`flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-[13px] transition-colors ${
+              className={`flex h-10 shrink-0 items-center gap-1.5 rounded-sf border px-4 text-[13px] transition-colors ${
                 activeFilterCount > 0
-                  ? "border-[#17191c] bg-[#f7f7f5] font-medium text-[#17191c]"
-                  : "border-[#e8e6e3] text-[#5B5B66] hover:border-[#c4c6ce]"
+                  ? "border-sf-text bg-sf-subtle font-medium text-sf-text"
+                  : "border-sf-border text-sf-muted hover:border-sf-muted"
               }`}
             >
               <SlidersHorizontal size={14} />
               Filters
               {activeFilterCount > 0 && (
-                <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-primary)] px-1 text-[10px] font-semibold text-white">
+                <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-xl bg-sf-primary px-1 text-[10px] font-semibold text-sf-on-primary">
                   {activeFilterCount}
                 </span>
               )}
@@ -148,10 +151,10 @@ export default function TenantStorefront() {
                 <button
                   key={t.value}
                   onClick={() => setTypeFilter(t.value)}
-                  className={`h-9 shrink-0 rounded-full border px-4 text-[13px] transition-colors ${
+                  className={`h-9 shrink-0 rounded-sf border px-4 text-[13px] transition-colors ${
                     typeFilter === t.value
-                      ? "border-[#17191c] bg-[#f7f7f5] font-medium text-[#17191c]"
-                      : "border-[#e8e6e3] text-[#5B5B66] hover:border-[#c4c6ce]"
+                      ? "border-sf-text bg-sf-subtle font-medium text-sf-text"
+                      : "border-sf-border text-sf-muted hover:border-sf-muted"
                   }`}
                 >
                   {t.label}
@@ -159,11 +162,11 @@ export default function TenantStorefront() {
               ))}
             </div>
 
-            <div className="ml-auto flex items-center gap-1 rounded-full border border-[#e8e6e3] p-1">
+            <div className="ml-auto flex items-center gap-1 rounded-sf border border-sf-border p-1">
               <button
                 onClick={() => setView("list")}
-                className={`flex h-8 w-8 items-center justify-center rounded-full ${
-                  view === "list" ? "bg-[var(--color-primary)] text-white" : "text-[#777b86]"
+                className={`flex h-8 w-8 items-center justify-center rounded-sf ${
+                  view === "list" ? "bg-sf-primary text-sf-on-primary" : "text-sf-muted"
                 }`}
                 title="List view"
               >
@@ -171,8 +174,8 @@ export default function TenantStorefront() {
               </button>
               <button
                 onClick={() => setView("map")}
-                className={`flex h-8 w-8 items-center justify-center rounded-full ${
-                  view === "map" ? "bg-[var(--color-primary)] text-white" : "text-[#777b86]"
+                className={`flex h-8 w-8 items-center justify-center rounded-sf ${
+                  view === "map" ? "bg-sf-primary text-sf-on-primary" : "text-sf-muted"
                 }`}
                 title="Map view"
               >
@@ -191,14 +194,18 @@ export default function TenantStorefront() {
         resultCount={properties.length || undefined}
       />
 
-      <div className="mx-auto w-full px-4 py-8 pb-24" style={{ maxWidth: "1280px" }}>
+      <div className="mx-auto w-full px-8 py-8 pb-24 lg:px-10" style={{ maxWidth: "1280px" }}>
         <div className="mb-6">
-          <h1 className="text-2xl lg:text-3xl font-semibold text-[#17171A]">
-            {tenantName}
+          <h1 className="text-2xl font-semibold text-sf-text lg:text-3xl">
+            {config?.headline ?? tenantName}
           </h1>
-          <p className="text-sm lg:text-base text-[#777b86] mt-1">
-            {properties.length} listing{properties.length === 1 ? "" : "s"}{" "}
-            available
+          {config?.subline && (
+            <p className="mt-2 max-w-[60ch] text-base text-sf-muted lg:text-base">
+              {config.subline}
+            </p>
+          )}
+          <p className="mt-1 text-base text-sf-muted lg:text-base">
+            {properties.length} listing{properties.length === 1 ? "" : "s"} available
           </p>
         </div>
 
@@ -215,7 +222,7 @@ export default function TenantStorefront() {
             />
           )
         ) : (
-          <div className="h-[70vh] rounded-2xl overflow-hidden border border-[#ebebeb]">
+          <div className="h-[70vh] rounded-sf-card overflow-hidden border border-sf-border">
             <SearchMap
               properties={properties}
               activeId={activeId}
