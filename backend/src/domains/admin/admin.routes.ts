@@ -20,6 +20,16 @@ import {
   GetGanttBookingsInRangeHandler,
 } from "./admin.controller";
 import { requirePermission } from "../../middleware/require-permission.middleware";
+import { validate } from "../../middleware/validate.middleware";
+import {
+  ListStorefrontsAdminHandler,
+  GetStorefrontStatsAdminHandler,
+  GetStorefrontAdminHandler,
+} from "../storefront/storefront.admin.controller";
+import {
+  adminListQuerySchema,
+  adminTenantParamSchema,
+} from "../storefront/storefront.admin.schema";
 
 const router = Router();
 router.use(authenticate, authorize("platform:admin"));
@@ -51,5 +61,16 @@ router.get(
 router.post("/administrators/:userId/promote", PromoteAdministratorHandler);
 router.post("/administrators/:userId/demote", DemoteAdministratorHandler);
 router.get("/tenants/:tenantId/activity", GetTenantActivityHandler);
+router.get("/storefronts/stats", GetStorefrontStatsAdminHandler);
+router.get(
+  "/storefronts",
+  validate(adminListQuerySchema, "query"),
+  ListStorefrontsAdminHandler,
+);
+router.get(
+  "/storefronts/:tenantId",
+  validate(adminTenantParamSchema, "params"),
+  GetStorefrontAdminHandler,
+);
 
 export default router;

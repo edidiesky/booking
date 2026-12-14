@@ -1,5 +1,5 @@
 export const BRAND = {
-  name: "Bukking",
-  email: "hello@Bukking.com",
+  name: "Bukkings",
+  email: "hello@Bukkings.com",
   location: "Lagos, Nigeria",
 } as const;

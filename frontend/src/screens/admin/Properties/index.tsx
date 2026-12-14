@@ -57,18 +57,18 @@ export default function AdminProperties() {
               onValueChange={(v) => setStatusFilter(v as PropertyStatus | "")}
               options={STATUS_OPTIONS}
             />
-            <span className="text-xs lg:text-[13px]     text-[#a3a6af]">
+            <span className="text-sm lg:text-base    text-[#a3a6af]">
               {filtered.length} propert{filtered.length === 1 ? "y" : "ies"}
             </span>
           </div>
         </div>
 
         <div className="border border-[#e8e6e3] rounded-xl overflow-hidden">
-        <table className="w-full text-xs lg:text-[13px]   ">
+        <table className="w-full text-sm lg:text-base  ">
             <thead>
               <tr className="border-b border-[#e8e6e3]">
                 {HEADERS.map((h) => (
-                  <th key={h} className="px-5 py-3 text-left text-xs lg:text-xs text-[#a3a6af] uppercase whitespace-nowrap">
+                  <th key={h} className="px-5 py-3 text-left text-sm lg:text-sm text-[#a3a6af] uppercase whitespace-nowrap">
                     {h}
                   </th>
                 ))}
@@ -87,7 +87,7 @@ export default function AdminProperties() {
                 ))
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-5 py-10 text-center text-xs lg:text-[13px]     text-[#a3a6af]">
+                  <td colSpan={6} className="px-5 py-10 text-center text-sm lg:text-base    text-[#a3a6af]">
                     No properties found.
                   </td>
                 </tr>
@@ -98,7 +98,7 @@ export default function AdminProperties() {
                     onClick={() => setSelectedProperty(property)}
                     className="border-b border-[#f2f0ed] last:border-0 hover:bg-[#fafaf9] transition-colors cursor-pointer"
                   >
-                    <td className="px-5 py-3" style={{ color: "#17191c" }}>{property.name}</td>
+                    <td className="px-5 py-3 bold" style={{ color: "#17191c" }}>{property.name}</td>
                     <td className="px-5 py-3" style={{ color: "#777b86" }}>{property.tenantName}</td>
                     <td className="px-5 py-3 capitalize" style={{ color: "#4c4c4c" }}>{property.property_type}</td>
                     <td className="px-5 py-3" style={{ color: "#777b86" }}>{property.address?.city}, {property.address?.state}</td>
@@ -114,9 +114,9 @@ export default function AdminProperties() {
         </div>
 
         <div className="flex items-center gap-3">
-          <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} className="text-xs disabled:opacity-40">Previous</button>
-          <span className="text-xs" style={{ color: "var(--color-muted-stone)" }}>Page {page} of {totalPages}</span>
-          <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page === totalPages || isFetching} className="text-xs disabled:opacity-40">Next</button>
+          <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} className="text-sm disabled:opacity-40">Previous</button>
+          <span className="text-sm" style={{ color: "var(--color-muted-stone)" }}>Page {page} of {totalPages}</span>
+          <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page === totalPages || isFetching} className="text-sm disabled:opacity-40">Next</button>
         </div>
       </motion.div>
 

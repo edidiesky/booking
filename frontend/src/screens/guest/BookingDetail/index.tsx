@@ -33,24 +33,24 @@ export default function BookingPayment() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.4 }}
-                className="text-3xl lg:text-4xl leading-tight text-[#17191c]"
+                className="text-3xl lg:text-4xl bold leading-tight text-[#17191c]"
               >
                 Almost there!
               </motion.h2>
 
               <ul className="flex flex-col gap-4 pb-4 border-b border-[#e8e6e3]">
-                <li className="text-sm lg:text-base   text-[#4c4c4c]">
+                <li className="text-base lg:text-base   text-[#4c4c4c]">
                   One more step to complete your booking. Our payment platform ensures your payment details are safe and secured.
                 </li>
               </ul>
 
               <div className="flex flex-col gap-4">
-                <h3 className="text-xl lg:text-2xl text-[#17191c]">
+                <h3 className="text-xl lg:text-2xl bold text-[#17191c]">
                   Complete your booking seamlessly
                 </h3>
                 <ul className="flex flex-col gap-4 pb-8 border-b border-[#e8e6e3]">
                   {CHECKLIST.map((item) => (
-                    <li key={item} className="text-sm lg:text-sm  flex items-start gap-2 text-[#4c4c4c]">
+                    <li key={item} className="text-base lg:text-base  flex items-start gap-2 text-[#4c4c4c]">
                       <BiCheck size={20} className="shrink-0 mt-0.5" />
                       {item}
                     </li>

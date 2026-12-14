@@ -85,7 +85,7 @@ const [selectedPayment, setSelectedPayment] = useState<AdminPaymentSummary | nul
             title="Payments"
             description="View all payment transactions across every seller on the platform."
           />
-          <span className="text-xs lg:text-[13px]     text-[#a3a6af] mt-2">
+          <span className="text-sm lg:text-base    text-[#a3a6af] mt-2">
             {allPayments.length} total
           </span>
         </div>
@@ -154,7 +154,7 @@ const [selectedPayment, setSelectedPayment] = useState<AdminPaymentSummary | nul
         </div>
 
         <div className="border border-[#e8e6e3] overflow-x-auto">
-          <table className="w-full text-xs">
+          <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-[#e8e6e3]">
                 {[
@@ -167,7 +167,7 @@ const [selectedPayment, setSelectedPayment] = useState<AdminPaymentSummary | nul
                 ].map((h) => (
                   <th
                     key={h}
-                    className="px-5 py-3 text-left text-xs lg:text-xs text-[#a3a6af] uppercase whitespace-nowrap"
+                    className="px-5 py-3 text-left text-sm lg:text-sm text-[#a3a6af] uppercase whitespace-nowrap"
                   >
                     {h}
                   </th>
@@ -179,7 +179,7 @@ const [selectedPayment, setSelectedPayment] = useState<AdminPaymentSummary | nul
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-5 py-10 text-center text-xs lg:text-[13px]     text-[#a3a6af]"
+                    className="px-5 py-10 text-center text-sm lg:text-base    text-[#a3a6af]"
                   >
                     Loading payments...
                   </td>
@@ -196,7 +196,7 @@ const [selectedPayment, setSelectedPayment] = useState<AdminPaymentSummary | nul
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-5 py-10 text-center text-xs lg:text-[13px]     text-[#a3a6af]"
+                    className="px-5 py-10 text-center text-sm lg:text-base    text-[#a3a6af]"
                   >
                     No payments found
                   </td>
@@ -207,14 +207,14 @@ const [selectedPayment, setSelectedPayment] = useState<AdminPaymentSummary | nul
         </div>
 
         <div className="flex items-center justify-between">
-          <span className="text-xs lg:text-[13px]     text-[#a3a6af]">
+          <span className="text-sm lg:text-base    text-[#a3a6af]">
             Page {currentPage} of {totalPages} - {allPayments.length} payments
           </span>
           <div className="flex items-center gap-1">
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="h-8 px-3 text-xs lg:text-[13px]     border border-[#e8e6e3] text-[#4c4c4c] disabled:opacity-40 hover:bg-[#f2f0ed]"
+              className="h-8 px-3 text-sm lg:text-base    border border-[#e8e6e3] text-[#4c4c4c] disabled:opacity-40 hover:bg-[#f2f0ed]"
             >
               Prev
             </button>
@@ -225,7 +225,7 @@ const [selectedPayment, setSelectedPayment] = useState<AdminPaymentSummary | nul
               <button
                 key={page}
                 onClick={() => setCurrentPage(page)}
-                className={`h-8 w-8 rounded-xl text-xs lg:text-[13px]     border ${currentPage === page ? "bg-[var(--color-primary)] text-white border-[#17191c]" : "border-[#e8e6e3] text-[#4c4c4c] hover:bg-[#f2f0ed]"}`}
+                className={`h-8 w-8 rounded-xl text-sm lg:text-base    border ${currentPage === page ? "bg-[var(--color-primary)] text-white border-[#17191c]" : "border-[#e8e6e3] text-[#4c4c4c] hover:bg-[#f2f0ed]"}`}
               >
                 {page}
               </button>
@@ -233,7 +233,7 @@ const [selectedPayment, setSelectedPayment] = useState<AdminPaymentSummary | nul
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="h-8 px-3 text-xs lg:text-[13px]     border border-[#e8e6e3] text-[#4c4c4c] disabled:opacity-40 hover:bg-[#f2f0ed]"
+              className="h-8 px-3 text-sm lg:text-base    border border-[#e8e6e3] text-[#4c4c4c] disabled:opacity-40 hover:bg-[#f2f0ed]"
             >
               Next
             </button>

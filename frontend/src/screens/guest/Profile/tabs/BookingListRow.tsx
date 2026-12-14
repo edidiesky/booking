@@ -43,7 +43,7 @@ export default function BookingListRow({ booking, onCancel }: Props) {
         <p className="text-[13px] font-medium text-[#17191c] truncate">
           {booking.propertyName ?? booking.bookingRef}
         </p>
-        <p className="text-xs text-[#777b86] mt-0.5">
+        <p className="text-sm text-[#777b86] mt-0.5">
           {checkIn} – {checkOut} · {booking.nights} night
           {booking.nights !== 1 ? "s" : ""}
         </p>
@@ -63,7 +63,7 @@ export default function BookingListRow({ booking, onCancel }: Props) {
             e.stopPropagation();
             onCancel(booking);
           }}
-          className="text-xs px-3 py-1.5 border border-[#e8e6e3] rounded-full text-[#4c4c4c] hover:bg-[#f2f0ed] transition-colors shrink-0"
+          className="text-sm px-3 py-1.5 border border-[#e8e6e3] rounded-xl text-[#4c4c4c] hover:bg-[#f2f0ed] transition-colors shrink-0"
         >
           Cancel
         </button>

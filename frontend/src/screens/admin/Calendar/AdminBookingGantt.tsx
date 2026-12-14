@@ -77,12 +77,12 @@ const { bookings, loadedDays, loadingMore, reachedCap, loadMore } = useAdminIncr
     <div className="w-full border rounded-xl overflow-hidden" style={{ borderColor: "#e8e6e3" }}>
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 p-3 border-b" style={{ borderColor: "#e8e6e3" }}>
-        <div className="flex items-center gap-1 rounded-full border p-0.5" style={{ borderColor: "#e8e6e3" }}>
+        <div className="flex items-center gap-1 rounded-xl border p-0.5" style={{ borderColor: "#e8e6e3" }}>
           {(["day", "week", "month"] as GanttView[]).map((v) => (
             <button
               key={v}
               onClick={() => setView(v)}
-              className="px-3 h-7 text-xs lg:text-[13px]     rounded-full capitalize transition-colors"
+              className="px-3 h-7 text-sm lg:text-base    rounded-xl capitalize transition-colors"
               style={{ backgroundColor: view === v ? "#17191c" : "transparent", color: view === v ? "#fff" : "#777b86" }}
             >
               {v}
@@ -104,7 +104,7 @@ const { bookings, loadedDays, loadingMore, reachedCap, loadMore } = useAdminIncr
             }}
             searchable
           />
-          <label className="flex items-center gap-1.5 text-xs lg:text-[13px]   px-2" style={{ color: "#777b86" }}>
+          <label className="flex items-center gap-1.5 text-sm lg:text-base  px-2" style={{ color: "#777b86" }}>
             Max rows
             <input
               type="number"
@@ -112,18 +112,18 @@ const { bookings, loadedDays, loadingMore, reachedCap, loadMore } = useAdminIncr
               max={50}
               value={maxVisibleRooms}
               onChange={(e) => setMaxVisibleRooms(Math.max(1, Math.min(50, Number(e.target.value) || 1)))}
-              className="w-12 h-7 border rounded-full px-2 text-xs lg:text-[13px]   outline-none"
+              className="w-12 h-7 border rounded-xl px-2 text-sm lg:text-base  outline-none"
               style={{ borderColor: "#e8e6e3" }}
             />
           </label>
           <div className="flex items-center gap-1">
-            <button onClick={goPrevious} className="w-7 h-7 flex items-center justify-center rounded-full border hover:bg-[#f2f0ed]" style={{ borderColor: "#e8e6e3" }}>
+            <button onClick={goPrevious} className="w-7 h-7 flex items-center justify-center rounded-xl border hover:bg-[#f2f0ed]" style={{ borderColor: "#e8e6e3" }}>
               <ChevronLeft size={14} />
             </button>
-            <button onClick={goToday} className="h-7 px-3 text-xs lg:text-[13px]   rounded-full border hover:bg-[#f2f0ed]" style={{ borderColor: "#e8e6e3", color: "#17191c" }}>
+            <button onClick={goToday} className="h-7 px-3 text-sm lg:text-base  rounded-xl border hover:bg-[#f2f0ed]" style={{ borderColor: "#e8e6e3", color: "#17191c" }}>
               Today
             </button>
-            <button onClick={goNext} className="w-7 h-7 flex items-center justify-center rounded-full border hover:bg-[#f2f0ed]" style={{ borderColor: "#e8e6e3" }}>
+            <button onClick={goNext} className="w-7 h-7 flex items-center justify-center rounded-xl border hover:bg-[#f2f0ed]" style={{ borderColor: "#e8e6e3" }}>
               <ChevronRight size={14} />
             </button>
           </div>
@@ -133,7 +133,7 @@ const { bookings, loadedDays, loadingMore, reachedCap, loadMore } = useAdminIncr
       <div className="flex">
         {/* Frozen room column, own independent scroll, capped at listMaxHeight */}
         <div className="shrink-0 border-r" style={{ width: ROOM_COL_WIDTH, borderColor: "#e8e6e3" }}>
-          <div className="h-9 border-b flex items-center px-3 text-xs lg:text-[13px]   " style={{ borderColor: "#e8e6e3", color: "#a3a6af" }}>
+          <div className="h-9 border-b flex items-center px-3 text-sm lg:text-base  " style={{ borderColor: "#e8e6e3", color: "#a3a6af" }}>
             Room
           </div>
           <div ref={roomColRef} className="overflow-hidden" style={needsRoomScroll ? { maxHeight: listMaxHeight } : undefined}>
@@ -149,7 +149,7 @@ const { bookings, loadedDays, loadingMore, reachedCap, loadMore } = useAdminIncr
                   <div className="w-12 h-12 rounded shrink-0" style={{ backgroundColor: "#f2f0ed" }} />
                 )}
                 <div className="min-w-0">
-                  <p className="text-xs lg:text-[13px]     truncate" style={{ color: "#17191c" }}>{row.roomTypeName}</p>
+                  <p className="text-sm lg:text-base    truncate" style={{ color: "#17191c" }}>{row.roomTypeName}</p>
                   {row.quantity !== undefined && row.laneCount > row.quantity && (
                     <p className="text-[10px]" style={{ color: "#dc2626" }}>⚠ {row.laneCount} over capacity</p>
                   )}
@@ -166,7 +166,7 @@ const { bookings, loadedDays, loadingMore, reachedCap, loadMore } = useAdminIncr
               {days.map((day) => (
                 <div
                   key={day.toISOString()}
-                  className="shrink-0 h-9 flex items-center justify-center border-r text-xs"
+                  className="shrink-0 h-9 flex items-center justify-center border-r text-sm"
                   style={{ width: isHour ? unitWidth * 24 : unitWidth, borderColor: "#f2f0ed", color: isSameDay(day, new Date()) ? "#17191c" : "#a3a6af" }}
                 >
                   {isHour ? format(day, "EEE d") : format(day, view === "month" ? "d" : "EEE d")}
@@ -185,13 +185,13 @@ const { bookings, loadedDays, loadingMore, reachedCap, loadMore } = useAdminIncr
               bookings.length === 0 ? (
                 <div className="flex flex-col items-center justify-center gap-2 p-16 text-center" style={{ width: totalWidth }}>
                   <CalendarX2 size={22} style={{ color: "#d1d1d1" }} />
-                  <p className="text-xs lg:text-[13px]   " style={{ color: "#17191c" }}>No bookings yet</p>
-                  <p className="text-xs lg:text-[13px]   max-w-xs" style={{ color: "#a3a6af" }}>
+                  <p className="text-sm lg:text-base  " style={{ color: "#17191c" }}>No bookings yet</p>
+                  <p className="text-sm lg:text-base  max-w-xs" style={{ color: "#a3a6af" }}>
                     Bookings will show up here on this timeline once guests start reserving your rooms.
                   </p>
                 </div>
               ) : (
-                <div className="p-10 text-center text-xs" style={{ color: "#a3a6af", width: totalWidth }}>
+                <div className="p-10 text-center text-sm" style={{ color: "#a3a6af", width: totalWidth }}>
                   No bookings match the current filters.
                 </div>
               )
@@ -234,7 +234,7 @@ const { bookings, loadedDays, loadingMore, reachedCap, loadMore } = useAdminIncr
           </div>
 
           {(loadingMore || reachedCap) && (
-            <div className="px-3 py-1.5 text-xs" style={{ color: "#a3a6af" }}>
+            <div className="px-3 py-1.5 text-sm" style={{ color: "#a3a6af" }}>
               {loadingMore ? "Loading more..." : `Reached the maximum ${config.capLabel}, use Previous/Next to move further out.`}
             </div>
           )}

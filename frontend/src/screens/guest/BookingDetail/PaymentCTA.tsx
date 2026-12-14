@@ -50,13 +50,13 @@ export default function PaymentCTA({ onPay, isPaying, disabled }: Props) {
                 </span>
                 <span className="font-medium lg:text-lg text-base">{g.name}</span>
               </div>
-              <span className="text-sm text-stone-500">{g.blurb}</span>
+              <span className="text-base text-stone-500">{g.blurb}</span>
             </button>
           );
         })}
       </div>
 
-      <span className="text-xs lg:text-[13px]     text-[#4c4c4c]">
+      <span className="text-sm lg:text-base    text-[#4c4c4c]">
         All fees and charges are inclusive of taxes. Payment is processed
         securely by {gateway}.
       </span>
@@ -64,7 +64,7 @@ export default function PaymentCTA({ onPay, isPaying, disabled }: Props) {
       <button
         disabled={disabled || isPaying}
         onClick={() => onPay(gateway)}
-        className="h-14 rounded-full px-8 text-sm lg:text-base text-center text-white bg-[var(--color-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
+        className="h-14 rounded-xl px-8 text-base lg:text-base text-center text-white bg-[var(--color-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
       >
         {isPaying ? "Redirecting to payment..." : "Pay now"}
       </button>

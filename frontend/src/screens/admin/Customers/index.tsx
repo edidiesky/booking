@@ -73,17 +73,17 @@ export default function AdminCustomers() {
           placeholder="Search guests by name or email..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full max-w-xs h-9 px-3 text-xs lg:text-[13px]     border border-[#e8e6e3] rounded-lg outline-none"
+          className="w-full max-w-xs h-9 px-3 text-sm lg:text-base    border border-[#e8e6e3] rounded-lg outline-none"
         />
 
         <div className="border border-[#e8e6e3] rounded-xl overflow-hidden">
-          <table className="w-full text-xs lg:text-[13px]   ">
+          <table className="w-full text-sm lg:text-base  ">
             <thead>
               <tr className="border-b border-[#e8e6e3]">
                 {["Name", "Email", "Status", "Joined"].map((h) => (
                   <th
                     key={h}
-                    className="px-5 py-3 text-left text-xs lg:text-xs text-[#a3a6af] uppercase"
+                    className="px-5 py-3 text-left text-sm lg:text-sm text-[#a3a6af] uppercase"
                   >
                     {h}
                   </th>
@@ -103,7 +103,7 @@ export default function AdminCustomers() {
                 <tr>
                   <td
                     colSpan={4}
-                    className="px-5 py-10 text-center text-xs lg:text-[13px]     text-[#a3a6af]"
+                    className="px-5 py-10 text-center text-sm lg:text-base    text-[#a3a6af]"
                   >
                     No guests found{search ? ` for "${search}"` : ""}.
                   </td>
@@ -115,7 +115,7 @@ export default function AdminCustomers() {
                     onClick={() => setSelectedGuest(g)}
                     className="border-b border-[#f2f0ed] last:border-0 hover:bg-[#fafaf9] transition-colors cursor-pointer"
                   >
-                    <td className="px-5 py-3" style={{ color: "#17191c" }}>
+                    <td className="px-5 py-3 bold" style={{ color: "#17191c" }}>
                       {g.firstName} {g.lastName}
                     </td>
                     <td className="px-5 py-3" style={{ color: "#777b86" }}>

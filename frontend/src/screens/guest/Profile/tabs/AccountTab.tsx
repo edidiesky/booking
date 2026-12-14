@@ -66,10 +66,10 @@ export default function AccountTab({ user, profile, onSave, isSaving }: Props) {
       className="flex flex-col gap-5 max-w-xl"
     >
       <div>
-        <h3 className="text-sm lg:text-base font-medium text-[#17191c]">
+        <h3 className="text-base lg:text-base font-medium text-[#17191c]">
           Personal details
         </h3>
-        <p className="text-xs mt-1 text-[#777b86]">
+        <p className="text-sm mt-1 text-[#777b86]">
           This is how you appear to hosts and support when you book a stay.
         </p>
       </div>
@@ -82,12 +82,12 @@ export default function AccountTab({ user, profile, onSave, isSaving }: Props) {
       <Input label="Email" value={user.email} disabled />
 
       <div className="flex flex-col gap-1.5">
-        <label className="text-xs" style={{ color: "var(--color-ink)" }}>
+        <label className="text-sm" style={{ color: "var(--color-ink)" }}>
           Bio
         </label>
         <textarea
           rows={3}
-          className="w-full border rounded-xl px-3 py-2.5 text-xs lg:text-[13px] resize-none outline-none"
+          className="w-full border rounded-xl px-3 py-2.5 text-sm lg:text-baseresize-none outline-none"
           style={{ borderColor: "#e8e6e3", color: "var(--color-ink)" }}
           placeholder="Tell hosts a little about yourself (optional)"
           {...register("bio")}
@@ -95,7 +95,7 @@ export default function AccountTab({ user, profile, onSave, isSaving }: Props) {
       </div>
 
       <div>
-        <p className="text-xs font-medium text-[#17191c] mb-2">
+        <p className="text-sm font-medium text-[#17191c] mb-2">
           Address (optional)
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -111,7 +111,7 @@ export default function AccountTab({ user, profile, onSave, isSaving }: Props) {
       <button
         type="submit"
         disabled={isSaving}
-        className="h-10 px-6 rounded-full text-xs lg:text-[13px] self-start transition-opacity hover:opacity-80 disabled:opacity-50"
+        className="h-10 px-6 rounded-xl text-sm lg:text-baseself-start transition-opacity hover:opacity-80 disabled:opacity-50"
         style={{
           backgroundColor: "var(--color-ink)",
           color: "var(--color-canvas)",

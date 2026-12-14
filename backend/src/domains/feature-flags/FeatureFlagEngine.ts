@@ -1,6 +1,6 @@
 import {
   ALL_FEATURE_FLAG_KEYS,
-  FEATURE_FLAG_DEFAULT,
+  defaultFor,
   type FeatureFlagKey,
 } from "../../config/feature-registry";
 import type { FeatureFlagRepository } from "./featureFlag.repository";
@@ -24,14 +24,14 @@ export class FeatureFlagEngine {
   }
 
   isEnabled(key: FeatureFlagKey): boolean {
-    if (!this.ready) return FEATURE_FLAG_DEFAULT;
-    return this.cache.get(key) ?? FEATURE_FLAG_DEFAULT;
+    if (!this.ready) return defaultFor(key);
+    return this.cache.get(key) ?? defaultFor(key);
   }
 
   getAll(): Record<FeatureFlagKey, boolean> {
     const result = {} as Record<FeatureFlagKey, boolean>;
     for (const key of ALL_FEATURE_FLAG_KEYS) {
-      result[key] = this.cache.get(key) ?? FEATURE_FLAG_DEFAULT;
+      result[key] = this.cache.get(key) ?? defaultFor(key);
     }
     return result;
   }
