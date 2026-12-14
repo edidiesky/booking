@@ -8,73 +8,16 @@ const app = buildApp();
 const SEED_PASSWORD = "TestPass123!";
 
 
-describe("POST /api/v1/auth/register/guest", () => {
-  describe("Happy Path", () => {
-    /**
-     * 1. It creates a real user row and returns tokens for a genuinely new email
-     */
-
-    it("creates a real user row and returns tokens for a genuinely new email", async () => {
-      const email = `new-${Date.now()}@example.com`;
-
-      const res = await request(app).post("/api/v1/auth/register/guest").send({
-        email,
-        password: "Password1!",
-        firstName: "Jane",
-        lastName: "Doe",
-      });
-
-      expect(res.status).toBe(201);
-      expect(res.body.data.accessToken).toBeDefined();
-      expect(res.body.data.user.email).toBe(email);
-    });
-  });
-
-  describe("Edge Cases", () => {
-    /**
-     * 1. It 400s on a malformed email, against real validation, not a mock
-     * 2. It 400s when the password field is missing entirely
-     */
-
-    it("400s on a malformed email, against real validation, not a mock", async () => {
-      const res = await request(app).post("/api/v1/auth/register/guest").send({
-        email: "not-an-email",
-        password: "Password1!",
-        firstName: "Jane",
-        lastName: "Doe",
-      });
-
-      expect(res.status).toBe(400);
-    });
-
-    it("400s when the password field is missing entirely", async () => {
-      const res = await request(app).post("/api/v1/auth/register/guest").send({
-        email: "missing-pw@example.com",
-        firstName: "Jane",
-        lastName: "Doe",
-      });
-
-      expect(res.status).toBe(400);
-    });
-  });
-
-  describe("Failure Path", () => {
-    /**
-     * 1. It 409s against real duplicate-email detection, seeding the same email first
-     */
-
-    it("409s against real duplicate-email detection, seeding the same email first", async () => {
-      const existing = await seedUser();
-
-      const res = await request(app).post("/api/v1/auth/register/guest").send({
-        email: existing.email,
-        password: "Password1!",
-        firstName: "Jane",
-        lastName: "Doe",
-      });
-
-      expect(res.status).toBe(409);
-    });
+describe("removed legacy routes", () => {
+  it.each([
+    ["POST", "/api/v1/auth/register/guest"],
+    ["POST", "/api/v1/auth/register/host"],
+    ["POST", "/api/v1/auth/onboarding/initiate"],
+    ["POST", "/api/v1/auth/onboarding/confirm"],
+    ["POST", "/api/v1/auth/onboarding/resend"],
+  ])("%s %s no longer exists", async (_method, path) => {
+    const res = await request(app).post(path).send({});
+    expect(res.status).toBe(404);
   });
 });
 
