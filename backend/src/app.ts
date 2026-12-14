@@ -15,6 +15,7 @@ import { NotFound, errorHandler } from "./middleware/error-handler";
 import { bookingRegistry } from "./utils/metrics";
 import authRoutes from "./domains/auth/auth.routes";
 import tenantRoutes from "./domains/tenant/tenant.routes";
+import storefrontRoutes from "./domains/storefront/storefront.routes";
 import propertyRoutes from "./domains/property/property.routes";
 import bookingRoutes from "./domains/booking/booking.routes";
 import paymentRoutes from "./domains/payment/payment.routes";
@@ -43,7 +44,11 @@ import { logger, query } from "@booking/shared";
 import propertySearchRoutes from "./domains/property-search/propertySearch.routes";
 import conversationRoutes from "./domains/conversation/conversation.routes";
 import messageRoutes from "./domains/message/message.routes";
-import { createFeatureFlagRouter } from "./domains/feature-flags/feature-flags.routes";
+import payoutRoutes from "./domains/payout/payout.routes";
+import {
+  createFeatureFlagRouter,
+  createPublicFlagsRouter,
+} from "./domains/feature-flags/feature-flags.routes";
 import { FeatureFlagRepository } from "./domains/feature-flags/featureFlag.repository";
 import { getFeatureFlagEngine } from "./domains/feature-flags/FeatureFlagEngine";
 import propertyImportRoutes from "./domains/property-import/propertyImport.routes";
@@ -118,6 +123,8 @@ app.use("/api/v1/webhooks", webhookRoutes);
 app.use("/api/v1/renters", tenantMiddleware, rlsMiddleware, renterRoutes);
 app.use("/api/v1/sse", tenantMiddleware, rlsMiddleware, sseRouter);
 app.use("/api/v1/tenants", tenantMiddleware, rlsMiddleware, tenantRoutes);
+app.use("/api/v1/storefront", tenantMiddleware, rlsMiddleware, storefrontRoutes);
+app.use("/api/v1/payouts", tenantMiddleware, rlsMiddleware, payoutRoutes);
 app.use("/api/v1/properties", tenantMiddleware, rlsMiddleware, propertyRoutes);
 app.use("/api/v1/property-imports", propertyImportRoutes);
 app.use("/api/v1/properties-search", propertySearchRoutes);
@@ -157,6 +164,9 @@ app.use(
   tenantMiddleware,
   rlsMiddleware,
   messageRoutes,
+);
+app.use("/api/v1/public/flags", (req, res, next) =>
+  createPublicFlagsRouter(getFeatureFlagEngine())(req, res, next),
 );
 app.use("/api/v1/admin/feature-flags", (req, res, next) => {
   // Lazy bind so import order stays safe: engine exists only after bootstrap
