@@ -52,7 +52,7 @@ export default function ResetPassword() {
             >
               Check your inbox
             </h1>
-            <p className="text-sm lg:text-sm" style={{ color: "var(--color-muted-stone)" }}>
+            <p className="text-base lg:text-base" style={{ color: "var(--color-muted-stone)" }}>
               If the email {" "}
               <span className="font-bold" style={{ color: "var(--color-ink)" }}>
                 {submittedEmail}
@@ -65,10 +65,10 @@ export default function ResetPassword() {
             className="p-4 flex flex-col gap-2"
             style={{ backgroundColor: "var(--color-fog)" }}
           >
-            <p className="text-sm lg:text-[13px]     uppercase " style={{ color: "var(--color-muted-stone)" }}>
+            <p className="   uppercase " style={{ color: "var(--color-muted-stone)" }}>
               Didn't receive it?
             </p>
-            <p className="text-sm" style={{ color: "var(--color-muted-stone)" }}>
+            <p className="text-base" style={{ color: "var(--color-muted-stone)" }}>
               Check your spam folder or{" "}
               <button
                 onClick={() => setSent(false)}
@@ -82,7 +82,7 @@ export default function ResetPassword() {
 
           <Link
             to="/login"
-            className="text-xs lg:text-[13px]   transition-opacity hover:opacity-60"
+            className="text-sm lg:text-base  transition-opacity hover:opacity-60"
             style={{ color: "var(--color-muted-stone)" }}
           >
             Back to sign in
@@ -103,7 +103,7 @@ export default function ResetPassword() {
           >
             Reset your password
           </h1>
-          <p className="text-xs" style={{ color: "var(--color-muted-stone)" }}>
+          <p className="text-sm" style={{ color: "var(--color-muted-stone)" }}>
             Enter the email address linked to your account and we'll send you a reset link.
           </p>
         </div>
@@ -120,7 +120,7 @@ export default function ResetPassword() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full h-12 rounded-full flex items-center justify-center gap-2 text-xs lg:text-[13px]     transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="w-full h-12 rounded-xl flex items-center justify-center gap-2 text-sm lg:text-base    transition-opacity hover:opacity-90 disabled:opacity-50"
           style={{
               backgroundColor: "var(--color-vivid)",
               color: "var(--color-vivid-foreground)",
@@ -129,7 +129,7 @@ export default function ResetPassword() {
           {isLoading ? "Sending..." : "Send reset link"}
         </button>
 
-        <p className="text-xs lg:text-[13px]     text-center" style={{ color: "var(--color-muted-stone)" }}>
+        <p className="text-sm lg:text-base    text-center" style={{ color: "var(--color-muted-stone)" }}>
           Remember your password?{" "}
           <Link
             to="/login"

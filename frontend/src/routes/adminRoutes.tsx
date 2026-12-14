@@ -6,6 +6,7 @@ import PageLoader from "@/components/common/PageLoader";
 const AdminLayout = lazy(() => import("@/screens/admin/layout"));
 const AdminOverview = lazy(() => import("@/screens/admin/Home"));
 const AdminTenants = lazy(() => import("@/screens/admin/Tenants"));
+const AdminStorefronts = lazy(() => import("@/screens/admin/Storefronts"));
 const AdminCustomers = lazy(() => import("@/screens/admin/Customers"));
 const AdminAdministrators = lazy(
   () => import("@/screens/admin/Administrators"),
@@ -39,6 +40,7 @@ export const adminRoutes: RouteObject[] = [
     children: [
       { index: true, element: wrap(<AdminOverview />) },
       { path: "tenants", element: wrap(<AdminTenants />) },
+      { path: "storefronts", element: wrap(<AdminStorefronts />) },
       { path: "customers", element: wrap(<AdminCustomers />) },
       { path: "administrators", element: wrap(<AdminAdministrators />) },
       { path: "audit-logs", element: wrap(<AdminAuditLogs />) },

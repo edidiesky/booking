@@ -27,8 +27,8 @@ const rawBaseQuery = fetchBaseQuery({
 });
 
 function redirectToLogin() {
-  if (window.location.pathname !== "/login") {
-    window.location.replace("/login");
+  if (!window.location.pathname.startsWith("/auth")) {
+    window.location.replace("/auth");
   }
 }
 

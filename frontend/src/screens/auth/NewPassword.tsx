@@ -69,7 +69,7 @@ export default function NewPassword() {
               Password updated
             </h1>
             <p
-              className="text-sm lg:text-base"
+              className="text-base lg:text-base"
               style={{ color: "var(--color-muted-stone)" }}
             >
               Your password has been changed successfully. You can now sign in
@@ -79,7 +79,7 @@ export default function NewPassword() {
 
           <button
             onClick={() => navigate("/login")}
-            className="w-full h-12 rounded-full flex items-center justify-center gap-2 text-xs lg:text-[13px]     transition-opacity hover:opacity-90"
+            className="w-full h-12 rounded-xl flex items-center justify-center gap-2 text-sm lg:text-base    transition-opacity hover:opacity-90"
             style={{
               backgroundColor: "var(--color-vivid)",
               color: "var(--color-vivid-foreground)",
@@ -102,12 +102,12 @@ export default function NewPassword() {
           >
             Invalid link
           </h1>
-          <p className="text-xs" style={{ color: "var(--color-muted-stone)" }}>
+          <p className="text-sm" style={{ color: "var(--color-muted-stone)" }}>
             This password reset link is invalid or has expired.
           </p>
           <Link
             to="/reset-password"
-            className="text-xs lg:text-[13px]     underline underline-offset-4"
+            className="text-sm lg:text-base    underline underline-offset-4"
             style={{ color: "var(--color-ink)" }}
           >
             Request a new link
@@ -130,7 +130,7 @@ export default function NewPassword() {
           >
             Set new password
           </h1>
-          <p className="text-sm lg:text-base" style={{ color: "var(--color-muted-stone)" }}>
+          <p className="text-base lg:text-base" style={{ color: "var(--color-muted-stone)" }}>
             Choose a strong password to secure your account.
           </p>
         </div>
@@ -159,11 +159,11 @@ export default function NewPassword() {
             (rule) => (
               <li
                 key={rule}
-                className="flex items-center gap-2 text-xs"
+                className="flex items-center gap-2 text-sm"
                 style={{ color: "var(--color-muted-stone)" }}
               >
                 <span
-                  className="w-1 h-1 rounded-full"
+                  className="w-1 h-1 rounded-xl"
                   style={{ backgroundColor: "var(--color-muted-stone)" }}
                 />
                 {rule}
@@ -175,7 +175,7 @@ export default function NewPassword() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full h-12 rounded-full flex items-center justify-center gap-2 text-xs lg:text-[13px]     transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="w-full h-12 rounded-xl flex items-center justify-center gap-2 text-sm lg:text-base    transition-opacity hover:opacity-90 disabled:opacity-50"
           style={{
               backgroundColor: "var(--color-vivid)",
               color: "var(--color-vivid-foreground)",

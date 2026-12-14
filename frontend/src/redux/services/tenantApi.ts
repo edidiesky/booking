@@ -11,6 +11,12 @@ interface TenantResponse {
   success: boolean;
   data: Tenant;
 }
+export interface SetupStatus {
+  property: boolean;
+  payouts: boolean;
+  team: boolean;
+}
+
 interface TenantListResponse {
   success: boolean;
   data: Tenant[];
@@ -66,6 +72,11 @@ export const tenantApi = apiSlice.injectEndpoints({
     getMyTenant: builder.query<TenantResponse, void>({
       query: () => ({ url: `${TENANT_URL}/me` }),
       providesTags: ["Tenant"],
+    }),
+
+    getSetupStatus: builder.query<{ success: boolean; data: SetupStatus }, void>({
+      query: () => ({ url: `${TENANT_URL}/me/setup-status` }),
+      providesTags: ["SetupStatus"],
     }),
 
     getHostProfile: builder.query<HostProfileResponse, string>({
@@ -156,6 +167,7 @@ export const tenantApi = apiSlice.injectEndpoints({
 
 export const {
   useGetMyTenantQuery,
+  useGetSetupStatusQuery,
   useGetHostProfileQuery,
   useUpdateSettingsMutation,
   useUpdateProfileMutation,

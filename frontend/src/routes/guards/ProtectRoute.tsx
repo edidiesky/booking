@@ -10,7 +10,7 @@ export function ProtectRoute({ children }: Props) {
   const location    = useLocation();
 
   if (!accessToken || !currentUser) {
-    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+    return <Navigate to="/auth" state={{ from: location.pathname }} replace />;
   }
 
   return <>{children}</>;

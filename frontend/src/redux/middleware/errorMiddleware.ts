@@ -33,6 +33,14 @@ function extractMessage(
   return data?.message ?? data?.error ?? fallback;
 }
 
+/** These screens render their own inline errors, a toast would duplicate them. */
+const INLINE_ERROR_ENDPOINTS = new Set([
+  "verifyAuthCode",
+  "verifyTwoFactorLogin",
+  "becomeHost",
+  "checkSlugAvailable",
+]);
+
 export const rtkQueryErrorMiddleware: Middleware = () => (next) => (action) => {
   if (isRejectedWithValue(action)) {
     const payload = action.payload;
@@ -44,6 +52,9 @@ export const rtkQueryErrorMiddleware: Middleware = () => (next) => (action) => {
 
     const { status, data } = payload;
     const endpointName = meta?.arg?.endpointName;
+    if (endpointName && INLINE_ERROR_ENDPOINTS.has(endpointName)) {
+      return next(action);
+    }
 
     switch (status) {
       case 400:

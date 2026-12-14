@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAppDispatch } from "@/hooks/useAppDispatch";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { setCredentials } from "@/redux/slices/authSlice";
 import {
   useLoginMutation,
@@ -10,6 +10,7 @@ import { tenantApi } from "@/redux/services/tenantApi";
 import { showToast } from "@/components/common/Toast";
 import type { LoginFormData } from "../schema/login.schema";
 import type { User, AuthTokens } from "@/types/api";
+import { safeReturnTo, peekIntent } from "@/lib/authIntent";
 
 type LoginStep =
   | { step: "password" }
@@ -24,7 +25,11 @@ export function useLogin() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as { from?: string } | null)?.from ?? "/";
+  const [searchParams] = useSearchParams();
+  const from = safeReturnTo(
+    (location.state as { from?: string } | null)?.from ??
+      searchParams.get("returnTo"),
+  );
 
   const [login, { isLoading: isLoginLoading }] = useLoginMutation();
   const [verifyEmailOtp, { isLoading: isOtpLoading }] =
@@ -56,6 +61,7 @@ export function useLogin() {
 
     const user = data.user;
     const userType = user.userType;
+    const intent = peekIntent();
 
     dispatch(
       setCredentials({
@@ -85,7 +91,7 @@ export function useLogin() {
       }
     }
 
-    showToast("Welcome back!", "success");
+    showToast("You are signed in.", "success");
 
     if (userType === "platform:admin") {
       navigate("/admin", { replace: true });
@@ -95,10 +101,10 @@ export function useLogin() {
       navigate("/dashboard", { replace: true });
       return;
     }
-    navigate(from, { replace: true });
+    navigate(intent === "host" ? "/host/setup" : from, { replace: true });
   };
 
-  const handleLogin = async (data: LoginFormData) => {
+  const handleLogin = async (data: LoginFormData): Promise<boolean> => {
     try {
       const result = await login({
         email: data.email,
@@ -116,7 +122,7 @@ export function useLogin() {
           step: "email_otp",
           email: data.email.trim().toLowerCase(),
         });
-        return;
+        return true;
       }
 
       if (
@@ -127,12 +133,14 @@ export function useLogin() {
           step: "totp",
           challengeToken: payload.challengeToken,
         });
-        return;
+        return true;
       }
 
       await finishLogin(result as AuthTokens);
+      return true;
     } catch {
       /* handled by rtkQueryErrorMiddleware */
+      return false;
     }
   };
 

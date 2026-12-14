@@ -27,7 +27,7 @@ export default function GoogleCallback() {
 
       if (!code || !state || !verifier || state !== storedState) {
         showToast("Google sign-in failed. Please try again.", "error");
-        navigate("/login", { replace: true });
+        navigate("/auth", { replace: true });
         return;
       }
 
@@ -36,7 +36,7 @@ export default function GoogleCallback() {
         await finishLogin(result);
       } catch {
         showToast("Google sign-in failed. Please try again.", "error");
-        navigate("/login", { replace: true });
+        navigate("/auth", { replace: true });
       }
     };
 
@@ -45,7 +45,7 @@ export default function GoogleCallback() {
 
   return (
     <AuthLayout>
-      <p className="text-xs lg:text-[13px]     text-center" style={{ color: "var(--color-muted-stone)" }}>
+      <p className="text-sm lg:text-base    text-center" style={{ color: "var(--color-muted-stone)" }}>
         Signing you in...
       </p>
     </AuthLayout>

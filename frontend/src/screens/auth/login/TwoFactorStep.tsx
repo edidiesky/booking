@@ -44,7 +44,7 @@ export default function TwoFactorStep({ challengeToken, onVerified }: Props) {
           Enter your code
         </h1>
         <p
-          className="text-xs lg:text-[13px]"
+          className="text-sm lg:text-[13px]"
           style={{ color: "var(--color-muted-stone)" }}
         >
           Open your authenticator app and enter the 6-digit code, or use a
@@ -68,7 +68,7 @@ export default function TwoFactorStep({ challengeToken, onVerified }: Props) {
       <button
         type="submit"
         disabled={isLoading || code.trim().length < 6}
-        className="w-full h-12 flex items-center justify-center text-xs lg:text-sm rounded-full transition-opacity hover:opacity-80 disabled:opacity-50"
+        className="w-full h-12 flex items-center justify-center text-sm lg:text-base rounded-xl transition-opacity hover:opacity-80 disabled:opacity-50"
         style={{
           backgroundColor: "var(--color-vivid)",
           color: "var(--color-vivid-foreground)",

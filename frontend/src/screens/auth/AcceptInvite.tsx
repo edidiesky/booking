@@ -101,7 +101,7 @@ export default function AcceptInvite() {
             Accept invitation
           </h1>
           <p
-            className="text-sm lg:text-base mt-2"
+            className="text-base lg:text-base mt-2"
             style={{ color: "var(--color-muted-stone)" }}
           >
             Create your account to join the workspace. Use the code from your
@@ -111,7 +111,7 @@ export default function AcceptInvite() {
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <label className="text-xs text-[#777b86]">Email</label>
+            <label className="text-sm text-[#777b86]">Email</label>
             <Input type="email" {...register("email")} autoComplete="email" />
             {errors.email && (
               <p className="text-[11px] text-red-600">{errors.email.message}</p>
@@ -119,7 +119,7 @@ export default function AcceptInvite() {
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-xs text-[#777b86]">Invitation code</label>
+            <label className="text-sm text-[#777b86]">Invitation code</label>
             <Input
               {...register("code")}
               placeholder="6-digit code"
@@ -132,7 +132,7 @@ export default function AcceptInvite() {
 
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1">
-              <label className="text-xs text-[#777b86]">First name</label>
+              <label className="text-sm text-[#777b86]">First name</label>
               <Input {...register("firstName")} autoComplete="given-name" />
               {errors.firstName && (
                 <p className="text-[11px] text-red-600">
@@ -141,7 +141,7 @@ export default function AcceptInvite() {
               )}
             </div>
             <div className="flex flex-col gap-1">
-              <label className="text-xs text-[#777b86]">Last name</label>
+              <label className="text-sm text-[#777b86]">Last name</label>
               <Input {...register("lastName")} autoComplete="family-name" />
               {errors.lastName && (
                 <p className="text-[11px] text-red-600">
@@ -152,7 +152,7 @@ export default function AcceptInvite() {
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-xs text-[#777b86]">Password</label>
+            <label className="text-sm text-[#777b86]">Password</label>
             <Input
               type="password"
               {...register("password")}
@@ -166,7 +166,7 @@ export default function AcceptInvite() {
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-xs text-[#777b86]">Confirm password</label>
+            <label className="text-sm text-[#777b86]">Confirm password</label>
             <Input
               type="password"
               {...register("confirmPassword")}
@@ -182,7 +182,7 @@ export default function AcceptInvite() {
           <button
             type="submit"
             disabled={isLoading}
-            className="h-11 rounded-full text-sm font-medium text-white flex items-center justify-center gap-2 disabled:opacity-50"
+            className="h-11 rounded-xl text-base font-medium text-white flex items-center justify-center gap-2 disabled:opacity-50"
             style={{ backgroundColor: "#1a56ff" }}
           >
             {isLoading && <Loader2 size={16} className="animate-spin" />}
@@ -190,7 +190,7 @@ export default function AcceptInvite() {
           </button>
         </form>
 
-        <p className="text-xs text-center text-[#777b86]">
+        <p className="text-sm text-center text-[#777b86]">
           Already have an account?{" "}
           <Link to="/login" className="underline underline-offset-4">
             Sign in

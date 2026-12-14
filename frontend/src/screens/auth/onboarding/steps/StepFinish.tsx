@@ -26,19 +26,19 @@ export default function StepFinish({
       subcopy="Your host workspace is ready. Let's get your properties organised."
       showBack={false}
       preview={
-        <div className="rounded-xl border border-[#e8e6e3] p-4 space-y-3 text-sm">
+        <div className="rounded-xl border border-[#e8e6e3] p-4 space-y-3 text-base">
           <div className="flex items-center gap-2">
-            <div className="h-10 w-10 rounded-full bg-[var(--color-primary)] text-white flex items-center justify-center text-xs font-medium">
+            <div className="h-10 w-10 rounded-xl bg-[var(--color-primary)] text-white flex items-center justify-center text-sm font-medium">
               {business.tenantName.slice(0, 2).toUpperCase()}
             </div>
             <div>
               <p className="font-medium text-[#17191c]">{business.tenantName}</p>
-              <p className="text-xs text-[#777b86]">
+              <p className="text-sm text-[#777b86]">
                 {business.city} · {workspace.currency}
               </p>
             </div>
           </div>
-          <div className="flex gap-4 text-xs text-[#777b86]">
+          <div className="flex gap-4 text-sm text-[#777b86]">
             <span>
               Listings:{" "}
               {listingsPath === "csv"
@@ -49,7 +49,7 @@ export default function StepFinish({
             </span>
             <span>{invites.length} invite(s)</span>
           </div>
-          <span className="inline-flex text-xs px-2 py-1 rounded-full bg-emerald-50 text-emerald-700">
+          <span className="inline-flex text-sm px-2 py-1 rounded-xl bg-emerald-50 text-emerald-700">
             Workspace ready
           </span>
         </div>
@@ -57,7 +57,7 @@ export default function StepFinish({
     >
       <div className="flex flex-col items-center text-center gap-4 py-6">
         <CheckCircle2 size={48} className="text-emerald-600" />
-        <p className="text-sm text-[#777b86] max-w-sm">
+        <p className="text-base text-[#777b86] max-w-sm">
           Account created for <strong className="text-[#17191c]">{business.tenantName}</strong>.
           You can import a CSV, add photos, and invite staff anytime from the
           dashboard.
@@ -65,7 +65,7 @@ export default function StepFinish({
         <button
           type="button"
           onClick={onDashboard}
-          className="w-full max-w-xs h-12 rounded-full text-sm font-medium text-white bg-[#2563eb] hover:opacity-90"
+          className="w-full max-w-xs h-12 rounded-xl text-base font-medium text-white bg-[#2563eb] hover:opacity-90"
         >
           Go to dashboard
         </button>

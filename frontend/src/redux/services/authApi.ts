@@ -1,18 +1,16 @@
 import { apiSlice } from "./apiSlice";
-import { AUTH_URL } from "@/constants/api";
+import { AUTH_URL, TENANT_URL } from "@/constants/api";
 import type {
-  InitiateOnboardingPayload,
-  InitiateOnboardingResponse,
-  ConfirmEmailPayload,
-  ResendOtpPayload,
-  RegisterGuestPayload,
-  RegisterHostPayload,
   LoginPayload,
   LogoutPayload,
   RefreshPayload,
   AuthTokens,
   ApiSuccessResponse,
   LoginResponse,
+  RequestAuthCodePayload,
+  VerifyAuthCodePayload,
+  BecomeHostPayload,
+  SlugAvailabilityResponse,
 } from "@/types/api";
 
 type SetupTwoFactorResponse = {
@@ -28,49 +26,37 @@ type VerifyEnableTwoFactorResponse = {
 
 export const authApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    initiateOnboarding: builder.mutation<
-      InitiateOnboardingResponse,
-      InitiateOnboardingPayload
-    >({
+    requestAuthCode: builder.mutation<ApiSuccessResponse, RequestAuthCodePayload>({
       query: (body) => ({
-        url: `${AUTH_URL}/onboarding/initiate`,
+        url: `${AUTH_URL}/code/request`,
         method: "POST",
         body,
       }),
     }),
 
-    confirmEmail: builder.mutation<ApiSuccessResponse, ConfirmEmailPayload>({
+    verifyAuthCode: builder.mutation<LoginResponse, VerifyAuthCodePayload>({
       query: (body) => ({
-        url: `${AUTH_URL}/onboarding/confirm`,
-        method: "POST",
-        body,
-      }),
-    }),
-
-    resendOtp: builder.mutation<ApiSuccessResponse, ResendOtpPayload>({
-      query: (body) => ({
-        url: `${AUTH_URL}/onboarding/resend`,
-        method: "POST",
-        body,
-      }),
-    }),
-
-    registerGuest: builder.mutation<AuthTokens, RegisterGuestPayload>({
-      query: (body) => ({
-        url: `${AUTH_URL}/register/guest`,
+        url: `${AUTH_URL}/code/verify`,
         method: "POST",
         body,
       }),
       invalidatesTags: ["Auth"],
     }),
 
-    registerHost: builder.mutation<AuthTokens, RegisterHostPayload>({
+    becomeHost: builder.mutation<AuthTokens, BecomeHostPayload>({
       query: (body) => ({
-        url: `${AUTH_URL}/register/host`,
+        url: `${AUTH_URL}/host/setup`,
         method: "POST",
         body,
       }),
-      invalidatesTags: ["Auth"],
+      invalidatesTags: ["Auth", "Tenant"],
+    }),
+
+    checkSlugAvailable: builder.query<SlugAvailabilityResponse, string>({
+      query: (slug) => ({
+        url: `${TENANT_URL}/slug-available`,
+        params: { slug },
+      }),
     }),
 
     login: builder.mutation<LoginResponse, LoginPayload>({
@@ -209,11 +195,10 @@ export const authApi = apiSlice.injectEndpoints({
 });
 
 export const {
-  useInitiateOnboardingMutation,
-  useConfirmEmailMutation,
-  useResendOtpMutation,
-  useRegisterGuestMutation,
-  useRegisterHostMutation,
+  useRequestAuthCodeMutation,
+  useVerifyAuthCodeMutation,
+  useBecomeHostMutation,
+  useCheckSlugAvailableQuery,
   useLoginMutation,
   useVerifyLoginEmailOtpMutation,
   useVerifyTwoFactorLoginMutation,

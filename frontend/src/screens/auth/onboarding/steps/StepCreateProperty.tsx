@@ -32,7 +32,7 @@ export default function StepCreateProperty({ onSubmit, isLoading }: Props) {
         >
           Set up your property
         </h4>
-        <p className="text-sm" style={{ color: "var(--color-muted-stone)" }}>
+        <p className="text-base" style={{ color: "var(--color-muted-stone)" }}>
           You can always update these details in your dashboard.
         </p>
       </div>
@@ -53,7 +53,7 @@ export default function StepCreateProperty({ onSubmit, isLoading }: Props) {
             error={errors.tenantSlug?.message}
             {...register("tenantSlug")}
           />
-          <p className="text-xs" style={{ color: "var(--color-muted-stone)" }}>
+          <p className="text-sm" style={{ color: "var(--color-muted-stone)" }}>
             Your booking page:{" "}
             <span style={{ color: "var(--color-ink)" }}>
               {slug || "your-property"}.bukkings.com
@@ -64,7 +64,7 @@ export default function StepCreateProperty({ onSubmit, isLoading }: Props) {
 
       <button
         type="submit" disabled={isLoading}
-        className="w-full h-12 px-3 disabled:opacity-50 disabled:cursor-not-allowed rounded-full flex font-bold items-center justify-center text-sm transition-opacity hover:opacity-80"
+        className="w-full h-12 px-3 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl flex font-bold items-center justify-center text-base transition-opacity hover:opacity-80"
         style={{ backgroundColor: "var(--color-primary)", color: "var(--color-canvas)" }}
       >
         {isLoading ? "Creating account..." : "Launch my property"}

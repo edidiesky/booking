@@ -7,9 +7,6 @@ interface AuthState {
   accessToken: string | null;
   refreshToken: string | null;
   isAuthenticated: boolean;
-  onboardingStep: number;
-  onboardingShowVerify: boolean;
-  onboardingPendingEmail: string;
   tenantSlug: string | null;
 }
 
@@ -19,9 +16,6 @@ const initialState: AuthState = {
   refreshToken: localStorage.getItem("auth:refreshToken"),
   isAuthenticated: !!localStorage.getItem("auth:accessToken"),
   tenantSlug: localStorage.getItem("auth:tenantSlug"),
-  onboardingStep: 1,
-  onboardingShowVerify: false,
-  onboardingPendingEmail: "",
 };
 const authSlice = createSlice({
   name: "auth",
@@ -64,9 +58,6 @@ const authSlice = createSlice({
       state.accessToken = null;
       state.refreshToken = null;
       state.isAuthenticated = false;
-      state.onboardingStep = 1;
-      state.onboardingShowVerify = false;
-      state.onboardingPendingEmail = "";
       state.tenantSlug = null;
 
       try {
@@ -78,34 +69,12 @@ const authSlice = createSlice({
         /* ignore */
       }
     },
-
-    setOnboardingStep: (state, action: PayloadAction<number>) => {
-      state.onboardingStep = action.payload;
-    },
-
-    setOnboardingShowVerify: (state, action: PayloadAction<boolean>) => {
-      state.onboardingShowVerify = action.payload;
-    },
-
-    setOnboardingPendingEmail: (state, action: PayloadAction<string>) => {
-      state.onboardingPendingEmail = action.payload;
-    },
-
-    resetOnboarding: (state) => {
-      state.onboardingStep = 1;
-      state.onboardingShowVerify = false;
-      state.onboardingPendingEmail = "";
-    },
   },
 });
 
 export const {
   setCredentials,
   clearCredentials,
-  setOnboardingStep,
-  setOnboardingShowVerify,
-  setOnboardingPendingEmail,
-  resetOnboarding,
 } = authSlice.actions;
 
 export default authSlice.reducer;
@@ -115,9 +84,4 @@ export const selectCurrentUser = (s: RootState) => s.auth.user;
 export const selectAccessToken = (s: RootState) => s.auth.accessToken;
 export const selectRefreshToken = (s: RootState) => s.auth.refreshToken;
 export const selectIsAuthenticated = (s: RootState) => s.auth.isAuthenticated;
-export const selectOnboardingStep = (s: RootState) => s.auth.onboardingStep;
-export const selectOnboardingShowVerify = (s: RootState) =>
-  s.auth.onboardingShowVerify;
-export const selectOnboardingPendingEmail = (s: RootState) =>
-  s.auth.onboardingPendingEmail;
 export const selectTenantSlug = (s: RootState) => s.auth.tenantSlug;

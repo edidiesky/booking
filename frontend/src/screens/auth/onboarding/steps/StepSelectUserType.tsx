@@ -54,7 +54,7 @@ export default function StepSelectUserType({ onSelect }: Props) {
               <p className="text-base font-semibold">
                 {label}
               </p>
-              <h4 className="text-sm" style={{ color: "var(--color-muted-stone)" }}>
+              <h4 className="text-base" style={{ color: "var(--color-muted-stone)" }}>
                 {description}
               </h4>
             </div>
@@ -62,7 +62,7 @@ export default function StepSelectUserType({ onSelect }: Props) {
         ))}
       </div>
 
-      <p className="text-xs lg:text-[13px]     text-center" style={{ color: "var(--color-muted-stone)" }}>
+      <p className="text-sm lg:text-base    text-center" style={{ color: "var(--color-muted-stone)" }}>
         Already have an account?{" "}
         <Link
           to="/login"

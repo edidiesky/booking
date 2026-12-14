@@ -62,10 +62,10 @@ export default function StepListingsPath({
       onBack={onBack}
       preview={
         <div className="flex flex-col gap-3">
-          <p className="text-xs font-medium text-[#a3a6af] uppercase tracking-wide">
+          <p className="text-sm font-medium text-[#a3a6af] uppercase tracking-wide">
             Spreadsheet → workspace
           </p>
-          <div className="rounded-xl border border-dashed border-[#e8e6e3] p-4 text-xs text-[#777b86] space-y-2">
+          <div className="rounded-xl border border-dashed border-[#e8e6e3] p-4 text-sm text-[#777b86] space-y-2">
             <p>
               Columns like <code className="text-[#17191c]">property_ref</code>,{" "}
               <code className="text-[#17191c]">room_ref</code>, price, and
@@ -99,10 +99,10 @@ export default function StepListingsPath({
                 {opt.icon}
               </span>
               <span>
-                <span className="block text-sm font-medium text-[#17191c]">
+                <span className="block text-base font-medium text-[#17191c]">
                   {opt.title}
                 </span>
-                <span className="block text-xs text-[#777b86] mt-1">
+                <span className="block text-sm text-[#777b86] mt-1">
                   {opt.body}
                 </span>
               </span>
@@ -114,14 +114,14 @@ export default function StepListingsPath({
       <button
         type="button"
         onClick={handleContinue}
-        className="w-full h-12 rounded-full text-sm font-medium text-white bg-[#2563eb] hover:opacity-90"
+        className="w-full h-12 rounded-xl text-base font-medium text-white bg-[#2563eb] hover:opacity-90"
       >
         Continue
       </button>
       <button
         type="button"
         onClick={onSkip}
-        className="w-full text-xs text-[#777b86] hover:text-[#17191c]"
+        className="w-full text-sm text-[#777b86] hover:text-[#17191c]"
       >
         I&apos;ll do this later
       </button>
