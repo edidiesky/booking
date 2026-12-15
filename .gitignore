@@ -41,3 +41,11 @@ tfplan.*
 
 # Random dumps
 console-output.txt
+
+_docs/startup/index.md
+# Terraform plan files
+*.tfplan
+tfplan-*
+
+# Local scratch files
+secrets.txt

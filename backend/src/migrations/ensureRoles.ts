@@ -4,6 +4,13 @@ import logger from "../utils/logger";
 /**
  * Idempotent. Must run with a connection that can CREATE ROLE
  * (MIGRATION_DATABASE_URL or ADMIN_DATABASE_URL = Postgres owner).
+ *
+ * PostgreSQL 16 note:
+ *   Since PG16, ALTER ROLE on another role requires the ADMIN OPTION
+ *   on that role, not just CREATEROLE. On RDS the master user has
+ *   CREATEROLE but not SUPERUSER, so if the roles were created by a
+ *   different user (e.g. the old booking_admin), the master user must
+ *   grant itself ADMIN OPTION before it can ALTER ROLE.
  */
 export async function ensureRoles(): Promise<void> {
   const url =
@@ -26,6 +33,37 @@ export async function ensureRoles(): Promise<void> {
   const client = await pool.connect();
 
   try {
+
+    // 1. PG16: grant ourselves ADMIN OPTION on pre-existing roles.
+    //    Wrapped in a DO block so a missing role or missing privilege
+    //    does not abort the whole transaction. If the role does not
+    //    exist yet, the CREATE ROLE branch below will create it and
+    //    the creator automatically gets ADMIN OPTION.
+
+    await client.query(`
+      DO $$
+      BEGIN
+        IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'booking_app') THEN
+          BEGIN
+            GRANT booking_app TO current_user WITH ADMIN OPTION;
+          EXCEPTION WHEN insufficient_privilege THEN
+            RAISE NOTICE 'could not grant ADMIN OPTION on booking_app to %', current_user;
+          END;
+        END IF;
+
+        IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'booking_worker') THEN
+          BEGIN
+            GRANT booking_worker TO current_user WITH ADMIN OPTION;
+          EXCEPTION WHEN insufficient_privilege THEN
+            RAISE NOTICE 'could not grant ADMIN OPTION on booking_worker to %', current_user;
+          END;
+        END IF;
+      END $$;
+    `);
+
+
+    // 2. Create or update the application roles.
+
     await client.query(`
       DO $$
       BEGIN
@@ -46,6 +84,9 @@ export async function ensureRoles(): Promise<void> {
         END IF;
       END $$;
     `);
+
+
+    // 3. Database / schema / table / sequence / function privileges.
 
     await client.query(`
       GRANT CONNECT ON DATABASE current_database() TO booking_app, booking_worker;
@@ -70,7 +111,9 @@ export async function ensureRoles(): Promise<void> {
         GRANT EXECUTE ON FUNCTIONS TO booking_app, booking_worker;
     `);
 
-    // append-only audit_events
+
+    // 4. Append-only audit_events.
+
     await client.query(`
       DO $$
       BEGIN
