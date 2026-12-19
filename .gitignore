@@ -49,3 +49,4 @@ tfplan-*
 
 # Local scratch files
 secrets.txt
+*.pem
