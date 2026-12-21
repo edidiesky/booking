@@ -148,6 +148,8 @@ import logger from "../utils/logger";
  *     BYPASSRLS, so we set BYPASSRLS only at CREATE ROLE time and
  *     never try to change it on an existing role.
  */
+
+
 export async function ensureRoles(): Promise<void> {
   const url =
     process.env.ADMIN_DATABASE_URL ??

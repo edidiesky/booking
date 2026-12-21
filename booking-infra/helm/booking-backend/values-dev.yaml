@@ -2,7 +2,7 @@ replicaCount: 1
 
 images:
   repository: eddyscript/backend
-  newTag: latest
+  newTag: v1837316
 
 resources:
   requests:
@@ -15,12 +15,12 @@ resources:
 probes:
   enabled: true
   readinessProbe:
-    path: /api/v1/health
+    path: /health
     port: 4000
     initialDelaySeconds: 10
     periodSeconds: 10
   livenessProbe:
-    path: /api/v1/health
+    path: /health
     port: 4000
     initialDelaySeconds: 10
     periodSeconds: 10
