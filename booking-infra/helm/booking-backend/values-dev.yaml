@@ -2,7 +2,7 @@ replicaCount: 1
 
 images:
   repository: eddyscript/backend
-  newTag: v1837316
+  newTag: vc5c6d27
 
 resources:
   requests:

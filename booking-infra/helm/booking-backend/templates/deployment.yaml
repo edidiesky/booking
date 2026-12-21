@@ -6,6 +6,8 @@ metadata:
     {{- include "booking-backend.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       {{- include "booking-backend.selectorLabels" . | nindent 6 }}
