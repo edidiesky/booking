@@ -58,6 +58,16 @@ module "postgres" {
   db_password        = var.db_admin_password
 }
 
+module "cicd" {
+  source      = "../../modules/cicd"
+  project     = "booking"
+  environment = "dev"
+}
+
+output "github_actions_role_arn" {
+  value = module.cicd.github_actions_role_arn
+}
+
 variable "db_admin_password" {
   type      = string
   sensitive = true
@@ -70,3 +80,4 @@ output "vpc_id" {
 output "postgres_host" {
   value = try(module.postgres.host, "pending")
 }
+
