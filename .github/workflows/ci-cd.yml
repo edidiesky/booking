@@ -168,7 +168,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Update Helm image tag
         run: |
-          sed -i "s|newTag: .*|newTag: ${{ github.sha }}|" helm/booking-backend/values-dev.yaml
+          sed -i "s|newTag: .*|newTag: ${{ github.sha }}|" booking-infra/helm/booking-backend/values-dev.yaml
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
           git commit -am "ci: update booking-backend to ${{ github.sha }}"
