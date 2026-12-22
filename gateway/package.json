@@ -24,6 +24,11 @@
     "jsonwebtoken": "^9.0.2",
     "opossum": "^9.0.0"
   },
+  "overrides": {
+    "cross-spawn": "7.1.0",
+    "handlebars": "4.7.10",
+    "proxy-addr": "2.0.8"
+  },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.17",
