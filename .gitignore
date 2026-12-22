@@ -50,3 +50,5 @@ tfplan-*
 # Local scratch files
 secrets.txt
 *.pem
+
+INFRA_FLOW.md
