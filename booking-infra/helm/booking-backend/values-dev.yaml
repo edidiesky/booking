@@ -1,8 +1,8 @@
 replicaCount: 1
 
 images:
-  repository: eddyscript/backend
-  newTag: v560be90
+  repository: 606754308364.dkr.ecr.us-east-1.amazonaws.com/booking-backend
+  newTag: f27e76cf216ae7e6d57a5c156d70da893949de7d
 
 resources:
   requests:
