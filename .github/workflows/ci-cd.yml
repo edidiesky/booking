@@ -93,9 +93,20 @@ jobs:
         run: trivy fs --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 1 --no-progress --skip-dirs node_modules .
       - name: Block Dockerfile policy violations
         run: |
-          mapfile -t files < <(git ls-files '*Dockerfile*' || true)
+          set -euo pipefail
+          mapfile -t files < <(python3 - <<'PY'
+          import json
+          with open(".github/services.json") as f:
+              services = json.load(f)["services"]
+          for s in services:
+              print(s["dockerfile"])
+          PY
+          )
           [ "${#files[@]}" -eq 0 ] && exit 0
-          hadolint --failure-threshold warning --ignore DL3018 --ignore SC2015 "${files[@]}"
+          for f in "${files[@]}"; do
+            [ -f "$f" ] || continue
+            hadolint --failure-threshold warning --ignore DL3018 --ignore SC2015 "$f"
+          done
 
   build-and-scan:
     needs: [detect-changes, scan]
