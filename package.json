@@ -14,7 +14,11 @@
     "payment-service",
     "ledger-service"
   ],
+
   "overrides": {
+    "cross-spawn": "7.1.0",
+    "handlebars": "4.7.10",
+    "proxy-addr": "2.0.8",
     "brace-expansion": "^2.1.2"
   },
   "scripts": {
