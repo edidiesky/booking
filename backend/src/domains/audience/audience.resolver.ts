@@ -1,12 +1,10 @@
 import { query } from "@booking/shared";
 import type { AudienceFilter, AudienceCondition } from "./audience.types";
-
 export interface ResolvedUser {
   id:    string;
   email: string;
   phone: string | null;
 }
-
 
 function buildCondition(
   condition: AudienceCondition,
