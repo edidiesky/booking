@@ -38,7 +38,7 @@ export async function ensureRoles(): Promise<void> {
   const client = await pool.connect();
 
   try {
-    // 1. PG16: grant ourselves ADMIN OPTION on pre-existing roles.
+    // 1. PG16: grant ourselves ADMIN OPTION on pre-existing roles
     await client.query(`
       DO $$
       BEGIN
