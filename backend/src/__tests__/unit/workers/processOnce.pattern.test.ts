@@ -22,14 +22,14 @@ async function processOnce(
 
 describe("worker process-once pattern", () => {
   it("acks on success (exactly one handler call)", async () => {
-    const handler = jest.fn().mockResolvedValue(undefined as never);
+    const handler = jest.fn<(body: unknown) => Promise<void>>().mockResolvedValue(undefined);
     const outcome = await processOnce({ id: "1", attempts: 0, body: {} }, handler);
     expect(outcome).toBe("ack");
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
   it("retries on transient failure under max attempts", async () => {
-    const handler = jest.fn().mockRejectedValue(new Error("timeout") as never);
+    const handler = jest.fn<(body: unknown) => Promise<void>>().mockRejectedValue(new Error("timeout"));
     const outcome = await processOnce(
       { id: "1", attempts: 1, body: {} },
       handler,
@@ -39,7 +39,7 @@ describe("worker process-once pattern", () => {
   });
 
   it("dead-letters after max attempts", async () => {
-    const handler = jest.fn().mockRejectedValue(new Error("poison") as never);
+    const handler = jest.fn<(body: unknown) => Promise<void>>().mockRejectedValue(new Error("poison"));
     const outcome = await processOnce(
       { id: "1", attempts: 4, body: {} },
       handler,

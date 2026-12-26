@@ -132,5 +132,12 @@ export function makeTenant(overrides: Partial<Tenant> = {}): Tenant {
     },
     created_at: overrides.created_at ?? new Date(),
     updated_at: overrides.updated_at ?? new Date(),
+    subdomain: overrides.subdomain ?? null,
+    custom_domain: overrides.custom_domain ?? null,
+    custom_domain_status: overrides.custom_domain_status ?? "none",
+    custom_domain_verified_at: overrides.custom_domain_verified_at ?? null,
+    custom_domain_verification_token: overrides.custom_domain_verification_token ?? null,
+    caddy_subdomain_route_id: overrides.caddy_subdomain_route_id ?? null,
+    caddy_custom_route_id: overrides.caddy_custom_route_id ?? null,
   };
 }

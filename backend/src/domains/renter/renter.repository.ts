@@ -42,8 +42,17 @@ export const renterRepository = {
     }
   },
 
-  async findById(id: string): Promise<Renter | null> {
-    return queryOne<Renter>(`SELECT * FROM renters WHERE id = $1`, [id]);
+  /**
+   * @description Find a renter that belongs to the given owner tenant
+   * @param {string} id - The renter ID
+   * @param {string} ownerId - The tenant that must own the renter
+   * @returns {Promise<Renter | null>} The renter, or null if missing or owned by another tenant
+   */
+  async findByIdForOwner(id: string, ownerId: string): Promise<Renter | null> {
+    return queryOne<Renter>(
+      `SELECT * FROM renters WHERE id = $1 AND owner_id = $2`,
+      [id, ownerId],
+    );
   },
 
   async listByOwner(ownerId: string): Promise<Renter[]> {

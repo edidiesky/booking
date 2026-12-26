@@ -17,7 +17,8 @@ export const ListRentersHandler = asyncHandler(async (req: Request, res: Respons
 });
 
 export const GetRenterDetailHandler = asyncHandler(async (req: Request, res: Response): Promise<void> => {
-  const result = await renterService.getRenterDetail(req.params["id"] as string);
+  if (!req.tenantId) throw AppError.badRequest("Tenant context required.");
+  const result = await renterService.getRenterDetail(req.params["id"] as string, req.tenantId);
   res.status(200).json({ success: true, data: result });
 });
 export const ExportTenantRentersHandler = asyncHandler(async (req: Request, res: Response): Promise<void> => {

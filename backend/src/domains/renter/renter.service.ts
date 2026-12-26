@@ -22,8 +22,14 @@ export const renterService = {
     };
   },
 
-  async getRenterDetail(renterId: string) {
-    const renter = await renterRepository.findById(renterId);
+  /**
+   * @description Get one renter and their current stay, within the caller's tenant
+   * @param {string} renterId - The renter ID
+   * @param {string} ownerId - The caller's tenant ID
+   * @returns The renter and the current occupancy, or null occupancy
+   */
+  async getRenterDetail(renterId: string, ownerId: string) {
+    const renter = await renterRepository.findByIdForOwner(renterId, ownerId);
     if (!renter) throw AppError.notFound("Renter not found.");
 
     const occupancy = await query<{ property_name: string; room_type_name: string; check_out: string; status: string }>(
@@ -32,11 +38,12 @@ export const renterService = {
        JOIN room_types rt ON rt.id = b.room_type_id
        JOIN properties p  ON p.id = rt.property_id
        WHERE b.guest_user_id = $1
+         AND b.tenant_id = $2
          AND b.status IN ('confirmed', 'checked_in')
          AND b.check_in <= CURRENT_DATE AND b.check_out >= CURRENT_DATE
        ORDER BY b.check_in DESC
        LIMIT 1`,
-      [renterId],
+      [renterId, ownerId],
     );
 
     return { renter, occupancy: occupancy[0] ?? null };
