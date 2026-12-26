@@ -1,5 +1,5 @@
 import { describe, it, expect, jest, beforeEach } from "@jest/globals";
-import { SearchPropertiesHandler } from "./propertysearch.controller";
+import { propertySearchController } from "./propertysearch.controller";
 import { propertySearchRepository } from "./propertysearch.repository";
 
 jest.mock("express-async-handler", () => ({
@@ -16,13 +16,13 @@ const response = () => {
 const repo = propertySearchRepository as unknown as Mocked;
 
 beforeEach(() => {
-  {jest.clearAllMocks()};
+  jest.clearAllMocks();
   repo.search.mockResolvedValue({ hits: [], total: 0 });
 });
 
 describe("property search controller", () => {
   it("converts query strings to typed filters", async () => {
-    await SearchPropertiesHandler(
+    await propertySearchController.searchProperties(
       { query: { minPrice: "100", amenities: "wifi,pool", page: "2" }, headers: {} } as never,
       response(), jest.fn(),
     );
@@ -33,7 +33,7 @@ describe("property search controller", () => {
   });
 
   it("prefers the tenantId query parameter over the header", async () => {
-    await SearchPropertiesHandler(
+    await propertySearchController.searchProperties(
       { query: { tenantId: "from-query" }, headers: { "x-tenant-id": "from-header" } } as never,
       response(), jest.fn(),
     );

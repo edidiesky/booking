@@ -11,24 +11,7 @@ import { AppError }              from "../../utils/AppError";
 import logger                    from "../../utils/logger";
 import { requestContext }        from "../../context/requestContext";
 import { RESOURCE_CATEGORY_LABEL } from "./role.constants";
-
-// -- Validators --
-const grantPermissionSchema = Joi.object({
-  userId:       Joi.string().uuid().required(),
-  permissionId: Joi.string().uuid().required(),
-  granted:      Joi.boolean().required(),
-  reason:       Joi.string().max(255).optional(),
-});
-
-const createRoleSchema = Joi.object({
-  name:          Joi.string().min(2).max(100).required(),
-  description:   Joi.string().max(255).allow("").optional(),
-  permissionIds: Joi.array().items(Joi.string().uuid()).min(1).required(),
-});
-
-const updateRolePermissionsSchema = Joi.object({
-  permissionIds: Joi.array().items(Joi.string().uuid()).required(),
-});
+import { grantPermissionSchema, createRoleSchema, updateRolePermissionsSchema } from "./role.validator";
 
 function ctx() { return requestContext.get() ?? {}; }
 
@@ -43,23 +26,34 @@ function attachCategory(permission: { resource: string }) {
   };
 }
 
-export const roleService = {
-  // Platform-wide system roles only (no tenant context available, e.g. the
-  // public role list before a tenant is known).
+export class RoleService {
+  /**
+   * @description Platform-wide system roles only (no tenant context available, e.g. the public role list before a tenant is known).
+   * @returns The result of list roles
+   */
   async listRoles() {
     const roles = await roleRepository.findAllSystem();
     logger.info("roles_listed", { event: "roles_listed", count: roles.length, ...ctx() });
     return roles;
-  },
+  }
 
-  // System roles + this tenant's own custom roles, never another tenant's.
+  /**
+   * @description System roles + this tenant's own custom roles, never another tenant's.
+   * @param {string} tenantId - Tenant id
+   * @returns The result of list roles for tenant
+   */
   async listRolesForTenant(tenantId: string) {
     const roles = await roleRepository.findAllForTenant(tenantId);
     logger.info("tenant_role_list", { event: "tenant_role_list", tenantId, count: roles.length, ...ctx() });
     return roles;
-  },
+  }
 
-  // Role detail: the role itself
+  /**
+   * @description Role detail: the role itself
+   * @param {string} roleId - Role id
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get role detail
+   */
   async getRoleDetail(roleId: string, tenantId: string) {
     const role = await roleRepository.findById(roleId);
     if (!role) throw AppError.notFound("Role.");
@@ -76,27 +70,36 @@ export const roleService = {
     const members = await userRoleRepository.findActiveByRole(roleId, tenantId);
 
     return { role, includedPermissions: included, availablePermissions: notIncluded, members };
-  },
+  }
 
-  // Get all role assignments in tenant
+  /**
+   * @description Get all role assignments in tenant
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get tenant roles
+   */
   async getTenantRoles(tenantId: string) {
     const assignments = await userRoleRepository.findAllByTenant(tenantId);
     logger.info("tenant_roles_listed", { event: "tenant_roles_listed", tenantId, count: assignments.length, ...ctx() });
     return assignments;
-  },
+  }
 
-  // Get role for a specific user in tenant
+  /**
+   * @description Get role for a specific user in tenant
+   * @param {string} userId - User id
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get user role
+   */
   async getUserRole(userId: string, tenantId: string) {
     const assignment = await userRoleRepository.findByUserAndTenant(userId, tenantId);
     if (!assignment) throw AppError.notFound("Role assignment for this user.");
     return assignment;
-  },
+  }
 
-  // Assign or update role for a user. Previously validated roleSlug against
-  // a hardcoded ORG_ASSIGNABLE_ROLE_SLUGS array, which meant every new
-  // custom role required a code change + redeploy to become assignable.
-  // Now checks the actual role exists and is visible to this tenant
-  // (system role, or one of this tenant's own custom roles).
+  /**
+   * @description Assign or update role for a user.
+   * @param {object} data - Data
+   * @returns The result of assign role
+   */
   async assignRole(data: {
     userId:       string;
     tenantId:     string;
@@ -144,10 +147,15 @@ export const roleService = {
 
     logger.info("role_assigned", { event: "role_assigned", userId, roleSlug, tenantId: data.tenantId, ...ctx() });
     return assignment;
-  },
+  }
 
-  // Create a tenant-scoped custom role with an initial permission set
-  // (Paystack's "Create a custom role" flow).
+  /**
+   * @description Create a tenant-scoped custom role with an initial permission set (Paystack's "Create a custom role" flow).
+   * @param {string} tenantId - Tenant id
+   * @param {string} createdById - Created by id
+   * @param {unknown} body - Body
+   * @returns The result of create custom role
+   */
   async createCustomRole(tenantId: string, createdById: string, body: unknown) {
     const { error, value } = createRoleSchema.validate(body, { abortEarly: false, stripUnknown: true });
     if (error) throw AppError.badRequest(error.details[0].message);
@@ -179,9 +187,16 @@ export const roleService = {
 
     logger.info("custom_role_created", { event: "custom_role_created", roleId: role.id, tenantId, ...ctx() });
     return roleService.getRoleDetail(role.id, tenantId);
-  },
+  }
 
-  // Update a role's permission
+  /**
+   * @description Update a role's permission
+   * @param {string} roleId - Role id
+   * @param {string} tenantId - Tenant id
+   * @param {string} updatedById - Updated by id
+   * @param {unknown} body - Body
+   * @returns The result of update role permissions
+   */
   async updateRolePermissions(roleId: string, tenantId: string, updatedById: string, body: unknown) {
     const { error, value } = updateRolePermissionsSchema.validate(body, { abortEarly: false, stripUnknown: true });
     if (error) throw AppError.badRequest(error.details[0].message);
@@ -189,8 +204,9 @@ export const roleService = {
 
     const role = await roleRepository.findById(roleId);
     if (!role) throw AppError.notFound("Role.");
-    if (role.tenant_id !== null && role.tenant_id !== tenantId) {
-      throw AppError.forbidden("This role does not belong to your tenant.");
+    // System roles are shared by every tenant, so no tenant may edit them.
+    if (role.is_system || role.tenant_id !== tenantId) {
+      throw AppError.forbidden("Only your tenant's custom roles can be changed.");
     }
 
     if (permissionIds.length > 0) {
@@ -224,9 +240,13 @@ export const roleService = {
     });
 
     return roleService.getRoleDetail(roleId, tenantId);
-  },
+  }
 
-  // Deactivate user's role in tenant
+  /**
+   * @description Deactivate user's role in tenant
+   * @param {object} data - Data
+   * @returns Nothing
+   */
   async revokeRole(data: {
     userId:           string;
     tenantId:         string;
@@ -253,9 +273,13 @@ export const roleService = {
     });
 
     logger.info("role_revoked", { event: "role_revoked", userId: data.userId, tenantId: data.tenantId, ...ctx() });
-  },
+  }
 
-  // Grant or deny a direct user permission override
+  /**
+   * @description Grant or deny a direct user permission override
+   * @param {{ tenantId: string; assignedById: string; body: unknown; }} data - Data
+   * @returns The result of grant user permission
+   */
   async grantUserPermission(data: {
     tenantId:     string;
     assignedById: string;
@@ -305,9 +329,14 @@ export const roleService = {
     });
 
     return { ...override, permission: perm };
-  },
+  }
 
-  // List direct permission overrides for a user
+  /**
+   * @description List direct permission overrides for a user
+   * @param {string} userId - User id
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get user permissions
+   */
   async getUserPermissions(userId: string, tenantId: string) {
     const overrides = await userPermissionRepository.findByUserAndTenant(userId, tenantId);
     if (!overrides.length) return [];
@@ -323,9 +352,13 @@ export const roleService = {
         return { ...o, permission: perm };
       })
       .filter(Boolean);
-  },
+  }
 
-  // Revoke a single direct permission override
+  /**
+   * @description Revoke a single direct permission override
+   * @param {object} data - Data
+   * @returns Nothing
+   */
   async revokeUserPermission(data: {
     userId:           string;
     tenantId:         string;
@@ -351,11 +384,18 @@ export const roleService = {
       tenantId:     data.tenantId,
       ...ctx(),
     });
-  },
+  }
 
-  // Get the fully resolved permission set for a user
+  /**
+   * @description Get the fully resolved permission set for a user
+   * @param {string} userId - User id
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get resolved permissions
+   */
   async getResolvedPermissions(userId: string, tenantId: string) {
     const granted = await permissionResolver.resolve(userId, tenantId);
     return { userId, tenantId, granted: [...granted] };
-  },
-};
+  }
+}
+
+export const roleService = new RoleService();

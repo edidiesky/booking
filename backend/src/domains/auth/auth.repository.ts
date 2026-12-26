@@ -37,7 +37,13 @@ const SELECT_WITHOUT_HASH = `
   last_active_at, created_at, updated_at
 `;
 
-export const userRepository = {
+export class UserRepository {
+  /**
+   * @description Find by email
+   * @param {string} email - Email
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<User | null>} The query result
+   */
   async findByEmail(email: string, client?: PoolClient): Promise<User | null> {
     const sql = `SELECT * FROM users WHERE email = lower(trim($1)) LIMIT 1`;
     if (client) {
@@ -46,19 +52,35 @@ export const userRepository = {
       );
     }
     return queryOne<User>(sql, [email]);
-  },
+  }
 
+  /**
+   * @description Find by id
+   * @param {string} id - Id
+   * @returns {Promise<UserWithoutHash | null>} The query result
+   */
   async findById(id: string): Promise<UserWithoutHash | null> {
     return queryOne<UserWithoutHash>(
       `SELECT ${SELECT_WITHOUT_HASH} FROM users WHERE id = $1`,
       [id],
     );
-  },
+  }
 
+  /**
+   * @description Find by id with secrets
+   * @param {string} id - Id
+   * @returns {Promise<User | null>} The query result
+   */
   async findByIdWithSecrets(id: string): Promise<User | null> {
     return queryOne<User>(`SELECT * FROM users WHERE id = $1`, [id]);
-  },
+  }
 
+  /**
+   * @description Create user
+   * @param {object} data - Data
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<UserWithoutHash>} The query result
+   */
   async create(
     data: {
       email: string;
@@ -94,8 +116,15 @@ export const userRepository = {
       trackError("user_create_failed", "user_repository", "high");
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Update by id
+   * @param {string} id - Id
+   * @param {object} update - Update
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<UserWithoutHash | null>} The query result
+   */
   async updateById(
     id: string,
     update: Partial<
@@ -144,9 +173,15 @@ export const userRepository = {
         null
       );
     return queryOne<UserWithoutHash>(sql, values);
-  },
+  }
 
-  
+  /**
+   * @description Update password hash
+   * @param {string} id - Id
+   * @param {string} passwordHash - Password hash
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<void>} Nothing
+   */
   async updatePasswordHash(
     id: string,
     passwordHash: string,
@@ -163,37 +198,66 @@ export const userRepository = {
         [passwordHash, id],
       );
     }
-  },
+  }
 
+  /**
+   * @description Email exists
+   * @param {string} email - Email
+   * @returns {Promise<boolean>} The query result
+   */
   async emailExists(email: string): Promise<boolean> {
     const row = await queryOne<{ count: string }>(
       `SELECT COUNT(*) AS count FROM users WHERE email = lower(trim($1))`,
       [email],
     );
     return parseInt(row?.count ?? "0", 10) > 0;
-  },
+  }
+
+  /**
+   * @description Find by google id
+   * @param {string} googleId - Google id
+   * @returns {Promise<User | null>} The query result
+   */
   async findByGoogleId(googleId: string): Promise<User | null> {
     return queryOne<User>(`SELECT * FROM users WHERE google_id = $1`, [
       googleId,
     ]);
-  },
+  }
 
+  /**
+   * @description List by type
+   * @param {UserType} userType - User type
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<User[]>} The query result
+   */
   async listByType(userType: UserType, page = 1, limit = 20): Promise<User[]> {
     const offset = (page - 1) * limit;
     return query<User>(
       `SELECT * FROM users WHERE user_type = $1 ORDER BY created_at DESC LIMIT $2 OFFSET $3`,
       [userType, limit, offset],
     );
-  },
+  }
 
+  /**
+   * @description Count by type
+   * @param {UserType} userType - User type
+   * @returns {Promise<number>} The query result
+   */
   async countByType(userType: UserType): Promise<number> {
     const row = await queryOne<{ count: string }>(
       `SELECT COUNT(*) AS count FROM users WHERE user_type = $1`,
       [userType],
     );
     return parseInt(row?.count ?? "0", 10);
-  },
+  }
 
+  /**
+   * @description Update user type
+   * @param {string} userId - User id
+   * @param {UserType} userType - User type
+   * @returns {Promise<User | null>} The query result
+   */
   async updateUserType(
     userId: string,
     userType: UserType,
@@ -202,8 +266,12 @@ export const userRepository = {
       `UPDATE users SET user_type = $1, updated_at = now() WHERE id = $2 RETURNING *`,
       [userType, userId],
     );
-  },
+  }
 
+  /**
+   * @description Get guest breakdown
+   * @returns {Promise<{ total: number; verified: number; viaGoogle: number; }>} The query result
+   */
   async getGuestBreakdown(): Promise<{
     total: number;
     verified: number;
@@ -225,5 +293,7 @@ export const userRepository = {
       verified: Number(row?.verified ?? 0),
       viaGoogle: Number(row?.via_google ?? 0),
     };
-  },
-};
+  }
+}
+
+export const userRepository = new UserRepository();

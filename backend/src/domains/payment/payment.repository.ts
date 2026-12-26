@@ -65,7 +65,13 @@ function tenantPaymentWhere(tenantId: string, f: TenantPaymentFilters) {
   return { clause: conditions.join(" AND "), params };
 }
 
-export const paymentRepository = {
+export class PaymentRepository {
+  /**
+   * @description Find by idempotency key
+   * @param {string} key - Key
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Payment | null>} The query result
+   */
   async findByIdempotencyKey(
     key: string,
     client?: PoolClient,
@@ -81,8 +87,14 @@ export const paymentRepository = {
       trackError("payment_find_failed", "payment_repository", "medium");
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Find by transaction id
+   * @param {string} transactionId - Transaction id
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Payment | null>} The query result
+   */
   async findByTransactionId(
     transactionId: string,
     client?: PoolClient,
@@ -98,7 +110,14 @@ export const paymentRepository = {
       trackError("payment_find_failed", "payment_repository", "medium");
       throw err;
     }
-  },
+  }
+
+  /**
+   * @description Create payment
+   * @param {object} data - Data
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Payment>} The query result
+   */
   async create(
     data: {
       bookingId: string;
@@ -152,8 +171,13 @@ export const paymentRepository = {
       });
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Find by booking id
+   * @param {string} bookingId - Booking id
+   * @returns {Promise<Payment | null>} The query result
+   */
   async findByBookingId(bookingId: string): Promise<Payment | null> {
     try {
       return await queryOne<Payment>(
@@ -164,8 +188,14 @@ export const paymentRepository = {
       trackError("payment_find_failed", "payment_repository", "medium");
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Update status
+   * @param {object} data - Data
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Payment | null>} The query result
+   */
   async updateStatus(
     data: {
       id: string;
@@ -231,8 +261,15 @@ export const paymentRepository = {
       });
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Find pending by booking and gateway
+   * @param {string} bookingId - Booking id
+   * @param {PaymentGateway} gateway - Gateway
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Payment | null>} The query result
+   */
   async findPendingByBookingAndGateway(
     bookingId: string,
     gateway: PaymentGateway,
@@ -247,8 +284,16 @@ export const paymentRepository = {
       return (rows[0] as Payment) ?? null;
     }
     return queryOne<Payment>(sql, [bookingId, gateway]);
-  },
+  }
 
+  /**
+   * @description List by tenant
+   * @param {string} tenantId - Tenant id
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @param {TenantPaymentFilters} [filters] - Filters
+   * @returns {Promise<PaymentSummary[]>} The query result
+   */
   async listByTenant(
     tenantId: string,
     page = 1,
@@ -290,8 +335,14 @@ export const paymentRepository = {
      LIMIT $${limitIdx} OFFSET $${offsetIdx}`,
       params,
     );
-  },
+  }
 
+  /**
+   * @description Count by tenant
+   * @param {string} tenantId - Tenant id
+   * @param {TenantPaymentFilters} [filters] - Filters
+   * @returns {Promise<number>} The query result
+   */
   async countByTenant(
     tenantId: string,
     filters: TenantPaymentFilters = {},
@@ -302,8 +353,13 @@ export const paymentRepository = {
       params,
     );
     return row?.count ?? 0;
-  },
-  // status counts + month-over-month volume growth.
+  }
+
+  /**
+   * @description status counts + month-over-month volume growth.
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<PaymentStats>} The query result
+   */
   async getStatsForTenant(tenantId: string): Promise<PaymentStats> {
     const row = await queryOne<{
       success_count: string;
@@ -349,8 +405,14 @@ export const paymentRepository = {
       previousMonthVolumeNgn: previous,
       volumeGrowthPct: Math.round(growthPct * 10) / 10,
     };
-  },
+  }
 
+  /**
+   * @description List all for admin
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<PaymentSummary[]>} The query result
+   */
   async listAllForAdmin(page = 1, limit = 20): Promise<PaymentSummary[]> {
     const offset = (page - 1) * limit;
     return query<PaymentSummary>(
@@ -369,7 +431,12 @@ export const paymentRepository = {
       ORDER BY p.created_at DESC LIMIT $1 OFFSET $2`,
       [limit, offset],
     );
-  },
+  }
+
+  /**
+   * @description Get platform volume
+   * @returns The query result
+   */
   async getPlatformVolume(): Promise<{
     currentMonthNgn: number;
     previousMonthNgn: number;
@@ -403,14 +470,21 @@ export const paymentRepository = {
       previousMonthNgn: previous,
       growthPct: Math.round(growthPct * 10) / 10,
     };
-  },
+  }
+
+  /**
+   * @description Count all for admin
+   * @returns {Promise<number>} The query result
+   */
   async countAllForAdmin(): Promise<number> {
     const row = await queryOne<{ count: string }>(
       `SELECT COUNT(*) AS count FROM payments WHERE status = 'success'`,
     );
     return parseInt(row?.count ?? "0", 10);
-  },
-};
+  }
+}
+
+export const paymentRepository = new PaymentRepository();
 
 export interface PaymentStats {
   successCount: number;

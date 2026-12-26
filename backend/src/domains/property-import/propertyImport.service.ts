@@ -11,28 +11,8 @@ import {
 import { AppError } from "../../utils/AppError";
 
 import { getRabbitMQChannel } from "../../messaging/connection";
-
-export interface UploadSignature {
-  cloudName: string;
-  apiKey: string;
-  timestamp: number;
-  signature: string;
-  publicId: string;
-  uploadUrl: string;
-}
-
-export interface ImportSnapshot {
-  batchId: string;
-  status: ImportBatchRow["status"];
-  progress: number;
-  fileName: string | null;
-  totals: ImportBatchRow["totals"];
-  errors: ImportBatchRow["errors"];
-  createdProperties: ImportBatchRow["created_properties"];
-  failureReason: string | null;
-  createdAt: string;
-  completedAt: string | null;
-}
+import type { UploadSignature, ImportSnapshot } from "./propertyImport.dto";
+export type { UploadSignature, ImportSnapshot };
 
 export function toSnapshot(b: ImportBatchRow): ImportSnapshot {
   return {
@@ -55,12 +35,11 @@ function requireEnv(name: string): string {
   return v;
 }
 
-export const propertyImportService = {
+export class PropertyImportService {
   /**
-   * Signs a Cloudinary upload for one exact public_id inside this tenant's
-   * import folder. The browser cannot choose where the file lands, so the
-   * worker can trust that any public_id with this prefix belongs to the tenant.
-   * Cloudinary rejects a signed request older than one hour.
+   * @description Signs a Cloudinary upload for one exact public_id inside this tenant's import folder.
+   * @param {string} tenantId - Tenant id
+   * @returns {UploadSignature} The result of create upload signature
    */
   createUploadSignature(tenantId: string): UploadSignature {
     const cloudName = requireEnv("CLOUDINARY_CLOUD_NAME");
@@ -81,8 +60,13 @@ export const propertyImportService = {
       publicId,
       uploadUrl: `https://api.cloudinary.com/v1_1/${cloudName}/raw/upload`,
     };
-  },
+  }
 
+  /**
+   * @description Start import
+   * @param {object} input - Input
+   * @returns {Promise<ImportSnapshot>} The result of start import
+   */
   async startImport(input: {
     tenantId: string;
     userId: string;
@@ -149,17 +133,39 @@ export const propertyImportService = {
     }
 
     return toSnapshot(batch);
-  },
+  }
 
+  /**
+   * @description Get import
+   * @param {string} tenantId - Tenant id
+   * @param {string} batchId - Batch id
+   * @returns {Promise<ImportSnapshot>} The result of get import
+   */
   async getImport(tenantId: string, batchId: string): Promise<ImportSnapshot> {
     const batch = await importBatchRepository.findForTenant(batchId, tenantId);
     if (!batch) throw AppError.notFound("Import not found.");
     return toSnapshot(batch);
-  },
+  }
 
+  /**
+   * @description List imports
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<ImportSnapshot[]>} The result of list imports
+   */
   async listImports(tenantId: string): Promise<ImportSnapshot[]> {
     return (await importBatchRepository.listForTenant(tenantId)).map(
       toSnapshot,
     );
-  },
-};
+  }
+
+  /**
+   * @description Find for tenant import batch
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  findForTenantImportBatch(...args: Parameters<typeof importBatchRepository.findForTenant>) {
+    return importBatchRepository.findForTenant(...args);
+  }
+}
+
+export const propertyImportService = new PropertyImportService();

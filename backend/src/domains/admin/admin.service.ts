@@ -10,6 +10,12 @@ import { sellerNotificationRepository } from "../seller-notification/seller.noti
 import { escrowRepository } from "../escrow/escrow.repository";
 
 export class AdminService {
+  /**
+   * @description List guests
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns The result of list guests
+   */
   async listGuests(page: number, limit: number) {
     const [rows, totalCount] = await Promise.all([
       userRepository.listByType("guest", page, limit),
@@ -39,6 +45,12 @@ export class AdminService {
     };
   }
 
+  /**
+   * @description List administrators
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns The result of list administrators
+   */
   async listAdministrators(page: number, limit: number) {
     const [administrators, totalCount] = await Promise.all([
       userRepository.listByType("platform:admin", page, limit),
@@ -53,6 +65,11 @@ export class AdminService {
     };
   }
 
+  /**
+   * @description Promote to administrator
+   * @param {string} userId - User id
+   * @returns The result of promote to administrator
+   */
   async promoteToAdministrator(userId: string) {
     const user = await userRepository.findById(userId);
     if (!user) throw AppError.notFound("User not found.");
@@ -61,6 +78,11 @@ export class AdminService {
     return userRepository.updateUserType(userId, "platform:admin");
   }
 
+  /**
+   * @description Demote administrator
+   * @param {string} userId - User id
+   * @returns The result of demote administrator
+   */
   async demoteAdministrator(userId: string) {
     const user = await userRepository.findById(userId);
     if (!user) throw AppError.notFound("User not found.");
@@ -69,6 +91,12 @@ export class AdminService {
     return userRepository.updateUserType(userId, "guest");
   }
 
+  /**
+   * @description List audit logs
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns The result of list audit logs
+   */
   async listAuditLogs(page: number, limit: number) {
     const [rows, totalCount] = await Promise.all([
       auditRepository.listAll(page, limit),
@@ -95,6 +123,13 @@ export class AdminService {
       totalPages: Math.max(1, Math.ceil(totalCount / limit)),
     };
   }
+
+  /**
+   * @description List properties
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns The result of list properties
+   */
   async listProperties(page: number, limit: number) {
     const [rows, totalCount] = await Promise.all([
       propertyRepository.listAllForAdmin(page, limit),
@@ -124,6 +159,13 @@ export class AdminService {
     };
   }
 
+  /**
+   * @description List bookings
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @param {BookingStatus} [status] - Status
+   * @returns The result of list bookings
+   */
   async listBookings(page: number, limit: number, status?: BookingStatus) {
     const rows = await bookingRepository.listAllForAdmin({
       status,
@@ -157,6 +199,12 @@ export class AdminService {
     return { bookings, page, limit };
   }
 
+  /**
+   * @description List payments
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns The result of list payments
+   */
   async listPayments(page: number, limit: number) {
     const rows = await paymentRepository.listAllForAdmin(page, limit);
     const payments = rows.map((p) => ({
@@ -184,10 +232,26 @@ export class AdminService {
     }));
     return { payments, page, limit };
   }
+
+  /**
+   * @description Get tenant activity
+   * @param {string} tenantId - Tenant id
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns The result of get tenant activity
+   */
   async getTenantActivity(tenantId: string, page: number, limit: number) {
     const logs = await auditRepository.listByTenant(tenantId, page, limit);
     return { logs, page, limit };
   }
+
+  /**
+   * @description List notifications
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @param {string} [tenantId] - Tenant id
+   * @returns The result of list notifications
+   */
   async listNotifications(page: number, limit: number, tenantId?: string) {
     const rows = await sellerNotificationRepository.listAllForAdmin(
       page,
@@ -206,6 +270,10 @@ export class AdminService {
     return { notifications, page, limit };
   }
 
+  /**
+   * @description Get platform stats
+   * @returns The result of get platform stats
+   */
   async getPlatformStats() {
     const [
       tenants,
@@ -244,12 +312,23 @@ export class AdminService {
     };
   }
 
+  /**
+   * @description Get revenue trend
+   * @param {string} rangeParam - Range param
+   * @returns The result of get revenue trend
+   */
   async getRevenueTrend(rangeParam: string) {
     const days =
       { "7-days": 7, "3-weeks": 21, "3-months": 90 }[rangeParam] ?? 7;
     return bookingRepository.getRevenueTrendPlatformWide(days);
   }
 
+  /**
+   * @description Get calendar
+   * @param {string} startDate - Start date
+   * @param {string} endDate - End date
+   * @returns The result of get calendar
+   */
   async getCalendar(startDate: string, endDate: string) {
     const rows = await bookingRepository.listForDateRange(startDate, endDate);
     return rows.map((b) => ({
@@ -266,6 +345,13 @@ export class AdminService {
     }));
   }
 
+  /**
+   * @description List escrow
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @param {string} [tenantId] - Tenant id
+   * @returns The result of list escrow
+   */
   async listEscrow(page: number, limit: number, tenantId?: string) {
     const rows = await escrowRepository.listAllForAdmin(page, limit, tenantId);
     const escrows = rows.map((e) => ({
@@ -287,10 +373,20 @@ export class AdminService {
     return { escrows, page, limit };
   }
 
+  /**
+   * @description Get escrow stats
+   * @returns The result of get escrow stats
+   */
   async getEscrowStats() {
     return escrowRepository.getStatsAllForAdmin();
   }
 
+  /**
+   * @description Get gantt bookings in range
+   * @param {string} from - From
+   * @param {string} to - To
+   * @returns The result of get gantt bookings in range
+   */
   async getGanttBookingsInRange(from: string, to: string) {
     const rows = await bookingRepository.listForDateRange(from, to);
     return rows.map((b) => ({

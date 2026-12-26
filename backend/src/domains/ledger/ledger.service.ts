@@ -5,7 +5,16 @@ import {
   type LedgerEntryInput,
 } from "./ledger.repository";
 
-export const ledgerService = {
+export class LedgerService {
+  /**
+   * @description Record payment received
+   * @param {PoolClient} client - Client
+   * @param {string} bookingId - Booking id
+   * @param {string | undefined} paymentId - Payment id
+   * @param {string} tenantId - Tenant id
+   * @param {number} amountNgn - Amount ngn
+   * @returns {Promise<string>} The result of record payment received
+   */
   async recordPaymentReceived(
     client: PoolClient,
     bookingId: string,
@@ -30,8 +39,17 @@ export const ledgerService = {
       ],
       { bookingId, paymentId },
     );
-  },
+  }
 
+  /**
+   * @description Record escrow release
+   * @param {PoolClient} client - Client
+   * @param {string} bookingId - Booking id
+   * @param {string} tenantId - Tenant id
+   * @param {number} totalAmountNgn - Total amount ngn
+   * @param {number} platformFeeNgn - Platform fee ngn
+   * @returns {Promise<string>} The result of record escrow release
+   */
   async recordEscrowRelease(
     client: PoolClient,
     bookingId: string,
@@ -69,8 +87,16 @@ export const ledgerService = {
         metadata: { totalAmountNgn, platformFeeNgn, hostAmountNgn },
       },
     );
-  },
+  }
 
+  /**
+   * @description Record payout
+   * @param {PoolClient} client - Client
+   * @param {string} bookingId - Booking id
+   * @param {string} tenantId - Tenant id
+   * @param {number} amountNgn - Amount ngn
+   * @returns {Promise<string>} The result of record payout
+   */
   async recordPayout(
     client: PoolClient,
     bookingId: string,
@@ -94,8 +120,16 @@ export const ledgerService = {
       ],
       { bookingId },
     );
-  },
+  }
 
+  /**
+   * @description Record refund
+   * @param {PoolClient} client - Client
+   * @param {string} bookingId - Booking id
+   * @param {string} tenantId - Tenant id
+   * @param {number} refundAmountNgn - Refund amount ngn
+   * @returns {Promise<string>} The result of record refund
+   */
   async recordRefund(
     client: PoolClient,
     bookingId: string,
@@ -131,8 +165,16 @@ export const ledgerService = {
       ],
       { bookingId, metadata: { refundAmountNgn } },
     );
-  },
+  }
 
+  /**
+   * @description Record chargeback
+   * @param {PoolClient} client - Client
+   * @param {string} bookingId - Booking id
+   * @param {string} tenantId - Tenant id
+   * @param {number} chargebackAmountNgn - Chargeback amount ngn
+   * @returns {Promise<string>} The result of record chargeback
+   */
   async recordChargeback(
     client: PoolClient,
     bookingId: string,
@@ -187,5 +229,7 @@ export const ledgerService = {
         metadata: { chargebackAmountNgn, heldBalance, paidOutBalance },
       },
     );
-  },
-};
+  }
+}
+
+export const ledgerService = new LedgerService();

@@ -19,11 +19,20 @@ export interface FeatureFlagUpdateMessage {
 export class FeatureFlagRepository {
   constructor(private readonly redis: Redis) {}
 
+  /**
+   * @description Parse feature flag
+   * @param {string | null} raw - Raw
+   * @returns {boolean} The query result
+   */
   private parse(raw: string | null): boolean {
     if (raw === null) return FEATURE_FLAG_DEFAULT;
     return raw === "true";
   }
 
+  /**
+   * @description Get all
+   * @returns {Promise<Record<FeatureFlagKey, boolean>>} The query result
+   */
   async getAll(): Promise<Record<FeatureFlagKey, boolean>> {
     const result = {} as Record<FeatureFlagKey, boolean>;
     for (const key of ALL_FEATURE_FLAG_KEYS) {
@@ -33,10 +42,22 @@ export class FeatureFlagRepository {
     return result;
   }
 
+  /**
+   * @description Get feature flag
+   * @param {FeatureFlagKey} key - Key
+   * @returns {Promise<boolean>} The query result
+   */
   async get(key: FeatureFlagKey): Promise<boolean> {
     return this.parse(await this.redis.get(KEY_PREFIX + key));
   }
 
+  /**
+   * @description Set feature flag
+   * @param {FeatureFlagKey} key - Key
+   * @param {boolean} enabled - Enabled
+   * @param {string} changedBy - Changed by
+   * @returns {Promise<void>} Nothing
+   */
   async set(
     key: FeatureFlagKey,
     enabled: boolean,

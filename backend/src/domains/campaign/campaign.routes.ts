@@ -4,15 +4,7 @@ import {
   requireTenantMember,
   authorize,
 } from "../../middleware/auth.middleware";
-import {
-  CreateCampaignHandler,
-  SetAudienceHandler,
-  PreviewAudienceHandler,
-  AttachTemplateHandler,
-  GetCampaignDetailHandler,
-  ListCampaignsHandler,
-  PrepareSendHandler,
-} from "./campaign.controller";
+import { campaignController } from "./campaign.controller";
 
 const campaignRouter = Router();
 
@@ -22,46 +14,46 @@ campaignRouter.post(
   authenticate,
   requireTenantMember,
   authorize("host:admin"),
-  CreateCampaignHandler,
+  campaignController.createCampaign,
 );
 campaignRouter.get(
   "/",
   authenticate,
   requireTenantMember,
-  ListCampaignsHandler,
+  campaignController.listCampaigns,
 );
 campaignRouter.get(
   "/:campaignId",
   authenticate,
   requireTenantMember,
-  GetCampaignDetailHandler,
+  campaignController.getCampaignDetail,
 );
 campaignRouter.put(
   "/:campaignId/audience",
   authenticate,
   requireTenantMember,
   authorize("host:admin"),
-  SetAudienceHandler,
+  campaignController.setAudience,
 );
 campaignRouter.get(
   "/:campaignId/audience-preview",
   authenticate,
   requireTenantMember,
-  PreviewAudienceHandler,
+  campaignController.previewAudience,
 );
 campaignRouter.post(
   "/:campaignId/templates",
   authenticate,
   requireTenantMember,
   authorize("host:admin"),
-  AttachTemplateHandler,
+  campaignController.attachTemplate,
 );
 campaignRouter.post(
   "/:campaignId/send",
   authenticate,
   requireTenantMember,
   authorize("host:admin"),
-  PrepareSendHandler,
+  campaignController.prepareSend,
 );
 
 export default campaignRouter;

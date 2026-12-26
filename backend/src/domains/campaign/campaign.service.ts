@@ -7,6 +7,13 @@ import { AudienceFilter } from "../audience/audience.types";
 const VALID_CHANNELS: CampaignChannel[] = ["email", "sms", "in_app"];
 
 export class CampaignService {
+  /**
+   * @description Create campaign
+   * @param {string} tenantId - Tenant id
+   * @param {string} createdBy - Created by
+   * @param {unknown} body - Body
+   * @returns The result of create
+   */
   async create(tenantId: string, createdBy: string, body: unknown) {
     const { name, channels } = body as { name?: string; channels?: string[] };
     if (!name?.trim()) throw AppError.badRequest("Campaign name is required.");
@@ -16,6 +23,13 @@ export class CampaignService {
     return campaignRepository.create({ tenantId, name: name.trim(), channels: channels as CampaignChannel[], createdBy });
   }
 
+  /**
+   * @description Set audience
+   * @param {string} campaignId - Campaign id
+   * @param {string} tenantId - Tenant id
+   * @param {AudienceFilter} filter - Filter
+   * @returns The result of set audience
+   */
   async setAudience(campaignId: string, tenantId: string, filter: AudienceFilter) {
     const campaign = await this.getOwnedCampaign(campaignId, tenantId);
     if (campaign.status !== "draft") throw AppError.badRequest("Only draft campaigns can have their audience changed.");
@@ -23,11 +37,24 @@ export class CampaignService {
     return audienceResolver.preview(filter, tenantId);
   }
 
+  /**
+   * @description Preview audience
+   * @param {string} campaignId - Campaign id
+   * @param {string} tenantId - Tenant id
+   * @returns The result of preview audience
+   */
   async previewAudience(campaignId: string, tenantId: string) {
     const campaign = await this.getOwnedCampaign(campaignId, tenantId);
     return audienceResolver.preview(campaign.audience_filter, tenantId);
   }
 
+  /**
+   * @description Attach template
+   * @param {string} campaignId - Campaign id
+   * @param {string} tenantId - Tenant id
+   * @param {unknown} body - Body
+   * @returns The result of attach template
+   */
   async attachTemplate(campaignId: string, tenantId: string, body: unknown) {
     const campaign = await this.getOwnedCampaign(campaignId, tenantId);
     if (campaign.status !== "draft") throw AppError.badRequest("Only draft campaigns can have templates changed.");
@@ -41,6 +68,12 @@ export class CampaignService {
     return campaignRepository.upsertTemplate(campaignId, channel as CampaignChannel, subject ?? null, templateBody.trim());
   }
 
+  /**
+   * @description Get detail
+   * @param {string} campaignId - Campaign id
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get detail
+   */
   async getDetail(campaignId: string, tenantId: string) {
     const campaign = await this.getOwnedCampaign(campaignId, tenantId);
     const [templates, audiencePreview, recipientStats] = await Promise.all([
@@ -51,10 +84,23 @@ export class CampaignService {
     return { campaign, templates, audiencePreview, recipientStats };
   }
 
+  /**
+   * @description List campaigns
+   * @param {string} tenantId - Tenant id
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns The result of list
+   */
   async list(tenantId: string, page: number, limit: number) {
     return campaignRepository.listByTenant(tenantId, page, limit);
   }
 
+  /**
+   * @description Prepare send
+   * @param {string} campaignId - Campaign id
+   * @param {string} tenantId - Tenant id
+   * @returns The result of prepare send
+   */
   async prepareSend(campaignId: string, tenantId: string) {
     const campaign = await this.getOwnedCampaign(campaignId, tenantId);
     if (campaign.status !== "draft") throw AppError.badRequest(`Campaign is already ${campaign.status}.`);
@@ -80,6 +126,12 @@ export class CampaignService {
     return { audienceSize: audience.length, recipientRows: recipients.length };
   }
 
+  /**
+   * @description Get owned campaign
+   * @param {string} campaignId - Campaign id
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get owned campaign
+   */
   async getOwnedCampaign(campaignId: string, tenantId: string) {
     const campaign = await campaignRepository.findById(campaignId);
     if (!campaign) throw AppError.notFound("Campaign was not found. Kindly reach out to the adinstrator of the application");

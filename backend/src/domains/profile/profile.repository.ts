@@ -29,7 +29,13 @@ export type ProfileUpdate = Partial<{
   tax_id: string;
 }>;
 
-export const profileRepository = {
+export class ProfileRepository {
+  /**
+   * @description Create profile
+   * @param {{ userId: string; displayName?: string }} data - Data
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Profile>} The query result
+   */
   async create(
     data: { userId: string; displayName?: string },
     client?: PoolClient,
@@ -43,15 +49,26 @@ export const profileRepository = {
       return (await client.query(sql, params)).rows[0] as Profile;
     }
     return (await queryOne<Profile>(sql, params))!;
-  },
+  }
 
+  /**
+   * @description Find by user id
+   * @param {string} userId - User id
+   * @returns {Promise<Profile | null>} The query result
+   */
   async findByUserId(userId: string): Promise<Profile | null> {
     return queryOne<Profile>(
       `SELECT * FROM profiles WHERE user_id = $1`,
       [userId],
     );
-  },
+  }
 
+  /**
+   * @description Update profile
+   * @param {string} userId - User id
+   * @param {ProfileUpdate} data - Data
+   * @returns {Promise<Profile | null>} The query result
+   */
   async update(userId: string, data: ProfileUpdate): Promise<Profile | null> {
     return queryOne<Profile>(
       `INSERT INTO profiles (
@@ -87,5 +104,7 @@ export const profileRepository = {
         data.tax_id ?? null,
       ],
     );
-  },
-};
+  }
+}
+
+export const profileRepository = new ProfileRepository();

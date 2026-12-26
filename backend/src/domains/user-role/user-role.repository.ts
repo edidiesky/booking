@@ -23,7 +23,13 @@ function ctx() {
   return requestContext.get() ?? {};
 }
 
-export const userRoleRepository = {
+export class UserRoleRepository {
+  /**
+   * @description Assign user role
+   * @param {object} data - Data
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<UserRole>} The query result
+   */
   async assign(
     data: {
       userId: string;
@@ -129,11 +135,14 @@ export const userRoleRepository = {
       [data.userId, data.roleId, data.assignedBy, data.reason ?? null],
     );
     return inserted!;
-  },
+  }
 
-  // getRoleIdsByUserId: signature widens, and the WHERE clause needs
-  // null-safe equality, plain `tenant_id = $2` never matches a NULL
-  // tenantId under standard SQL comparison semantics.
+  /**
+   * @description Get role ids by user id
+   * @param {string} userId - User id
+   * @param {string | null} tenantId - Tenant id
+   * @returns {Promise<string[]>} The query result
+   */
   async getRoleIdsByUserId(
     userId: string,
     tenantId: string | null,
@@ -144,8 +153,14 @@ export const userRoleRepository = {
       [userId, tenantId],
     );
     return rows.map((r) => r.role_id);
-  },
+  }
 
+  /**
+   * @description Find by user and tenant
+   * @param {string} userId - User id
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<UserRole | null>} The query result
+   */
   async findByUserAndTenant(
     userId: string,
     tenantId: string,
@@ -157,8 +172,13 @@ export const userRoleRepository = {
        WHERE ur.user_id = $1 AND ur.tenant_id = $2 AND ur.is_active = true`,
       [userId, tenantId],
     );
-  },
+  }
 
+  /**
+   * @description Find by user id
+   * @param {string} userId - User id
+   * @returns {Promise<UserRole[]>} The query result
+   */
   async findByUserId(userId: string): Promise<UserRole[]> {
     return query<UserRole>(
       `SELECT ur.*, r.name AS role_name, r.slug AS role_slug
@@ -167,8 +187,14 @@ export const userRoleRepository = {
        WHERE ur.user_id = $1 AND ur.is_active = true`,
       [userId],
     );
-  },
+  }
 
+  /**
+   * @description Find active by role
+   * @param {string} roleId - Role id
+   * @param {string} tenantId - Tenant id
+   * @returns The query result
+   */
   async findActiveByRole(
     roleId: string,
     tenantId: string,
@@ -185,8 +211,14 @@ export const userRoleRepository = {
        ORDER BY u.first_name ASC`,
       [roleId, tenantId],
     );
-  },
+  }
 
+  /**
+   * @description Deactivate user role
+   * @param {string} userId - User id
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<void>} Nothing
+   */
   async deactivate(userId: string, tenantId: string): Promise<void> {
     await query(
       `UPDATE user_roles SET is_active = false, updated_at = now()
@@ -199,7 +231,13 @@ export const userRoleRepository = {
       tenantId,
       ...ctx(),
     });
-  },
+  }
+
+  /**
+   * @description Find all by tenant
+   * @param {string} tenantId - Tenant id
+   * @returns The query result
+   */
   async findAllByTenant(tenantId: string): Promise<
     Array<
       UserRole & {
@@ -223,5 +261,7 @@ export const userRoleRepository = {
      ORDER BY ur.assigned_at DESC`,
       [tenantId],
     );
-  },
-};
+  }
+}
+
+export const userRoleRepository = new UserRoleRepository();

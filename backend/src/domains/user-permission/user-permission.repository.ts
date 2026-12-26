@@ -20,7 +20,12 @@ function ctx() {
   return requestContext.get() ?? {};
 }
 
-export const userPermissionRepository = {
+export class UserPermissionRepository {
+  /**
+   * @description Upsert user permission
+   * @param {object} data - Data
+   * @returns {Promise<UserPermission>} The query result
+   */
   async upsert(data: {
     userId: string;
     tenantId: string;
@@ -68,8 +73,14 @@ export const userPermissionRepository = {
       );
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Find by user and tenant
+   * @param {string} userId - User id
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<UserPermission[]>} The query result
+   */
   async findByUserAndTenant(
     userId: string,
     tenantId: string,
@@ -80,8 +91,15 @@ export const userPermissionRepository = {
        ORDER BY assigned_at DESC`,
       [userId, tenantId],
     );
-  },
+  }
 
+  /**
+   * @description Find by user tenant and permission
+   * @param {string} userId - User id
+   * @param {string} tenantId - Tenant id
+   * @param {string} permissionId - Permission id
+   * @returns {Promise<UserPermission | null>} The query result
+   */
   async findByUserTenantAndPermission(
     userId: string,
     tenantId: string,
@@ -92,8 +110,15 @@ export const userPermissionRepository = {
        WHERE user_id = $1 AND tenant_id = $2 AND permission_id = $3`,
       [userId, tenantId, permissionId],
     );
-  },
+  }
 
+  /**
+   * @description Revoke user permission
+   * @param {string} userId - User id
+   * @param {string} tenantId - Tenant id
+   * @param {string} permissionId - Permission id
+   * @returns {Promise<void>} Nothing
+   */
   async revoke(
     userId: string,
     tenantId: string,
@@ -111,8 +136,14 @@ export const userPermissionRepository = {
       permissionId,
       ...ctx(),
     });
-  },
+  }
 
+  /**
+   * @description Get permission ids by user
+   * @param {string} userId - User id
+   * @param {string | null} tenantId - Tenant id
+   * @returns {Promise<{ permission_id: string; granted: boolean }[]>} The query result
+   */
   async getPermissionIdsByUser(
     userId: string,
     tenantId: string | null,
@@ -122,5 +153,7 @@ export const userPermissionRepository = {
      WHERE user_id = $1 AND tenant_id IS NOT DISTINCT FROM $2`,
       [userId, tenantId],
     );
-  },
-};
+  }
+}
+
+export const userPermissionRepository = new UserPermissionRepository();

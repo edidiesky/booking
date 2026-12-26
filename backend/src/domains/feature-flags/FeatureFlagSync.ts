@@ -16,6 +16,10 @@ export class FeatureFlagSync {
     private readonly engine: FeatureFlagEngine,
   ) {}
 
+  /**
+   * @description Subscribe feature flag
+   * @returns {Promise<void>} Nothing
+   */
   async subscribe(): Promise<void> {
     await this.subscriberRedis.subscribe(FEATURE_FLAG_CHANNEL);
 

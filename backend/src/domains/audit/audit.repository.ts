@@ -28,7 +28,12 @@ function getIp(req?: Request): string | undefined {
   return forwarded?.split(",")[0]?.trim() ?? req.socket.remoteAddress;
 }
 
-export const auditRepository = {
+export class AuditRepository {
+  /**
+   * @description Record audit entry
+   * @param {object} data - Data
+   * @returns {Promise<void>} Nothing
+   */
   async log(data: {
     action: AuditAction;
     resource: string;
@@ -65,8 +70,16 @@ export const auditRepository = {
         resource: data.resource,
       });
     }
-  },
+  }
 
+  /**
+   * @description List by tenant
+   * @param {string} tenantId - Tenant id
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @param {object} [filters] - Filters
+   * @returns The query result
+   */
   async listByTenant(
     tenantId: string,
     page = 1,
@@ -120,8 +133,15 @@ export const auditRepository = {
        ORDER BY a.created_at DESC LIMIT $${params.length - 1} OFFSET $${params.length}`,
       params,
     );
-  },
+  }
 
+  /**
+   * @description List by user
+   * @param {string} userId - User id
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<AuditLogEntry[]>} The query result
+   */
   async listByUser(
     userId: string,
     page = 1,
@@ -132,9 +152,15 @@ export const auditRepository = {
       `SELECT * FROM audit_logs WHERE user_id = $1 ORDER BY created_at DESC LIMIT $2 OFFSET $3`,
       [userId, limit, offset],
     );
-  },
+  }
 
-async listAll(page = 1, limit = 30): Promise<AuditLogEntry[]> {
+  /**
+   * @description List all
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<AuditLogEntry[]>} The query result
+   */
+  async listAll(page = 1, limit = 30): Promise<AuditLogEntry[]> {
   const offset = (page - 1) * limit;
   return query<AuditLogEntry>(
     `SELECT al.*, u.first_name AS actor_first_name, u.last_name AS actor_last_name,
@@ -145,11 +171,16 @@ async listAll(page = 1, limit = 30): Promise<AuditLogEntry[]> {
      ORDER BY al.created_at DESC LIMIT $1 OFFSET $2`,
     [limit, offset],
   );
-},
+}
 
-async countAll(): Promise<number> {
+  /**
+   * @description Count all
+   * @returns {Promise<number>} The query result
+   */
+  async countAll(): Promise<number> {
   const row = await queryOne<{ count: string }>(`SELECT COUNT(*) AS count FROM audit_logs`);
   return parseInt(row?.count ?? "0", 10);
-},
+}
+}
 
-};
+export const auditRepository = new AuditRepository();

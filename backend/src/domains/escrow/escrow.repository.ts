@@ -28,7 +28,13 @@ export interface EscrowRecord {
   check_out?: Date;
 }
 
-export const escrowRepository = {
+export class EscrowRepository {
+  /**
+   * @description Create escrow
+   * @param {object} data - Data
+   * @param {PoolClient} client - Client
+   * @returns {Promise<EscrowRecord>} The query result
+   */
   async create(
     data: {
       bookingId: string;
@@ -60,15 +66,27 @@ export const escrowRepository = {
       amount: data.amountNgn,
     });
     return row;
-  },
+  }
 
+  /**
+   * @description Find by booking id
+   * @param {string} bookingId - Booking id
+   * @returns {Promise<EscrowRecord | null>} The query result
+   */
   async findByBookingId(bookingId: string): Promise<EscrowRecord | null> {
     return queryOne<EscrowRecord>(
       `SELECT * FROM escrow_ledger WHERE booking_id = $1`,
       [bookingId],
     );
-  },
+  }
 
+  /**
+   * @description List by tenant
+   * @param {string} tenantId - Tenant id
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<EscrowRecord[]>} The query result
+   */
   async listByTenant(
     tenantId: string,
     page = 1,
@@ -84,16 +102,27 @@ export const escrowRepository = {
        LIMIT $2 OFFSET $3`,
       [tenantId, limit, offset],
     );
-  },
+  }
 
+  /**
+   * @description Count by tenant
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<number>} The query result
+   */
   async countByTenant(tenantId: string): Promise<number> {
     const row = await queryOne<{ count: number }>(
       `SELECT COUNT(*)::int AS count FROM escrow_ledger WHERE tenant_id = $1`,
       [tenantId],
     );
     return row?.count ?? 0;
-  },
+  }
 
+  /**
+   * @description Release escrow
+   * @param {string} bookingId - Booking id
+   * @param {PoolClient} client - Client
+   * @returns {Promise<EscrowRecord | null>} The query result
+   */
   async release(
     bookingId: string,
     client: PoolClient,
@@ -127,8 +156,15 @@ export const escrowRepository = {
     }
 
     return row ?? null;
-  },
+  }
 
+  /**
+   * @description Initiate refund
+   * @param {string} bookingId - Booking id
+   * @param {number} refundAmount - Refund amount
+   * @param {PoolClient} client - Client
+   * @returns {Promise<EscrowRecord | null>} The query result
+   */
   async initiateRefund(
     bookingId: string,
     refundAmount: number,
@@ -177,8 +213,13 @@ export const escrowRepository = {
       status,
     });
     return row;
-  },
+  }
 
+  /**
+   * @description Get stats for tenant
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<EscrowStats>} The query result
+   */
   async getStatsForTenant(tenantId: string): Promise<EscrowStats> {
     const row = await queryOne<{
       held_count: string;
@@ -239,8 +280,15 @@ export const escrowRepository = {
       previousMonthVolumeNgn: previousVolume,
       volumeGrowthPct: Math.round(volumeGrowthPct * 10) / 10,
     };
-  },
+  }
 
+  /**
+   * @description List all for admin
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @param {string} [tenantId] - Tenant id
+   * @returns The query result
+   */
   async listAllForAdmin(page = 1, limit = 20, tenantId?: string) {
     const params: unknown[] = [limit, (page - 1) * limit];
     const tenantClause = tenantId
@@ -256,8 +304,12 @@ export const escrowRepository = {
      ORDER BY e.created_at DESC LIMIT $1 OFFSET $2`,
       params,
     );
-  },
+  }
 
+  /**
+   * @description Get stats all for admin
+   * @returns {Promise<EscrowStats>} The query result
+   */
   async getStatsAllForAdmin(): Promise<EscrowStats> {
     const row = await queryOne<{
       held_count: string;
@@ -310,8 +362,10 @@ export const escrowRepository = {
       previousMonthVolumeNgn: previous,
       volumeGrowthPct: Math.round(volumeGrowthPct * 10) / 10,
     };
-  },
-};
+  }
+}
+
+export const escrowRepository = new EscrowRepository();
 
 export interface EscrowStats {
   held: { count: number; amountNgn: number };

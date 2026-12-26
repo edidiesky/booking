@@ -27,8 +27,12 @@ export interface Notification {
   updated_at:       Date;
 }
 
-export const notificationRepository = {
-  
+export class NotificationRepository {
+  /**
+   * @description Create notification
+   * @param {object} data - Data
+   * @returns {Promise<Notification>} The query result
+   */
   async create(data: {
     type:            NotificationType;
     channel:         NotificationChannel;
@@ -54,35 +58,62 @@ export const notificationRepository = {
       ]
     );
     return row!;
-  },
+  }
 
+  /**
+   * @description Mark sent
+   * @param {string} id - Id
+   * @returns {Promise<void>} Nothing
+   */
   async markSent(id: string): Promise<void> {
     await query(
       `UPDATE notifications SET status = 'sent', sent_at = now(), updated_at = now() WHERE id = $1`,
       [id]
     );
-  },
+  }
 
+  /**
+   * @description Mark failed
+   * @param {string} id - Id
+   * @param {string} reason - Reason
+   * @returns {Promise<void>} Nothing
+   */
   async markFailed(id: string, reason: string): Promise<void> {
     await query(
       `UPDATE notifications SET status = 'failed', failure_reason = $1, updated_at = now() WHERE id = $2`,
       [reason, id]
     );
-  },
+  }
 
+  /**
+   * @description List by tenant
+   * @param {string} tenantId - Tenant id
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<Notification[]>} The query result
+   */
   async listByTenant(tenantId: string, page = 1, limit = 50): Promise<Notification[]> {
     const offset = (page - 1) * limit;
     return query<Notification>(
       `SELECT * FROM notifications WHERE tenant_id = $1 ORDER BY created_at DESC LIMIT $2 OFFSET $3`,
       [tenantId, limit, offset]
     );
-  },
+  }
 
+  /**
+   * @description List by user
+   * @param {string} userId - User id
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<Notification[]>} The query result
+   */
   async listByUser(userId: string, page = 1, limit = 50): Promise<Notification[]> {
     const offset = (page - 1) * limit;
     return query<Notification>(
       `SELECT * FROM notifications WHERE user_id = $1 ORDER BY created_at DESC LIMIT $2 OFFSET $3`,
       [userId, limit, offset]
     );
-  },
-};
+  }
+}
+
+export const notificationRepository = new NotificationRepository();

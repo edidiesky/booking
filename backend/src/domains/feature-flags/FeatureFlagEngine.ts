@@ -11,6 +11,10 @@ export class FeatureFlagEngine {
 
   constructor(private readonly repository: FeatureFlagRepository) {}
 
+  /**
+   * @description Start feature flag
+   * @returns {Promise<void>} Nothing
+   */
   async start(): Promise<void> {
     const current = await this.repository.getAll();
     for (const key of ALL_FEATURE_FLAG_KEYS) {
@@ -19,15 +23,30 @@ export class FeatureFlagEngine {
     this.ready = true;
   }
 
+  /**
+   * @description Apply update
+   * @param {FeatureFlagKey} key - Key
+   * @param {boolean} enabled - Enabled
+   * @returns {void} Nothing
+   */
   applyUpdate(key: FeatureFlagKey, enabled: boolean): void {
     this.cache.set(key, enabled);
   }
 
+  /**
+   * @description Is enabled
+   * @param {FeatureFlagKey} key - Key
+   * @returns {boolean} The result of is enabled
+   */
   isEnabled(key: FeatureFlagKey): boolean {
     if (!this.ready) return FEATURE_FLAG_DEFAULT;
     return this.cache.get(key) ?? FEATURE_FLAG_DEFAULT;
   }
 
+  /**
+   * @description Get all
+   * @returns {Record<FeatureFlagKey, boolean>} The result of get all
+   */
   getAll(): Record<FeatureFlagKey, boolean> {
     const result = {} as Record<FeatureFlagKey, boolean>;
     for (const key of ALL_FEATURE_FLAG_KEYS) {

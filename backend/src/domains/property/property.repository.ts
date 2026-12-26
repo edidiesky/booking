@@ -80,7 +80,13 @@ function tenantPropertyWhere(tenantId: string, filters: TenantPropertyFilters) {
   return { clause, params };
 }
 
-export const propertyRepository = {
+export class PropertyRepository {
+  /**
+   * @description List public properties with room types
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<(Property & { roomTypes: RoomType[] })[]>} The query result
+   */
   async listPublicPropertiesWithRoomTypes(
     page = 1,
     limit = 20,
@@ -102,8 +108,16 @@ export const propertyRepository = {
       ...p,
       roomTypes: rooms.filter((r) => r.property_id === p.id),
     }));
-  },
+  }
 
+  /**
+   * @description List properties with room types
+   * @param {string} tenantId - Tenant id
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @param {TenantPropertyFilters} [filters] - Filters
+   * @returns {Promise<(Property & { roomTypes: RoomType[] })[]>} The query result
+   */
   async listPropertiesWithRoomTypes(
     tenantId: string,
     page = 1,
@@ -131,8 +145,14 @@ export const propertyRepository = {
       ...p,
       roomTypes: rooms.filter((r) => r.property_id === p.id),
     }));
-  },
+  }
 
+  /**
+   * @description Count for tenant
+   * @param {string} tenantId - Tenant id
+   * @param {TenantPropertyFilters} [filters] - Filters
+   * @returns {Promise<number>} The query result
+   */
   async countForTenant(
     tenantId: string,
     filters: TenantPropertyFilters = {},
@@ -143,8 +163,13 @@ export const propertyRepository = {
       params,
     );
     return row?.count ?? 0;
-  },
+  }
 
+  /**
+   * @description Search public properties
+   * @param {PropertySearchFilters} filters - Filters
+   * @returns The query result
+   */
   async searchPublicProperties(
     filters: PropertySearchFilters,
   ): Promise<
@@ -221,8 +246,14 @@ export const propertyRepository = {
       fromPrice: p.from_price !== null ? Number(p.from_price) : null,
       roomTypes: roomTypes.filter((r) => r.property_id === p.id),
     }));
-  },
+  }
 
+  /**
+   * @description Find property with room types
+   * @param {string} id - Id
+   * @param {string} [tenantId] - Tenant id
+   * @returns {Promise<(Property & { roomTypes: RoomType[] }) | null>} The query result
+   */
   async findPropertyWithRoomTypes(
     id: string,
     tenantId?: string,
@@ -241,8 +272,14 @@ export const propertyRepository = {
       [id],
     );
     return { ...property, roomTypes };
-  },
+  }
 
+  /**
+   * @description Create property
+   * @param {object} data - Data
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Property>} The query result
+   */
   async createProperty(
     data: {
       tenantId: string;
@@ -283,8 +320,14 @@ export const propertyRepository = {
       ? ((await client.query(sql, params)).rows[0] as Property)
       : await queryOne<Property>(sql, params);
     return row!;
-  },
+  }
 
+  /**
+   * @description Find property by id
+   * @param {string} id - Id
+   * @param {string} [tenantId] - Tenant id
+   * @returns {Promise<Property | null>} The query result
+   */
   async findPropertyById(
     id: string,
     tenantId?: string,
@@ -293,8 +336,15 @@ export const propertyRepository = {
       ? `SELECT * FROM properties WHERE id = $1 AND tenant_id = $2`
       : `SELECT * FROM properties WHERE id = $1`;
     return queryOne<Property>(sql, tenantId ? [id, tenantId] : [id]);
-  },
+  }
 
+  /**
+   * @description List properties
+   * @param {string} tenantId - Tenant id
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<Property[]>} The query result
+   */
   async listProperties(
     tenantId: string,
     page = 1,
@@ -306,8 +356,13 @@ export const propertyRepository = {
        ORDER BY created_at DESC LIMIT $2 OFFSET $3`,
       [tenantId, limit, offset],
     );
-  },
+  }
 
+  /**
+   * @description Count active room types
+   * @param {string} propertyId - Property id
+   * @returns {Promise<number>} The query result
+   */
   async countActiveRoomTypes(propertyId: string): Promise<number> {
     const row = await queryOne<{ count: number }>(
       `SELECT COUNT(*)::int AS count FROM room_types
@@ -315,8 +370,16 @@ export const propertyRepository = {
       [propertyId],
     );
     return row?.count ?? 0;
-  },
+  }
 
+  /**
+   * @description Update property
+   * @param {string} id - Id
+   * @param {string} tenantId - Tenant id
+   * @param {object} data - Data
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Property | null>} The query result
+   */
   async updateProperty(
     id: string,
     tenantId: string,
@@ -357,15 +420,27 @@ export const propertyRepository = {
        RETURNING *`,
           values,
         );
-  },
+  }
 
+  /**
+   * @description Delete property
+   * @param {string} id - Id
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<void>} Nothing
+   */
   async deleteProperty(id: string, tenantId: string): Promise<void> {
     await query(`DELETE FROM properties WHERE id = $1 AND tenant_id = $2`, [
       id,
       tenantId,
     ]);
-  },
+  }
 
+  /**
+   * @description Create room type
+   * @param {object} data - Data
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<RoomType>} The query result
+   */
   async createRoomType(
     data: {
       propertyId: string;
@@ -402,7 +477,14 @@ export const propertyRepository = {
       ? ((await client.query(sql, params)).rows[0] as RoomType)
       : await queryOne<RoomType>(sql, params);
     return row!;
-  },
+  }
+
+  /**
+   * @description Find room type by id
+   * @param {string} id - Id
+   * @param {string} [tenantId] - Tenant id
+   * @returns {Promise<RoomType | null>} The query result
+   */
   async findRoomTypeById(
     id: string,
     tenantId?: string,
@@ -411,11 +493,13 @@ export const propertyRepository = {
       ? `SELECT * FROM room_types WHERE id = $1 AND tenant_id = $2`
       : `SELECT * FROM room_types WHERE id = $1`;
     return queryOne<RoomType>(sql, tenantId ? [id, tenantId] : [id]);
-  },
+  }
 
-  // ORDER BY branch built from a fixed whitelist, never from raw user
-  // input, room_sort_mode is a CHECK-constrained column we control, not
-  // something a request body sets directly.
+  /**
+   * @description List room types
+   * @param {string} propertyId - Property id
+   * @returns {Promise<RoomType[]>} The query result
+   */
   async listRoomTypes(propertyId: string): Promise<RoomType[]> {
     const propertyRow = await queryOne<{ room_sort_mode: string }>(
       `SELECT room_sort_mode FROM properties WHERE id = $1`,
@@ -441,8 +525,15 @@ export const propertyRepository = {
        ORDER BY ${orderClause}`,
       [propertyId],
     );
-  },
+  }
 
+  /**
+   * @description Set room sort mode
+   * @param {string} propertyId - Property id
+   * @param {string} tenantId - Tenant id
+   * @param {string} mode - Mode
+   * @returns {Promise<void>} Nothing
+   */
   async setRoomSortMode(
     propertyId: string,
     tenantId: string,
@@ -452,8 +543,15 @@ export const propertyRepository = {
       `UPDATE properties SET room_sort_mode = $1 WHERE id = $2 AND tenant_id = $3`,
       [mode, propertyId, tenantId],
     );
-  },
+  }
 
+  /**
+   * @description Set gantt max visible rooms
+   * @param {string} propertyId - Property id
+   * @param {string} tenantId - Tenant id
+   * @param {number} max - Max
+   * @returns {Promise<void>} Nothing
+   */
   async setGanttMaxVisibleRooms(
     propertyId: string,
     tenantId: string,
@@ -463,10 +561,15 @@ export const propertyRepository = {
       `UPDATE properties SET gantt_max_visible_rooms = $1 WHERE id = $2 AND tenant_id = $3`,
       [max, propertyId, tenantId],
     );
-  },
+  }
 
-  // Batched, not one UPDATE per room type: a host reordering 10 rooms via
-  // drag-and-drop shouldn't fire 10 round trips.
+  /**
+   * @description Batched, not one UPDATE per room type: a host reordering 10 rooms via drag-and-drop shouldn't fire 10 round trips.
+   * @param {string} propertyId - Property id
+   * @param {string} tenantId - Tenant id
+   * @param {string[]} orderedIds - Ordered ids
+   * @returns {Promise<void>} Nothing
+   */
   async reorderRoomTypes(
     propertyId: string,
     tenantId: string,
@@ -478,8 +581,13 @@ export const propertyRepository = {
        WHERE rt.id = data.id AND rt.property_id = $3 AND rt.tenant_id = $4`,
       [orderedIds, orderedIds.map((_, i) => i), propertyId, tenantId],
     );
-  },
+  }
 
+  /**
+   * @description List room types with occupancy
+   * @param {string} propertyId - Property id
+   * @returns {Promise<RoomTypeWithOccupancy[]>} The query result
+   */
   async listRoomTypesWithOccupancy(
     propertyId: string,
   ): Promise<RoomTypeWithOccupancy[]> {
@@ -507,9 +615,13 @@ export const propertyRepository = {
      ORDER BY rt.name ASC`,
       [propertyId],
     );
-  },
+  }
 
-  // Atomic: one query, all status counts + month-over-month new-listing growth.
+  /**
+   * @description Atomic: one query, all status counts + month-over-month new-listing growth.
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<PropertyStats>} The query result
+   */
   async getStatsForTenant(tenantId: string): Promise<PropertyStats> {
     const row = await queryOne<{
       active_count: string;
@@ -552,15 +664,27 @@ export const propertyRepository = {
       previousMonthNewListings: previous,
       newListingsGrowthPct: Math.round(growthPct * 10) / 10,
     };
-  },
+  }
 
+  /**
+   * @description Count all for admin
+   * @returns {Promise<number>} The query result
+   */
   async countAllForAdmin(): Promise<number> {
     const row = await queryOne<{ count: string }>(
       `SELECT COUNT(*) AS count FROM properties WHERE status != 'archived'`,
     );
     return parseInt(row?.count ?? "0", 10);
-  },
+  }
 
+  /**
+   * @description Update room type
+   * @param {string} id - Id
+   * @param {string} tenantId - Tenant id
+   * @param {object} data - Data
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<RoomType | null>} The query result
+   */
   async updateRoomType(
     id: string,
     tenantId: string,
@@ -616,8 +740,15 @@ export const propertyRepository = {
       ? ((await client.query(sql, params)).rows[0] as RoomType | undefined)
       : await queryOne<RoomType>(sql, params);
     return row ?? null;
-  },
+  }
 
+  /**
+   * @description List all for admin
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @param {string} [tenantId] - Tenant id
+   * @returns The query result
+   */
   async listAllForAdmin(page = 1, limit = 20, tenantId?: string) {
     const params: unknown[] = [limit, (page - 1) * limit];
     const tenantClause = tenantId
@@ -641,8 +772,12 @@ export const propertyRepository = {
      ORDER BY p.created_at DESC LIMIT $1 OFFSET $2`,
       params,
     );
-  },
+  }
 
+  /**
+   * @description Get stats all for admin
+   * @returns The query result
+   */
   async getStatsAllForAdmin(): Promise<{
     active: number;
     draft: number;
@@ -668,8 +803,10 @@ export const propertyRepository = {
       paused: Number(row?.paused ?? 0),
       archived: Number(row?.archived ?? 0),
     };
-  },
-};
+  }
+}
+
+export const propertyRepository = new PropertyRepository();
 
 export interface PropertyStats {
   activeCount: number;

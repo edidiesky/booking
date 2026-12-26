@@ -75,7 +75,13 @@ function buildWhereClause(filter: AudienceFilter, params: unknown[]): string {
   return filter.conditions.map((c) => buildCondition(c, params)).join(" AND ");
 }
 
-export const audienceResolver = {
+export class AudienceResolver {
+  /**
+   * @description Count audience resolver
+   * @param {AudienceFilter} filter - Filter
+   * @param {string} [tenantId] - Tenant id
+   * @returns {Promise<number>} The result of count
+   */
   async count(filter: AudienceFilter, tenantId?: string): Promise<number> {
     const params: unknown[] = [];
     let where = buildWhereClause(filter, params);
@@ -88,8 +94,15 @@ export const audienceResolver = {
       params,
     );
     return parseInt(row[0]?.count ?? "0", 10);
-  },
+  }
 
+  /**
+   * @description Resolve audience resolver
+   * @param {AudienceFilter} filter - Filter
+   * @param {string} [tenantId] - Tenant id
+   * @param {number} [limit] - Limit
+   * @returns {Promise<ResolvedUser[]>} The result of resolve
+   */
   async resolve(filter: AudienceFilter, tenantId?: string, limit?: number): Promise<ResolvedUser[]> {
     const params: unknown[] = [];
     let where = buildWhereClause(filter, params);
@@ -103,13 +116,22 @@ export const audienceResolver = {
       sql += ` LIMIT $${params.length}`;
     }
     return query<ResolvedUser>(sql, params);
-  },
+  }
 
+  /**
+   * @description Preview audience resolver
+   * @param {AudienceFilter} filter - Filter
+   * @param {string} [tenantId] - Tenant id
+   * @param {unknown} [sampleSize] - Sample size
+   * @returns {Promise<{ count: number; sample: ResolvedUser[] }>} The result of preview
+   */
   async preview(filter: AudienceFilter, tenantId?: string, sampleSize = 5): Promise<{ count: number; sample: ResolvedUser[] }> {
     const [count, sample] = await Promise.all([
       audienceResolver.count(filter, tenantId),
       audienceResolver.resolve(filter, tenantId, sampleSize),
     ]);
     return { count, sample };
-  },
-};
+  }
+}
+
+export const audienceResolver = new AudienceResolver();

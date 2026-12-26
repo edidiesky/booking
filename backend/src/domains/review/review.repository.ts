@@ -14,7 +14,12 @@ export interface ReviewWithGuest extends Review {
   guest_first_name: string; guest_last_name: string; guest_profile_image: string | null;
 }
 
-export const reviewRepository = {
+export class ReviewRepository {
+  /**
+   * @description Create review
+   * @param {object} data - Data
+   * @returns {Promise<Review>} The query result
+   */
   async create(data: {
     roomTypeId: string; propertyId: string; tenantId: string; guestUserId: string;
     bookingId: string; rating: number; title: string; comment: string; images?: string[];
@@ -32,16 +37,28 @@ export const reviewRepository = {
       trackError("review_create_failed", "review_repository", "medium");
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Exists by booking
+   * @param {string} bookingId - Booking id
+   * @param {string} roomTypeId - Room type id
+   * @returns {Promise<boolean>} The query result
+   */
   async existsByBooking(bookingId: string, roomTypeId: string): Promise<boolean> {
     const row = await queryOne<{ count: string }>(
       `SELECT COUNT(*) AS count FROM reviews WHERE booking_id = $1 AND room_type_id = $2`,
       [bookingId, roomTypeId],
     );
     return parseInt(row?.count ?? "0", 10) > 0;
-  },
+  }
 
+  /**
+   * @description Find by room type
+   * @param {string} roomTypeId - Room type id
+   * @param {object} filters - Filters
+   * @returns {Promise<ReviewWithGuest[]>} The query result
+   */
   async findByRoomType(roomTypeId: string, filters: { rating?: number; verified?: boolean; page: number; limit: number }): Promise<ReviewWithGuest[]> {
     const conditions = [`r.room_type_id = $1`, `r.status = 'approved'`];
     const params: unknown[] = [roomTypeId];
@@ -58,8 +75,14 @@ export const reviewRepository = {
        ORDER BY r.created_at DESC LIMIT $${idx++} OFFSET $${idx}`,
       params,
     );
-  },
+  }
 
+  /**
+   * @description Count by room type
+   * @param {string} roomTypeId - Room type id
+   * @param {{ rating?: number; verified?: boolean }} [filters] - Filters
+   * @returns {Promise<number>} The query result
+   */
   async countByRoomType(roomTypeId: string, filters: { rating?: number; verified?: boolean } = {}): Promise<number> {
     const conditions = [`room_type_id = $1`, `status = 'approved'`];
     const params: unknown[] = [roomTypeId];
@@ -68,8 +91,15 @@ export const reviewRepository = {
     if (filters.verified !== undefined) { conditions.push(`is_verified_purchase = $${idx++}`); params.push(filters.verified); }
     const row = await queryOne<{ count: string }>(`SELECT COUNT(*) AS count FROM reviews WHERE ${conditions.join(" AND ")}`, params);
     return parseInt(row?.count ?? "0", 10);
-  },
+  }
 
+  /**
+   * @description Find by tenant
+   * @param {string} tenantId - Tenant id
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<ReviewWithGuest[]>} The query result
+   */
   async findByTenant(tenantId: string, page = 1, limit = 20): Promise<ReviewWithGuest[]> {
     return query<ReviewWithGuest>(
       `SELECT r.*, u.first_name AS guest_first_name, u.last_name AS guest_last_name, u.profile_image AS guest_profile_image
@@ -78,24 +108,47 @@ export const reviewRepository = {
        ORDER BY r.created_at DESC LIMIT $2 OFFSET $3`,
       [tenantId, limit, (page - 1) * limit],
     );
-  },
+  }
 
+  /**
+   * @description Find by id
+   * @param {string} id - Id
+   * @returns {Promise<Review | null>} The query result
+   */
   async findById(id: string): Promise<Review | null> {
     return queryOne<Review>(`SELECT * FROM reviews WHERE id = $1`, [id]);
-  },
+  }
 
+  /**
+   * @description Add response
+   * @param {string} id - Id
+   * @param {string} text - Text
+   * @param {string} respondedBy - Responded by
+   * @returns {Promise<Review | null>} The query result
+   */
   async addResponse(id: string, text: string, respondedBy: string): Promise<Review | null> {
     return queryOne<Review>(
       `UPDATE reviews SET response_text = $1, response_by = $2, response_at = now(), updated_at = now() WHERE id = $3 RETURNING *`,
       [text, respondedBy, id],
     );
-  },
+  }
 
+  /**
+   * @description Mark helpful
+   * @param {string} id - Id
+   * @param {boolean} helpful - Helpful
+   * @returns {Promise<Review | null>} The query result
+   */
   async markHelpful(id: string, helpful: boolean): Promise<Review | null> {
     const field = helpful ? "helpful_count" : "unhelpful_count";
     return queryOne<Review>(`UPDATE reviews SET ${field} = ${field} + 1, updated_at = now() WHERE id = $1 RETURNING *`, [id]);
-  },
+  }
 
+  /**
+   * @description Get stats
+   * @param {string} roomTypeId - Room type id
+   * @returns The query result
+   */
   async getStats(roomTypeId: string): Promise<{
     averageRating: number; totalReviews: number; verifiedCount: number;
     ratingDistribution: Record<1 | 2 | 3 | 4 | 5, number>;
@@ -120,10 +173,13 @@ export const reviewRepository = {
       averageRating: total > 0 ? Number((weighted / total).toFixed(2)) : 0,
       totalReviews: total, verifiedCount: verified, ratingDistribution: distribution,
     };
-  },
+  }
 
-  // Atomic: one query, approval breakdown + avg rating + month-over-month
-  // new-review growth, tenant-wide (all properties/room types).
+  /**
+   * @description Atomic: one query, approval breakdown + avg rating + month-over-month new-review growth, tenant-wide (all properties/room types).
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<ReviewStats>} The query result
+   */
   async getStatsForTenant(tenantId: string): Promise<ReviewStats> {
     const row = await queryOne<{
       approved_count: string;
@@ -158,8 +214,10 @@ export const reviewRepository = {
       previousMonthCount: previous,
       reviewGrowthPct: Math.round(growthPct * 10) / 10,
     };
-  },
-};
+  }
+}
+
+export const reviewRepository = new ReviewRepository();
 
 export interface ReviewStats {
   approvedCount: number;

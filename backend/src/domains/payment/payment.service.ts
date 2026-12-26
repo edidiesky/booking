@@ -31,22 +31,8 @@ import {
   isWorkflowDelegationEnabled,
   paymentOrchestrationClient,
 } from "../../utils/internalServices.client";
-
-export interface InitializePaymentInput {
-  bookingId: string;
-  guestUserId: string;
-  email: string;
-  gateway: PaymentGateway;
-  callbackUrl: string;
-  phone?: string;
-}
-
-export interface InitializePaymentResult {
-  paymentId: string;
-  transactionId: string;
-  redirectUrl: string;
-  amountNgn: number;
-}
+import type { InitializePaymentInput, InitializePaymentResult } from "./payment.dto";
+export type { InitializePaymentInput, InitializePaymentResult };
 
 async function runPaymentInitLogic(
   booking: Booking,
@@ -294,7 +280,12 @@ function toDateOnly(v: string | Date): string {
   return (v instanceof Date ? v.toISOString() : String(v)).slice(0, 10);
 }
 
-export const paymentServiceImpl = {
+export class PaymentServiceImpl {
+  /**
+   * @description Initialize payment
+   * @param {InitializePaymentInput} input - Input
+   * @returns {Promise<InitializePaymentResult>} The result of initialize payment
+   */
   async initializePayment(
     input: InitializePaymentInput,
   ): Promise<InitializePaymentResult> {
@@ -420,8 +411,14 @@ export const paymentServiceImpl = {
       );
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Process webhook success
+   * @param {object} data - Data
+   * @param {import("pg").PoolClient} client - Client
+   * @returns {Promise<void>} Nothing
+   */
   async processWebhookSuccess(
     data: {
       transactionId: string;
@@ -615,8 +612,14 @@ export const paymentServiceImpl = {
       transactionId: data.transactionId,
       bookingId: payment.booking_id,
     });
-  },
+  }
 
+  /**
+   * @description Process webhook failure
+   * @param {object} data - Data
+   * @param {import("pg").PoolClient} client - Client
+   * @returns {Promise<void>} Nothing
+   */
   async processWebhookFailure(
     data: {
       transactionId: string;
@@ -717,8 +720,14 @@ export const paymentServiceImpl = {
       event: "webhook_payment_failure_committed",
       transactionId: data.transactionId,
     });
-  },
+  }
 
+  /**
+   * @description Verify payment
+   * @param {string} transactionId - Transaction id
+   * @param {PaymentGateway} gateway - Gateway
+   * @returns {Promise<{ verified: boolean; status: string }>} The result of verify payment
+   */
   async verifyPayment(
     transactionId: string,
     gateway: PaymentGateway,
@@ -741,9 +750,64 @@ export const paymentServiceImpl = {
         "Unable to verify payment at this time.",
       );
     }
-  },
-};
+  }
 
+  /**
+   * @description List by tenant
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  listByTenant(...args: Parameters<typeof paymentRepository.listByTenant>) {
+    return paymentRepository.listByTenant(...args);
+  }
+
+  /**
+   * @description Count by tenant
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  countByTenant(...args: Parameters<typeof paymentRepository.countByTenant>) {
+    return paymentRepository.countByTenant(...args);
+  }
+
+  /**
+   * @description Find by id user
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  findByIdUser(...args: Parameters<typeof userRepository.findById>) {
+    return userRepository.findById(...args);
+  }
+
+  /**
+   * @description Find by booking id
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  findByBookingId(...args: Parameters<typeof paymentRepository.findByBookingId>) {
+    return paymentRepository.findByBookingId(...args);
+  }
+
+  /**
+   * @description Get stats for tenant
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  getStatsForTenant(...args: Parameters<typeof paymentRepository.getStatsForTenant>) {
+    return paymentRepository.getStatsForTenant(...args);
+  }
+
+  /**
+   * @description Record audit entry
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  logAudit(...args: Parameters<typeof auditRepository.log>) {
+    return auditRepository.log(...args);
+  }
+}
+
+export const paymentServiceImpl = new PaymentServiceImpl();
 
 export const paymentService = instrumentService(
   paymentServiceImpl,

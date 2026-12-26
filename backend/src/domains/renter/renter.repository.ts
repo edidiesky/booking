@@ -4,6 +4,7 @@ import { trackError } from "@booking/shared";
 export interface Renter {
   id: string;
   owner_id: string;
+  guest_user_id: string | null;
   full_name: string;
   email: string | null;
   phone: string | null;
@@ -13,7 +14,12 @@ export interface Renter {
   updated_at: Date;
 }
 
-export const renterRepository = {
+export class RenterRepository {
+  /**
+   * @description Create renter
+   * @param {object} data - Data
+   * @returns {Promise<Renter>} The query result
+   */
   async create(data: {
     ownerId: string;
     fullName: string;
@@ -40,7 +46,7 @@ export const renterRepository = {
       trackError("renter_create_failed", "renter_repository", "medium");
       throw err;
     }
-  },
+  }
 
   /**
    * @description Find a renter that belongs to the given owner tenant
@@ -53,8 +59,13 @@ export const renterRepository = {
       `SELECT * FROM renters WHERE id = $1 AND owner_id = $2`,
       [id, ownerId],
     );
-  },
+  }
 
+  /**
+   * @description List by owner
+   * @param {string} ownerId - Owner id
+   * @returns {Promise<Renter[]>} The query result
+   */
   async listByOwner(ownerId: string): Promise<Renter[]> {
     try {
       return await query<Renter>(
@@ -65,8 +76,13 @@ export const renterRepository = {
       trackError("renter_list_failed", "renter_repository", "low");
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Upsert from booking
+   * @param {object} data - Data
+   * @returns {Promise<void>} Nothing
+   */
   async upsertFromBooking(data: {
     ownerId: string;
     guestUserId: string;
@@ -86,6 +102,8 @@ export const renterRepository = {
         data.phone ?? null,
       ],
     );
-  },
-};
+  }
+}
+
+export const renterRepository = new RenterRepository();
 

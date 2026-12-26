@@ -4,12 +4,7 @@ import {
   requireTenantMember,
 } from "../../middleware/auth.middleware";
 import { requirePermission } from "../../middleware/require-permission.middleware";
-import {
-  ExportTenantEscrowHandler,
-  GetEscrowByBookingHandler,
-  GetTenantEscrowHandler,
-  GetTenantEscrowStatsHandler,
-} from "./escrow.controller";
+import { escrowController } from "./escrow.controller";
 import { validate } from "../../middleware/validate.middleware";
 import { tenantEscrowQuerySchema } from "./escrow.validator";
 
@@ -21,27 +16,27 @@ router.get(
   requireTenantMember,
   requirePermission("escrow", "read"),
   validate(tenantEscrowQuerySchema, "query"),
-  GetTenantEscrowHandler,
+  escrowController.getTenantEscrow,
 );
 router.get(
   "/stats",
   authenticate,
   requireTenantMember,
   requirePermission("escrow", "read"),
-  GetTenantEscrowStatsHandler,
+  escrowController.getTenantEscrowStats,
 );
 router.get(
   "/export",
   authenticate,
   requireTenantMember,
   requirePermission("report", "export"),
-  ExportTenantEscrowHandler,
+  escrowController.exportTenantEscrow,
 );
 router.get(
   "/booking/:bookingId",
   authenticate,
   requireTenantMember,
   requirePermission("escrow", "read"),
-  GetEscrowByBookingHandler,
+  escrowController.getEscrowByBooking,
 );
 export default router;

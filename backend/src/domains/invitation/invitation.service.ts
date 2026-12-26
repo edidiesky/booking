@@ -16,6 +16,7 @@ import { publishNotifyInvitation } from "../../messaging/publisher";
 import { auditEventRepository } from "../audit/auditEvent.repository";
 import { userRoleRepository } from "../user-role/user-role.repository";
 import { UserType } from "../../types";
+import type { InviteState } from "./invitation.dto";
 
 const INVITE_TTL_SEC = 24 * 60 * 60; // 24h
 const MAX_ATTEMPTS = 5;
@@ -28,19 +29,18 @@ function generateCode(): string {
   return crypto.randomInt(0, 1_000_000).toString().padStart(6, "0");
 }
 
-interface InviteState {
-  codeHash: string;
-  tenantId: string;
-  roleId: string;
-  invitedBy: string;
-  attempts: number;
-}
-
 function ctx() {
   return requestContext.get() ?? {};
 }
 
-export const invitationService = {
+export class InvitationService {
+  /**
+   * @description Create invitation
+   * @param {string} tenantId - Tenant id
+   * @param {string} invitedBy - Invited by
+   * @param {unknown} body - Body
+   * @returns The result of create
+   */
   async create(tenantId: string, invitedBy: string, body: unknown) {
     const { email, roleId } = body as { email?: string; roleId?: string };
     if (!email?.trim()) throw AppError.badRequest("Email is required.");
@@ -164,8 +164,13 @@ export const invitationService = {
     });
 
     return { message: "Invitation sent.", expiresInSeconds: INVITE_TTL_SEC };
-  },
+  }
 
+  /**
+   * @description Accept invitation
+   * @param {unknown} body - Body
+   * @returns {Promise<AuthTokens>} The result of accept
+   */
   async accept(body: unknown): Promise<AuthTokens> {
     const { email, code, firstName, lastName, phone, password } = body as {
       email?: string;
@@ -300,12 +305,24 @@ export const invitationService = {
       `${firstName} ${lastName}`.trim(),
       state.tenantId,
     );
-  },
+  }
 
+  /**
+   * @description List invitations
+   * @param {string} tenantId - Tenant id
+   * @returns The result of list
+   */
   async list(tenantId: string) {
     return invitationRepository.listByTenant(tenantId);
-  },
+  }
 
+  /**
+   * @description Revoke invitation
+   * @param {string} tenantId - Tenant id
+   * @param {string} email - Email
+   * @param {string} revokedBy - Revoked by
+   * @returns {Promise<void>} Nothing
+   */
   async revoke(
     tenantId: string,
     email: string,
@@ -328,5 +345,7 @@ export const invitationService = {
       tenantId,
       userId: revokedBy,
     });
-  },
-};
+  }
+}
+
+export const invitationService = new InvitationService();

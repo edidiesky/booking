@@ -215,7 +215,12 @@ function buildQuery(
   };
 }
 
-export const propertySearchRepository = {
+export class PropertySearchRepository {
+  /**
+   * @description Search property search
+   * @param {PropertySearchQuery} params - Params
+   * @returns {Promise<{ hits: ESPropertyDoc[]; total: number }>} The query result
+   */
   async search(
     params: PropertySearchQuery,
   ): Promise<{ hits: ESPropertyDoc[]; total: number }> {
@@ -233,8 +238,16 @@ export const propertySearchRepository = {
     if (!hasQuery || result.hits.length > 0) return result;
 
     return this.run(params, offset, limit, "trigram");
-  },
+  }
 
+  /**
+   * @description Run property search
+   * @param {PropertySearchQuery} params - Params
+   * @param {number} offset - Offset
+   * @param {number} limit - Limit
+   * @param {"tsquery" | "trigram" | "none"} textMode - Text mode
+   * @returns {Promise<{ hits: ESPropertyDoc[]; total: number }>} The query result
+   */
   async run(
     params: PropertySearchQuery,
     offset: number,
@@ -253,5 +266,7 @@ export const propertySearchRepository = {
       values.slice(0, values.length - 2),
     );
     return { hits: rows.map(toDoc), total: countRows[0]?.total ?? 0 };
-  },
-};
+  }
+}
+
+export const propertySearchRepository = new PropertySearchRepository();

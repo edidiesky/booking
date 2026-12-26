@@ -2,12 +2,8 @@ import { Response }  from "express";
 import redisClient   from "../../config/redis";
 import logger        from "../../utils/logger";
 import { requestContext } from "../../context/requestContext";
-
-export interface SSEEvent {
-  type:    string;
-  payload: unknown;
-}
-
+import type { SSEEvent } from "./sse.dto";
+export type { SSEEvent };
 
 const HEARTBEAT_INTERVAL_MS = 25_000;
 
@@ -40,6 +36,13 @@ class SSEManager {
     });
   }
 
+  /**
+   * @description Add connection
+   * @param {string} userId - User id
+   * @param {Response} res - Res
+   * @param {string} [tenantId] - Tenant id
+   * @returns {void} Nothing
+   */
   addConnection(userId: string, res: Response, tenantId?: string): void {
     if (!this.connections.has(userId)) this.connections.set(userId, new Set());
     this.connections.get(userId)!.add(res);
@@ -57,6 +60,13 @@ class SSEManager {
     });
   }
 
+  /**
+   * @description Remove connection
+   * @param {string} userId - User id
+   * @param {Response} res - Res
+   * @param {string} [tenantId] - Tenant id
+   * @returns {void} Nothing
+   */
   removeConnection(userId: string, res: Response, tenantId?: string): void {
     const userConns = this.connections.get(userId);
     if (userConns) {
@@ -69,6 +79,12 @@ class SSEManager {
     logger.info("sse_connection_removed", { event: "sse_connection_removed", userId });
   }
 
+  /**
+   * @description Send to local connections
+   * @param {string} userId - User id
+   * @param {SSEEvent} event - Event
+   * @returns {void} Nothing
+   */
   private sendToLocalConnections(userId: string, event: SSEEvent): void {
     const userConns = this.connections.get(userId);
     if (!userConns || userConns.size === 0) return;
@@ -78,12 +94,24 @@ class SSEManager {
     }
   }
 
+  /**
+   * @description Send to tenant connections
+   * @param {string} tenantId - Tenant id
+   * @param {SSEEvent} event - Event
+   * @returns {void} Nothing
+   */
   private sendToTenantConnections(tenantId: string, event: SSEEvent): void {
     const userIds = this.tenantConnections.get(tenantId);
     if (!userIds) return;
     for (const userId of userIds) this.sendToLocalConnections(userId, event);
   }
 
+  /**
+   * @description Push to user
+   * @param {string} userId - User id
+   * @param {SSEEvent} event - Event
+   * @returns {Promise<void>} Nothing
+   */
   async pushToUser(userId: string, event: SSEEvent): Promise<void> {
     try {
       await redisClient.publish("sse:events", JSON.stringify({ userId, event }));
@@ -97,6 +125,12 @@ class SSEManager {
     }
   }
 
+  /**
+   * @description Push to tenant
+   * @param {string} tenantId - Tenant id
+   * @param {SSEEvent} event - Event
+   * @returns {Promise<void>} Nothing
+   */
   async pushToTenant(tenantId: string, event: SSEEvent): Promise<void> {
     try {
       await redisClient.publish("sse:tenant_events", JSON.stringify({ tenantId, event }));
@@ -110,6 +144,10 @@ class SSEManager {
     }
   }
 
+  /**
+   * @description Get connection count
+   * @returns {number} The result of get connection count
+   */
   getConnectionCount(): number {
     let total = 0;
     for (const conns of this.connections.values()) total += conns.size;
@@ -119,9 +157,12 @@ class SSEManager {
 
 export const sseManager = new SSEManager();
 
-export const sseService = {
-  pushToUser:   sseManager.pushToUser.bind(sseManager),
-  pushToTenant: sseManager.pushToTenant.bind(sseManager),
-};
+export class SseService {
+  pushToUser = sseManager.pushToUser.bind(sseManager);
+
+  pushToTenant = sseManager.pushToTenant.bind(sseManager);
+}
+
+export const sseService = new SseService();
 
 export { HEARTBEAT_INTERVAL_MS };

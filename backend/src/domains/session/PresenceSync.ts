@@ -15,6 +15,10 @@ export class PresenceSync {
     private readonly engine: PresenceEngine,
   ) {}
 
+  /**
+   * @description Subscribe presence
+   * @returns {Promise<void>} Nothing
+   */
   async subscribe(): Promise<void> {
     // DB 0 expired events: __keyevent@0__:expired
     const channel = "__keyevent@0__:expired";

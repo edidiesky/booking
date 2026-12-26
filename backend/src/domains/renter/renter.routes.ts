@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { authenticate, requireTenantMember } from "../../middleware/auth.middleware";
 import { validate } from "../../middleware/validate.middleware";
-import { CreateRenterHandler, ListRentersHandler, GetRenterDetailHandler, ExportTenantRentersHandler } from "./renter.controller";
+import { renterController } from "./renter.controller";
 import { createRenterSchema } from "./renter.validator";
 import { requirePermission } from "../../middleware/require-permission.middleware";
 
@@ -12,28 +12,28 @@ router.post(
   requireTenantMember,
   requirePermission("user", "update"),
   validate(createRenterSchema),
-  CreateRenterHandler,
+  renterController.createRenter,
 );
 router.get(
   "/",
   authenticate,
   requireTenantMember,
   requirePermission("user", "read"),
-  ListRentersHandler,
+  renterController.listRenters,
 );
 router.get(
   "/export",
   authenticate,
   requireTenantMember,
   requirePermission("report", "export"),
-  ExportTenantRentersHandler,
+  renterController.exportTenantRenters,
 );
 router.get(
   "/:id",
   authenticate,
   requireTenantMember,
   requirePermission("user", "read"),
-  GetRenterDetailHandler,
+  renterController.getRenterDetail,
 );
 
 export default router;

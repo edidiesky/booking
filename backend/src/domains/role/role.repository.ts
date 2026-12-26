@@ -17,7 +17,12 @@ export interface Role {
 
 function ctx() { return requestContext.get() ?? {}; }
 
-export const roleRepository = {
+export class RoleRepository {
+  /**
+   * @description Seed role
+   * @param {SeedRole[]} roles - Roles
+   * @returns {Promise<void>} Nothing
+   */
   async seed(roles: SeedRole[]): Promise<void> {
     for (const r of roles) {
       await query(
@@ -31,32 +36,52 @@ export const roleRepository = {
       );
     }
     logger.info("roles_seeded", { event: "roles_seeded", count: roles.length });
-  },
+  }
 
+  /**
+   * @description Find by slug
+   * @param {string} slug - Slug
+   * @returns {Promise<Role | null>} The query result
+   */
   async findBySlug(slug: string): Promise<Role | null> {
     return queryOne<Role>(`SELECT * FROM roles WHERE slug = $1`, [slug]);
-  },
+  }
 
+  /**
+   * @description Find by id
+   * @param {string} id - Id
+   * @returns {Promise<Role | null>} The query result
+   */
   async findById(id: string): Promise<Role | null> {
     return queryOne<Role>(`SELECT * FROM roles WHERE id = $1`, [id]);
-  },
+  }
 
-  // System roles (tenant_id IS NULL) are visible to everyone. Custom roles
-  // are scoped to the tenant that created them, never leaked cross-tenant.
+  /**
+   * @description System roles (tenant_id IS NULL) are visible to everyone. Custom roles are scoped to the tenant that created them, never leaked cross-tenant.
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<Role[]>} The query result
+   */
   async findAllForTenant(tenantId: string): Promise<Role[]> {
     return query<Role>(
       `SELECT * FROM roles WHERE tenant_id IS NULL OR tenant_id = $1
        ORDER BY is_system DESC, name ASC`,
       [tenantId],
     );
-  },
+  }
 
-  // Platform-wide system roles only, used where there's no tenant context
-  // (e.g. the public role list endpoint).
+  /**
+   * @description Platform-wide system roles only, used where there's no tenant context (e.g. the public role list endpoint).
+   * @returns {Promise<Role[]>} The query result
+   */
   async findAllSystem(): Promise<Role[]> {
     return query<Role>(`SELECT * FROM roles WHERE tenant_id IS NULL ORDER BY name ASC`);
-  },
+  }
 
+  /**
+   * @description Create role
+   * @param {object} data - Data
+   * @returns {Promise<Role>} The query result
+   */
   async create(data: {
     name: string; slug: string; description: string;
     is_system?: boolean; tenant_id: string | null;
@@ -73,5 +98,7 @@ export const roleRepository = {
       trackError("role_create_failed", "role_repository", "medium");
       throw err;
     }
-  },
-};
+  }
+}
+
+export const roleRepository = new RoleRepository();

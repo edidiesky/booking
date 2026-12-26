@@ -1,17 +1,9 @@
 import { AppError } from "../../utils/AppError";
 import { auditRepository } from "../audit/audit.repository";
 import { profileRepository, type Profile } from "./profile.repository";
-
-export type UpdateProfileInput = {
-  displayName?: string;
-  bio?: string;
-  avatarUrl?: string;
-  jobTitle?: string;
-  phone?: string;
-  taxId?: string;
-  address?: Record<string, string>;
-  preferences?: Record<string, unknown>;
-};
+import { userRepository } from "../auth/auth.repository";
+import type { UpdateProfileInput } from "./profile.dto";
+export type { UpdateProfileInput };
 
 function toPublic(profile: Profile) {
   return {
@@ -30,15 +22,26 @@ function toPublic(profile: Profile) {
   };
 }
 
-export const profileService = {
+export class ProfileService {
+  /**
+   * @description Get my profile
+   * @param {string} userId - User id
+   * @returns The result of get my profile
+   */
   async getMyProfile(userId: string) {
     let profile = await profileRepository.findByUserId(userId);
     if (!profile) {
       profile = await profileRepository.create({ userId });
     }
     return toPublic(profile);
-  },
+  }
 
+  /**
+   * @description Update my profile
+   * @param {string} userId - User id
+   * @param {UpdateProfileInput} body - Body
+   * @returns The result of update my profile
+   */
   async updateMyProfile(userId: string, body: UpdateProfileInput) {
     const updated = await profileRepository.update(userId, {
       display_name: body.displayName,
@@ -62,5 +65,25 @@ export const profileService = {
     });
 
     return toPublic(updated);
-  },
-};
+  }
+
+  /**
+   * @description Find by id user
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  findByIdUser(...args: Parameters<typeof userRepository.findById>) {
+    return userRepository.findById(...args);
+  }
+
+  /**
+   * @description Find by user id profile record
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  findByUserIdProfileRecord(...args: Parameters<typeof profileRepository.findByUserId>) {
+    return profileRepository.findByUserId(...args);
+  }
+}
+
+export const profileService = new ProfileService();

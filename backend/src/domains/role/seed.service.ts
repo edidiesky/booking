@@ -10,6 +10,10 @@ import logger  from "../../utils/logger";
 import redisClient from "../../config/redis";
 
 class SeedService {
+  /**
+   * @description Seed all
+   * @returns {Promise<void>} Nothing
+   */
   async seedAll(): Promise<void> {
     logger.info("seed_started", { event: "seed_started" });
 

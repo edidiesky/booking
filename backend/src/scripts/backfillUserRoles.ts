@@ -88,3 +88,4 @@ run().catch((err) => {
   logger.error("backfill_failed", { event: "backfill_failed", error: (err as Error).message });
   process.exit(1);
 });
+

@@ -2,12 +2,7 @@
 import { Router } from "express";
 import { authenticate, requireTenantMember } from "../../middleware/auth.middleware";
 import { requirePermission } from "../../middleware/require-permission.middleware";
-import {
-  CreateInvitationHandler,
-  ListInvitationsHandler,
-  AcceptInvitationHandler,
-  RevokeInvitationHandler,
-} from "./invitation.controller";
+import { invitationController } from "./invitation.controller";
 
 const router = Router();
 
@@ -16,23 +11,23 @@ router.post(
   authenticate,
   requireTenantMember,
   requirePermission("role", "assign"),
-  CreateInvitationHandler,
+  invitationController.createInvitation,
 );
 router.get(
   "/",
   authenticate,
   requireTenantMember,
   requirePermission("role", "read"),
-  ListInvitationsHandler,
+  invitationController.listInvitations,
 );
 router.delete(
   "/:email",
   authenticate,
   requireTenantMember,
   requirePermission("role", "revoke"),
-  RevokeInvitationHandler,
+  invitationController.revokeInvitation,
 );
 
-router.post("/accept", AcceptInvitationHandler);
+router.post("/accept", invitationController.acceptInvitation);
 
 export default router;

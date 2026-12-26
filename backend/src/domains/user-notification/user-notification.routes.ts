@@ -1,15 +1,11 @@
 import { Router } from "express";
 import { authenticate } from "../../middleware/auth.middleware";
-import {
-  ListUserNotificationsHandler,
-  MarkUserNotificationReadHandler,
-  MarkAllUserNotificationsReadHandler,
-} from "./user-notification.controller";
+import { userNotificationController } from "./user-notification.controller";
 
 const router = Router();
 
-router.get("/",             authenticate, ListUserNotificationsHandler);
-router.patch("/:id/read",   authenticate, MarkUserNotificationReadHandler);
-router.patch("/read-all",   authenticate, MarkAllUserNotificationsReadHandler);
+router.get("/",             authenticate, userNotificationController.listUserNotifications);
+router.patch("/:id/read",   authenticate, userNotificationController.markUserNotificationRead);
+router.patch("/read-all",   authenticate, userNotificationController.markAllUserNotificationsRead);
 
 export default router;

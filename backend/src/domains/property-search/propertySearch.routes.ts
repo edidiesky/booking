@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { SearchPropertiesHandler } from "./propertysearch.controller";
+import { propertySearchController } from "./propertysearch.controller";
 
 const router = Router();
 
-router.get("/", SearchPropertiesHandler);
+router.get("/", propertySearchController.searchProperties);
 
 export default router;

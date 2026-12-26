@@ -25,7 +25,12 @@ export interface Session {
 
 const MAX_SESSIONS_PER_USER = 10;
 
-export const sessionRepository = {
+export class SessionRepository {
+  /**
+   * @description Create session
+   * @param {object} data - Data
+   * @returns {Promise<Session>} The query result
+   */
   async create(data: {
     userId: string;
     deviceLabel: string;
@@ -53,8 +58,13 @@ export const sessionRepository = {
     );
     await this.enforceSessionCap(data.userId);
     return session!;
-  },
+  }
 
+  /**
+   * @description Enforce session cap
+   * @param {string} userId - User id
+   * @returns {Promise<void>} Nothing
+   */
   async enforceSessionCap(userId: string): Promise<void> {
     await query(
       `UPDATE sessions
@@ -67,28 +77,49 @@ export const sessionRepository = {
        )`,
       [userId, MAX_SESSIONS_PER_USER],
     );
-  },
+  }
 
+  /**
+   * @description List active
+   * @param {string} userId - User id
+   * @returns {Promise<Session[]>} The query result
+   */
   async listActive(userId: string): Promise<Session[]> {
     return query<Session>(
       `SELECT * FROM sessions WHERE user_id = $1 AND revoked_at IS NULL ORDER BY last_active_at DESC`,
       [userId],
     );
-  },
+  }
 
+  /**
+   * @description Find by id
+   * @param {string} sessionId - Session id
+   * @returns {Promise<Session | null>} The query result
+   */
   async findById(sessionId: string): Promise<Session | null> {
     return queryOne<Session>(`SELECT * FROM sessions WHERE id = $1`, [
       sessionId,
     ]);
-  },
+  }
 
+  /**
+   * @description Touch last active
+   * @param {string} sessionId - Session id
+   * @returns {Promise<void>} Nothing
+   */
   async touchLastActive(sessionId: string): Promise<void> {
     await query(
       `UPDATE sessions SET last_active_at = now() WHERE id = $1 AND revoked_at IS NULL`,
       [sessionId],
     );
-  },
+  }
 
+  /**
+   * @description Revoke session
+   * @param {string} sessionId - Session id
+   * @param {RevokedReason} reason - Reason
+   * @returns {Promise<boolean>} The query result
+   */
   async revoke(sessionId: string, reason: RevokedReason): Promise<boolean> {
     const result = await queryOne<{ id: string }>(
       `UPDATE sessions SET revoked_at = now(), revoked_reason = $1
@@ -97,8 +128,15 @@ export const sessionRepository = {
       [reason, sessionId],
     );
     return !!result;
-  },
+  }
 
+  /**
+   * @description Revoke all for user
+   * @param {string} userId - User id
+   * @param {RevokedReason} reason - Reason
+   * @param {string} [exceptSessionId] - Except session id
+   * @returns {Promise<number>} The query result
+   */
   async revokeAllForUser(
     userId: string,
     reason: RevokedReason,
@@ -117,16 +155,28 @@ export const sessionRepository = {
       params,
     );
     return result.length;
-  },
+  }
 
+  /**
+   * @description Admin revoke
+   * @param {string} sessionId - Session id
+   * @returns {Promise<boolean>} The query result
+   */
   async adminRevoke(sessionId: string): Promise<boolean> {
     return this.revoke(sessionId, "admin_revoke");
-  },
+  }
 
+  /**
+   * @description List for user admin
+   * @param {string} userId - User id
+   * @returns {Promise<Session[]>} The query result
+   */
   async listForUserAdmin(userId: string): Promise<Session[]> {
     return query<Session>(
       `SELECT * FROM sessions WHERE user_id = $1 ORDER BY created_at DESC LIMIT 50`,
       [userId],
     );
-  },
-};
+  }
+}
+
+export const sessionRepository = new SessionRepository();

@@ -25,7 +25,14 @@ export interface LedgerEntryInput {
   creditNgn?: number;
 }
 
-export const ledgerRepository = {
+export class LedgerRepository {
+  /**
+   * @description Get or create account
+   * @param {string | null} tenantId - Tenant id
+   * @param {AccountType} accountType - Account type
+   * @param {PoolClient} client - Client
+   * @returns {Promise<string>} The query result
+   */
   async getOrCreateAccount(
     tenantId: string | null,
     accountType: AccountType,
@@ -44,11 +51,14 @@ export const ledgerRepository = {
       [tenantId, accountType],
     );
     return created.rows[0]!.id;
-  },
+  }
 
   /**
-   * Serializes refunds/chargebacks for this booking+account.
-   * Balance = credits - debits (liability-style for escrow_held / host_payable).
+   * @description Serializes refunds/chargebacks for this booking+account. Balance = credits - debits (liability-style for escrow_held / host_payable).
+   * @param {string} bookingId - Booking id
+   * @param {AccountType} accountType - Account type
+   * @param {PoolClient} client - Client
+   * @returns {Promise<number>} The query result
    */
   async getLockedBookingBalance(
     bookingId: string,
@@ -74,8 +84,16 @@ export const ledgerRepository = {
       [bookingId, accountType],
     );
     return Number(result.rows[0]?.balance ?? 0);
-  },
+  }
 
+  /**
+   * @description Record transaction
+   * @param {PoolClient} client - Client
+   * @param {LedgerTransactionType} transactionType - Transaction type
+   * @param {LedgerEntryInput[]} entries - Entries
+   * @param {object} context - Context
+   * @returns {Promise<string>} The query result
+   */
   async recordTransaction(
     client: PoolClient,
     transactionType: LedgerTransactionType,
@@ -117,5 +135,7 @@ export const ledgerRepository = {
     }
 
     return transactionId;
-  },
-};
+  }
+}
+
+export const ledgerRepository = new LedgerRepository();

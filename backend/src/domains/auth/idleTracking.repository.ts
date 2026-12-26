@@ -10,11 +10,20 @@ export class IdleTrackingRepository {
     private readonly idleTimeoutSec: number,
   ) {}
 
-  // Called exactly once, when the session row is created.
+  /**
+   * @description Called exactly once, when the session row is created.
+   * @param {string} sessionId - Session id
+   * @returns {Promise<void>} Nothing
+   */
   async start(sessionId: string): Promise<void> {
     await this.redis.set(KEY_PREFIX + sessionId, "1", "EX", this.idleTimeoutSec);
   }
 
+  /**
+   * @description Touch if active
+   * @param {string} sessionId - Session id
+   * @returns {Promise<boolean>} The query result
+   */
   async touchIfActive(sessionId: string): Promise<boolean> {
     const res = await this.redis.set(
       KEY_PREFIX + sessionId,
@@ -26,6 +35,11 @@ export class IdleTrackingRepository {
     return res === "OK";
   }
 
+  /**
+   * @description End idle tracking
+   * @param {string} sessionId - Session id
+   * @returns {Promise<void>} Nothing
+   */
   async end(sessionId: string): Promise<void> {
     await this.redis.del(KEY_PREFIX + sessionId);
   }

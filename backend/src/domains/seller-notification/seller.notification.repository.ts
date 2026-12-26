@@ -16,7 +16,14 @@ export interface SellerNotification {
   created_at: Date;
 }
 
-export const sellerNotificationRepository = {
+export class SellerNotificationRepository {
+  /**
+   * @description List by tenant
+   * @param {string} tenantId - Tenant id
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<SellerNotification[]>} The query result
+   */
   async listByTenant(
     tenantId: string,
     page = 1,
@@ -27,30 +34,53 @@ export const sellerNotificationRepository = {
       `SELECT * FROM seller_notifications WHERE tenant_id = $1 ORDER BY created_at DESC LIMIT $2 OFFSET $3`,
       [tenantId, limit, offset],
     );
-  },
+  }
 
+  /**
+   * @description Unread count
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<number>} The query result
+   */
   async unreadCount(tenantId: string): Promise<number> {
     const row = await queryOne<{ count: string }>(
       `SELECT COUNT(*) AS count FROM seller_notifications WHERE tenant_id = $1 AND is_read = false`,
       [tenantId],
     );
     return parseInt(row?.count ?? "0", 10);
-  },
+  }
 
+  /**
+   * @description Mark read
+   * @param {string} id - Id
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<void>} Nothing
+   */
   async markRead(id: string, tenantId: string): Promise<void> {
     await query(
       `UPDATE seller_notifications SET is_read = true WHERE id = $1 AND tenant_id = $2`,
       [id, tenantId],
     );
-  },
+  }
 
+  /**
+   * @description Mark all read
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<void>} Nothing
+   */
   async markAllRead(tenantId: string): Promise<void> {
     await query(
       `UPDATE seller_notifications SET is_read = true WHERE tenant_id = $1 AND is_read = false`,
       [tenantId],
     );
-  },
+  }
 
+  /**
+   * @description List all for admin
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @param {string} [tenantId] - Tenant id
+   * @returns {Promise<(SellerNotification & { tenant_name: string })[]>} The query result
+   */
   async listAllForAdmin(
     page = 1,
     limit = 30,
@@ -68,7 +98,13 @@ export const sellerNotificationRepository = {
      ORDER BY n.created_at DESC LIMIT $1 OFFSET $2`,
       params,
     );
-  },
+  }
+
+  /**
+   * @description Create seller notification
+   * @param {object} input - Input
+   * @returns {Promise<SellerNotification>} The query result
+   */
   async create(input: {
     tenantId: string;
     bookingId: string;
@@ -83,5 +119,7 @@ export const sellerNotificationRepository = {
       [input.tenantId, input.bookingId, input.type, input.title, input.body],
     );
     return row!;
-  },
-};
+  }
+}
+
+export const sellerNotificationRepository = new SellerNotificationRepository();

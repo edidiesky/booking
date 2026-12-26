@@ -5,14 +5,8 @@ import {
 } from "../../middleware/auth.middleware";
 import { requirePermission } from "../../middleware/require-permission.middleware";
 import { validate } from "../../middleware/validate.middleware";
-import {
-  CreateUploadSignatureHandler,
-  GetImportHandler,
-  ListImportsHandler,
-  StartImportHandler,
-  StreamImportHandler,
-} from "./propertyImport.controller";
-import { AttachRoomImagesHandler } from "./attachRoomImages.controller";
+import { propertyImportController } from "./propertyImport.controller";
+import { attachRoomImagesController } from "./attachRoomImages.controller";
 import {
   batchIdParamSchema,
   startImportSchema,
@@ -26,7 +20,7 @@ router.post(
   authenticate,
   requireTenantMember,
   requirePermission("property", "create"),
-  CreateUploadSignatureHandler,
+  propertyImportController.createUploadSignature,
 );
 
 router.post(
@@ -35,7 +29,7 @@ router.post(
   requireTenantMember,
   requirePermission("property", "create"),
   validate(startImportSchema),
-  StartImportHandler,
+  propertyImportController.startImport,
 );
 
 router.post(
@@ -44,7 +38,7 @@ router.post(
   requireTenantMember,
   requirePermission("property", "update"),
   validate(attachRoomImagesSchema),
-  AttachRoomImagesHandler,
+  attachRoomImagesController.attachRoomImages,
 );
 
 router.get(
@@ -52,7 +46,7 @@ router.get(
   authenticate,
   requireTenantMember,
   requirePermission("property", "read"),
-  ListImportsHandler,
+  propertyImportController.listImports,
 );
 
 router.get(
@@ -61,9 +55,9 @@ router.get(
   requireTenantMember,
   requirePermission("property", "read"),
   validate(batchIdParamSchema, "params"),
-  GetImportHandler,
+  propertyImportController.getImport,
 );
 
-router.get("/:batchId/stream", authenticate, StreamImportHandler);
+router.get("/:batchId/stream", authenticate, propertyImportController.streamImport);
 
 export default router;

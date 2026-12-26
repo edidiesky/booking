@@ -13,6 +13,12 @@ export interface Message {
 }
 
 export class MessageRepository {
+  /**
+   * @description Create message
+   * @param {object} params - Params
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Message>} The query result
+   */
   async create(
     params: {
       conversationId: string;
@@ -37,6 +43,13 @@ export class MessageRepository {
     return (await query<Message>(sql, p))[0];
   }
 
+  /**
+   * @description List by conversation
+   * @param {string} conversationId - Conversation id
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns {Promise<Message[]>} The query result
+   */
   async listByConversation(
     conversationId: string,
     page: number,
@@ -51,6 +64,12 @@ export class MessageRepository {
     );
   }
 
+  /**
+   * @description Mark read
+   * @param {string} conversationId - Conversation id
+   * @param {string} readerUserId - Reader user id
+   * @returns {Promise<void>} Nothing
+   */
   async markRead(conversationId: string, readerUserId: string): Promise<void> {
     await query(
       `UPDATE messages

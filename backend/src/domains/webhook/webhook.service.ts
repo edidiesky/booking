@@ -14,12 +14,16 @@ import {
 } from "../../utils/internalServices.client";
 import { bookingService } from "../booking/booking.service";
 
-export const webhookService = {
+export class WebhookService {
   /**
-   * Process a webhook from any gateway.
-   * Flow: verify signature → Redis lock → load payment → RLS tx → outbox
+   * @description Process a webhook from any gateway. Flow: verify signature → Redis lock → load payment → RLS tx → outbox
+   * @param {PaymentGateway} gateway - Gateway
+   * @param {Record<string, unknown>} rawBody - Raw body
+   * @param {string | undefined} signature - Signature
+   * @param {unknown} [skipSignatureVerification] - Skip signature verification
+   * @returns {Promise<void>} Nothing
    */
-async process(
+  async process(
   gateway: PaymentGateway,
   rawBody: Record<string, unknown>,
   signature: string | undefined,
@@ -68,6 +72,18 @@ async process(
       throw AppError.notFound(
         `Payment not found for transaction: ${transactionId}`,
       );
+    }
+
+    // Payment committed but the booking step may not have: finish it on redelivery.
+    // confirmBookingByPayment returns early when the booking is already confirmed.
+    if (payment.status === "success" && status === "success") {
+      try {
+        await bookingService.confirmBookingByPayment(payment.booking_id, transactionId);
+      } catch (err) {
+        // 409 means the booking has moved on; redelivery cannot change that.
+        if (!(err instanceof AppError && err.statusCode === 409)) throw err;
+      }
+      return;
     }
 
     if (payment.status === "success" || payment.status === "failed") {
@@ -178,9 +194,11 @@ async process(
   } finally {
     await redisClient.del(lockKey);
   }
-},
+}
+
   /**
-   * Worker: retry failed webhook logs (cron / queue consumer).
+   * @description Worker: retry failed webhook logs (cron / queue consumer).
+   * @returns {Promise<void>} Nothing
    */
   async retryFailed(): Promise<void> {
     const pending = await webhookRepository.getPendingRetries();
@@ -209,5 +227,7 @@ async process(
         });
       }
     }
-  },
-};
+  }
+}
+
+export const webhookService = new WebhookService();

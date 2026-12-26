@@ -24,7 +24,13 @@ export interface ConversationListRow extends Conversation {
   unread_count: number;
 }
 
-export const conversationRepository = {
+export class ConversationRepository {
+  /**
+   * @description Find or create
+   * @param {object} params - Params
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<{ conversation: Conversation; wasCreated: boolean }>} The query result
+   */
   async findOrCreate(
     params: {
       tenantId: string;
@@ -69,12 +75,24 @@ export const conversationRepository = {
       : (await query<Conversation>(insertSql, insertParams))[0];
 
     return { conversation: created as Conversation, wasCreated: true };
-  },
+  }
 
+  /**
+   * @description Find by id
+   * @param {string} conversationId - Conversation id
+   * @returns {Promise<Conversation | null>} The query result
+   */
   async findById(conversationId: string): Promise<Conversation | null> {
     return queryOne<Conversation>(`SELECT * FROM conversations WHERE id = $1`, [conversationId]);
-  },
+  }
 
+  /**
+   * @description List for host
+   * @param {string} hostUserId - Host user id
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns {Promise<ConversationListRow[]>} The query result
+   */
   async listForHost(hostUserId: string, page: number, limit: number): Promise<ConversationListRow[]> {
     return query<ConversationListRow>(
       `SELECT c.*,
@@ -102,8 +120,15 @@ export const conversationRepository = {
        LIMIT $2 OFFSET $3`,
       [hostUserId, limit, (page - 1) * limit],
     );
-  },
+  }
 
+  /**
+   * @description List for guest
+   * @param {string} guestUserId - Guest user id
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns {Promise<ConversationListRow[]>} The query result
+   */
   async listForGuest(guestUserId: string, page: number, limit: number): Promise<ConversationListRow[]> {
     return query<ConversationListRow>(
       `SELECT c.*,
@@ -131,15 +156,29 @@ export const conversationRepository = {
        LIMIT $2 OFFSET $3`,
       [guestUserId, limit, (page - 1) * limit],
     );
-  },
+  }
 
+  /**
+   * @description Touch last message at
+   * @param {string} conversationId - Conversation id
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<void>} Nothing
+   */
   async touchLastMessageAt(conversationId: string, client?: PoolClient): Promise<void> {
     const sql = `UPDATE conversations SET last_message_at = now(), updated_at = now() WHERE id = $1`;
     if (client) { await client.query(sql, [conversationId]); return; }
     await query(sql, [conversationId]);
-  },
+  }
 
+  /**
+   * @description Assert participant
+   * @param {Conversation} conversation - Conversation
+   * @param {string} userId - User id
+   * @returns {boolean} The query result
+   */
   assertParticipant(conversation: Conversation, userId: string): boolean {
     return conversation.host_user_id === userId || conversation.guest_user_id === userId;
-  },
-};
+  }
+}
+
+export const conversationRepository = new ConversationRepository();

@@ -21,13 +21,25 @@ import {
   verifyDomainTXT,
 } from "../../utils/domainVerification";
 import { PoolClient } from "pg";
-export const tenantService = {
+export class TenantService {
+  /**
+   * @description Get my tenant
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get my tenant
+   */
   async getMyTenant(tenantId: string) {
     const tenant = await tenantRepository.findById(tenantId);
     if (!tenant) throw AppError.notFound("Tenant not found.");
     return tenant;
-  },
+  }
 
+  /**
+   * @description Update settings
+   * @param {string} tenantId - Tenant id
+   * @param {string} actorUserId - Actor user id
+   * @param {{ timezone?: string; currency?: string; locale?: string }} body - Body
+   * @returns The result of update settings
+   */
   async updateSettings(
     tenantId: string,
     actorUserId: string,
@@ -48,8 +60,15 @@ export const tenantService = {
     if (client) await auditEventRepository.record(payload, client);
     else await withTransaction((c) => auditEventRepository.record(payload, c));
     return updated;
-  },
+  }
 
+  /**
+   * @description Update profile
+   * @param {string} tenantId - Tenant id
+   * @param {string} actorUserId - Actor user id
+   * @param {object} body - Body
+   * @returns The result of update profile
+   */
   async updateProfile(
     tenantId: string,
     actorUserId: string,
@@ -76,8 +95,15 @@ export const tenantService = {
     if (client) await auditEventRepository.record(payload, client);
     else await withTransaction((c) => auditEventRepository.record(payload, c));
     return updated;
-  },
+  }
 
+  /**
+   * @description Update cancellation policy
+   * @param {string} tenantId - Tenant id
+   * @param {string} actorUserId - Actor user id
+   * @param {CancellationPolicyTier[]} policy - Policy
+   * @returns The result of update cancellation policy
+   */
   async updateCancellationPolicy(
     tenantId: string,
     actorUserId: string,
@@ -101,12 +127,24 @@ export const tenantService = {
     if (client) await auditEventRepository.record(payload, client);
     else await withTransaction((c) => auditEventRepository.record(payload, c));
     return updated;
-  },
+  }
 
+  /**
+   * @description List all
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns The result of list all
+   */
   async listAll(page: number, limit: number) {
     return tenantRepository.listAll(page, limit);
-  },
+  }
 
+  /**
+   * @description Suspend tenant
+   * @param {string} tenantId - Tenant id
+   * @param {string} actorUserId - Actor user id
+   * @returns The result of suspend
+   */
   async suspend(tenantId: string, actorUserId: string) {
     return withTransaction(async (client) => {
       const updated = await tenantRepository.updateStatus(
@@ -129,8 +167,14 @@ export const tenantService = {
       );
       return updated;
     });
-  },
+  }
 
+  /**
+   * @description Activate tenant
+   * @param {string} tenantId - Tenant id
+   * @param {string} actorUserId - Actor user id
+   * @returns The result of activate
+   */
   async activate(tenantId: string, actorUserId: string) {
     return withTransaction(async (client) => {
       const updated = await tenantRepository.updateStatus(
@@ -153,76 +197,12 @@ export const tenantService = {
       );
       return updated;
     });
-  },
+  }
 
   /**
-   * Public seller/host profile. No auth. Must never leak dashboard-only
-   * fields (occupancy status, current tenant/guest names on room types),
-   * same public-vs-dashboard boundary already enforced for properties.
-   */
-  // async getPublicProfile(tenantId: string) {
-  //   const tenant = await tenantRepository.findById(tenantId);
-  //   if (!tenant || tenant.status !== "active") throw AppError.notFound("Host not found.");
-
-  //   const properties = await query<{ id: string; name: string; images: string[]; city: string; property_type: string }>(
-  //     `SELECT id, name, images, address->>'city' AS city, property_type
-  //      FROM properties WHERE tenant_id = $1 AND status = 'active'
-  //      ORDER BY created_at DESC`,
-  //     [tenantId],
-  //   );
-
-  //   const propertyIds = properties.map((p) => p.id);
-  //   // Curated columns, same discipline as the properties query above,
-  //   // not SELECT *: this is a public, unauthenticated endpoint, "probably
-  //   // nothing sensitive on room_types" isn't a guarantee, explicit is.
-  //   const roomTypes = await query<{ id: string; property_id: string; name: string; base_price_ngn: number; max_occupancy: number; images: string[] }>(
-  //     `SELECT id, property_id, name, base_price_ngn, max_occupancy, images
-  //      FROM room_types WHERE property_id = ANY($1::uuid[]) AND status = 'active'
-  //      ORDER BY base_price_ngn ASC`,
-  //     [propertyIds],
-  //   );
-
-  //   const propertiesWithRoomTypes = properties.map((p) => ({
-  //     ...p,
-  //     roomTypes: roomTypes.filter((r) => r.property_id === p.id),
-  //   }));
-
-  //   const [recentReviews, statsRow] = await Promise.all([
-  //     reviewRepository.findByTenant(tenantId, 1, 5),
-  //     query<{ avg_rating: string | null; total_reviews: string; total_bookings: string }>(
-  //       `SELECT
-  //          (SELECT AVG(rating) FROM reviews WHERE tenant_id = $1 AND status = 'approved') AS avg_rating,
-  //          (SELECT COUNT(*) FROM reviews WHERE tenant_id = $1 AND status = 'approved') AS total_reviews,
-  //          (SELECT COUNT(*) FROM bookings WHERE tenant_id = $1 AND status IN ('confirmed','checked_in','checked_out')) AS total_bookings`,
-  //       [tenantId],
-  //     ),
-  //   ]);
-
-  //   const stats = statsRow[0];
-
-  //   return {
-  //     tenant: {
-  //       id: tenant.id, name: tenant.name, slug: tenant.slug,
-  //       createdAt: tenant.created_at, settings: tenant.settings,
-  //       bio: tenant.bio ?? null,
-  //       avatarUrl: tenant.avatar_url ?? null,
-  //       city: tenant.city ?? null,
-  //       state: tenant.state ?? null,
-  //       country: tenant.country ?? null,
-  //     },
-  //     properties: propertiesWithRoomTypes,
-  //     recentReviews,
-  //     stats: {
-  //       avgRating:     stats?.avg_rating ? Number(Number(stats.avg_rating).toFixed(2)) : 0,
-  //       totalReviews:  Number(stats?.total_reviews ?? 0),
-  //       totalBookings: Number(stats?.total_bookings ?? 0),
-  //     },
-  //   };
-  // },
-  /**
-   * Public seller/host profile. No auth. Must never leak dashboard-only
-   * fields (occupancy status, current tenant/guest names on room types),
-   * same public-vs-dashboard boundary already enforced for properties.
+   * @description Public seller/host profile. No auth.
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get public profile
    */
   async getPublicProfile(tenantId: string) {
     const tenant = await tenantRepository.findById(tenantId);
@@ -343,8 +323,13 @@ export const tenantService = {
         totalBookings: Number(stats?.total_bookings ?? 0),
       },
     };
-  },
+  }
 
+  /**
+   * @description Get admin detail
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get admin detail
+   */
   async getAdminDetail(tenantId: string) {
     const tenant = await tenantRepository.findById(tenantId);
     if (!tenant) throw AppError.notFound("Tenant not found.");
@@ -373,8 +358,15 @@ export const tenantService = {
       recentPurchases,
       recentActivity,
     };
-  },
+  }
 
+  /**
+   * @description Claim subdomain
+   * @param {string} tenantId - Tenant id
+   * @param {string} requested - Requested
+   * @param {string} actorUserId - Actor user id
+   * @returns The result of claim subdomain
+   */
   async claimSubdomain(
     tenantId: string,
     requested: string,
@@ -470,8 +462,13 @@ export const tenantService = {
 
       return updated;
     });
-  },
+  }
 
+  /**
+   * @description Resolve by subdomain
+   * @param {string} subdomain - Subdomain
+   * @returns {Promise<Tenant | null>} The result of resolve by subdomain
+   */
   async resolveBySubdomain(subdomain: string): Promise<Tenant | null> {
     const cacheKey = `tenant:subdomain:${subdomain}`;
     const cached = await redisClient.get(cacheKey);
@@ -481,8 +478,15 @@ export const tenantService = {
     if (tenant)
       await redisClient.set(cacheKey, JSON.stringify(tenant), "EX", 3600);
     return tenant;
-  },
+  }
 
+  /**
+   * @description Add custom domain
+   * @param {string} tenantId - Tenant id
+   * @param {string} domain - Domain
+   * @param {string} actorUserId - Actor user id
+   * @returns The result of add custom domain
+   */
   async addCustomDomain(tenantId: string, domain: string, actorUserId: string) {
     const normalized = domain.toLowerCase().trim();
     const existing = await tenantRepository.findByCustomDomain(normalized);
@@ -510,8 +514,14 @@ export const tenantService = {
     });
 
     return updated;
-  },
+  }
 
+  /**
+   * @description Verify custom domain
+   * @param {string} tenantId - Tenant id
+   * @param {string} actorUserId - Actor user id
+   * @returns The result of verify custom domain
+   */
   async verifyCustomDomain(tenantId: string, actorUserId: string) {
     const tenant = await tenantRepository.findById(tenantId);
     if (!tenant?.custom_domain)
@@ -569,8 +579,14 @@ export const tenantService = {
 
       return updated;
     });
-  },
+  }
 
+  /**
+   * @description Remove custom domain
+   * @param {string} tenantId - Tenant id
+   * @param {string} actorUserId - Actor user id
+   * @returns The result of remove custom domain
+   */
   async removeCustomDomain(tenantId: string, actorUserId: string) {
     const tenant = await tenantRepository.findById(tenantId);
     if (!tenant?.custom_domain)
@@ -602,8 +618,15 @@ export const tenantService = {
 
       return updated;
     });
-  },
+  }
 
+  /**
+   * @description Resolve and claim subdomain
+   * @param {string} tenantId - Tenant id
+   * @param {string} requested - Requested
+   * @param {PoolClient} client - Client
+   * @returns {Promise<string | null>} The result of resolve and claim subdomain
+   */
   async resolveAndClaimSubdomain(
     tenantId: string,
     requested: string,
@@ -665,5 +688,7 @@ export const tenantService = {
     }
 
     return candidate;
-  },
-};
+  }
+}
+
+export const tenantService = new TenantService();

@@ -40,23 +40,42 @@ export interface OutboxEvent {
   updated_at:       Date;
 }
 
-export const outboxRepository = {
+export class OutboxRepository {
+  /**
+   * @description Create outbox
+   * @param {OutboxEventType} eventType - Event type
+   * @param {Record<string, unknown>} payload - Payload
+   * @param {PoolClient} client - Client
+   * @returns {Promise<OutboxEvent>} The query result
+   */
   async create(eventType: OutboxEventType, payload: Record<string, unknown>, client: PoolClient): Promise<OutboxEvent> {
     const row = (await client.query(
       `INSERT INTO outbox_events (event_type, payload) VALUES ($1, $2::jsonb) RETURNING *`,
       [eventType, JSON.stringify(payload)]
     )).rows[0] as OutboxEvent;
     return row;
-  },
+  }
 
+  /**
+   * @description Create standalone
+   * @param {OutboxEventType} eventType - Event type
+   * @param {Record<string, unknown>} payload - Payload
+   * @returns {Promise<OutboxEvent>} The query result
+   */
   async createStandalone(eventType: OutboxEventType, payload: Record<string, unknown>): Promise<OutboxEvent> {
     const row = await queryOne<OutboxEvent>(
       `INSERT INTO outbox_events (event_type, payload) VALUES ($1, $2::jsonb) RETURNING *`,
       [eventType, JSON.stringify(payload)]
     );
     return row!;
-  },
+  }
 
+  /**
+   * @description Claim pending
+   * @param {string} workerId - Worker id
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<OutboxEvent[]>} The query result
+   */
   async claimPending(workerId: string, limit = 50): Promise<OutboxEvent[]> {
     return query<OutboxEvent>(
       `UPDATE outbox_events
@@ -73,15 +92,25 @@ export const outboxRepository = {
        RETURNING *`,
       [workerId, MAX_RETRIES, limit]
     );
-  },
+  }
 
+  /**
+   * @description Get pending unclaimed
+   * @returns {Promise<OutboxEvent[]>} The query result
+   */
   async getPendingUnclaimed(): Promise<OutboxEvent[]> {
     return query<OutboxEvent>(
       `SELECT * FROM outbox_events WHERE status = 'pending' AND retry_count < $1 ORDER BY created_at ASC LIMIT 50`,
       [MAX_RETRIES]
     );
-  },
+  }
 
+  /**
+   * @description Mark processed
+   * @param {string} id - Id
+   * @param {string} workerId - Worker id
+   * @returns {Promise<boolean>} The query result
+   */
   async markProcessed(id: string, workerId: string): Promise<boolean> {
     const result = await queryOne<{ id: string }>(
       `UPDATE outbox_events
@@ -91,8 +120,15 @@ export const outboxRepository = {
       [id, workerId]
     );
     return !!result;
-  },
+  }
 
+  /**
+   * @description Increment retry
+   * @param {string} id - Id
+   * @param {string} workerId - Worker id
+   * @param {string} error - Error
+   * @returns {Promise<void>} Nothing
+   */
   async incrementRetry(id: string, workerId: string, error: string): Promise<void> {
     const event = await queryOne<OutboxEvent>(
       `SELECT retry_count FROM outbox_events WHERE id = $1 AND claimed_by = $2`,
@@ -116,8 +152,10 @@ export const outboxRepository = {
     if (nextStatus === "dead") {
       logger.error("outbox_event_dead", { event: "outbox_event_dead", id, error });
     }
-  },
-};
+  }
+}
+
+export const outboxRepository = new OutboxRepository();
 
 export function generateWorkerId(): string {
   return randomUUID();

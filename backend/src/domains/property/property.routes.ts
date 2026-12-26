@@ -6,29 +6,7 @@ import {
 import { requirePermission } from "../../middleware/require-permission.middleware";
 import { validate } from "../../middleware/validate.middleware";
 import { enforceSubdomainTenantScope } from "../../middleware/enforceSubdomainTenantScope";
-import {
-  ListPublicPropertiesHandler,
-  GetTenantPropertiesHandler,
-  GetTenantPropertyStatsHandler,
-  GetPropertyHandler,
-  CreatePropertyHandler,
-  CreateRoomTypeHandler,
-  SeedCalendarHandler,
-  BlockDatesHandler,
-  GetAvailabilityHandler,
-  DeletePropertyHandler,
-  GetRoomTypeDetailHandler,
-  GetPropertyDetailHandler,
-  StreamRoomTypeAvailabilityHandler,
-  ImportRoomTypesHandler,
-  SetRoomSortModeHandler,
-  ReorderRoomTypesHandler,
-  ExportTenantRoomsHandler,
-  SetGanttMaxVisibleRoomsHandler,
-  GetTenantBookingsInRangeHandler,
-  UpdateRoomTypeHandler,
-  UpdatePropertyHandler,
-} from "./property.controller";
+import { propertyController } from "./property.controller";
 import {
   blockDatesSchema,
   createPropertySchema,
@@ -47,7 +25,7 @@ propertyRouter.get(
   requireTenantMember,
   requirePermission("property", "read"),
   validate(listTenantPropertiesQuerySchema, "query"),
-  GetTenantPropertiesHandler,
+  propertyController.getTenantProperties,
 );
 
 propertyRouter.get(
@@ -55,53 +33,53 @@ propertyRouter.get(
   authenticate,
   requireTenantMember,
   requirePermission("property", "read"),
-  GetTenantPropertyStatsHandler,
+  propertyController.getTenantPropertyStats,
 );
 propertyRouter.post(
   "/mine/export",
   authenticate,
   requireTenantMember,
   requirePermission("report", "export"),
-  ExportTenantRoomsHandler,
+  propertyController.exportTenantRooms,
 );
 propertyRouter.get(
   "/dashboard/:propertyId",
   authenticate,
   requireTenantMember,
   requirePermission("property", "read"),
-  GetPropertyDetailHandler,
+  propertyController.getPropertyDetail,
 );
 propertyRouter.get(
   "/room-types/:roomTypeId",
   authenticate,
   requireTenantMember,
   requirePermission("room_type", "read"),
-  GetRoomTypeDetailHandler,
+  propertyController.getRoomTypeDetail,
 );
 propertyRouter.get(
   "/gantt/bookings-in-range",
   authenticate,
   requireTenantMember,
   requirePermission("booking", "read"),
-  GetTenantBookingsInRangeHandler,
+  propertyController.getTenantBookingsInRange,
 );
 
 // Public, real, all 4 now scoped
 propertyRouter.get(
   "/room-types/:roomTypeId/availability",
   enforceSubdomainTenantScope.byRoomTypeId((req) => req.params.roomTypeId as string),
-  GetAvailabilityHandler,
+  propertyController.getAvailability,
 );
 propertyRouter.get(
   "/room-types/:roomTypeId/availability/stream",
   enforceSubdomainTenantScope.byRoomTypeId((req) => req.params.roomTypeId as string),
-  StreamRoomTypeAvailabilityHandler,
+  propertyController.streamRoomTypeAvailability,
 );
-propertyRouter.get("/", ListPublicPropertiesHandler);
+propertyRouter.get("/", propertyController.listPublicProperties);
 propertyRouter.get(
   "/:propertyId",
   enforceSubdomainTenantScope.byPropertyId((req) => req.params.propertyId as string),
-  GetPropertyHandler,
+  propertyController.getProperty,
 );
 
 propertyRouter.post(
@@ -110,7 +88,7 @@ propertyRouter.post(
   requireTenantMember,
   requirePermission("property", "create"),
   validate(createPropertySchema),
-  CreatePropertyHandler,
+  propertyController.createProperty,
 );
 propertyRouter.patch(
   "/:propertyId",
@@ -118,14 +96,14 @@ propertyRouter.patch(
   requireTenantMember,
   requirePermission("property", "update"),
   validate(updatePropertySchema),
-  UpdatePropertyHandler,
+  propertyController.updateProperty,
 );
 propertyRouter.delete(
   "/:propertyId",
   authenticate,
   requireTenantMember,
   requirePermission("property", "delete"),
-  DeletePropertyHandler,
+  propertyController.deleteProperty,
 );
 
 propertyRouter.post(
@@ -134,14 +112,14 @@ propertyRouter.post(
   requireTenantMember,
   requirePermission("room_type", "create"),
   validate(createRoomTypeSchema),
-  CreateRoomTypeHandler,
+  propertyController.createRoomType,
 );
 propertyRouter.post(
   "/:propertyId/room-types/import",
   authenticate,
   requireTenantMember,
   requirePermission("room_type", "create"),
-  ImportRoomTypesHandler,
+  propertyController.importRoomTypes,
 );
 propertyRouter.patch(
   "/room-types/:roomTypeId",
@@ -149,28 +127,28 @@ propertyRouter.patch(
   requireTenantMember,
   requirePermission("room_type", "update"),
   validate(updateRoomTypeSchema),
-  UpdateRoomTypeHandler,
+  propertyController.updateRoomType,
 );
 propertyRouter.patch(
   "/:propertyId/room-types/reorder",
   authenticate,
   requireTenantMember,
   requirePermission("room_type", "update"),
-  ReorderRoomTypesHandler,
+  propertyController.reorderRoomTypes,
 );
 propertyRouter.patch(
   "/:propertyId/room-sort-mode",
   authenticate,
   requireTenantMember,
   requirePermission("property", "update"),
-  SetRoomSortModeHandler,
+  propertyController.setRoomSortMode,
 );
 propertyRouter.patch(
   "/:propertyId/gantt-max-visible-rooms",
   authenticate,
   requireTenantMember,
   requirePermission("property", "update"),
-  SetGanttMaxVisibleRoomsHandler,
+  propertyController.setGanttMaxVisibleRooms,
 );
 propertyRouter.post(
   "/room-types/:roomTypeId/calendar",
@@ -178,7 +156,7 @@ propertyRouter.post(
   requireTenantMember,
   requirePermission("room_type", "update"),
   validate(seedCalendarSchema),
-  SeedCalendarHandler,
+  propertyController.seedCalendar,
 );
 propertyRouter.patch(
   "/room-types/:roomTypeId/block",
@@ -186,7 +164,7 @@ propertyRouter.patch(
   requireTenantMember,
   requirePermission("room_type", "update"),
   validate(blockDatesSchema),
-  BlockDatesHandler,
+  propertyController.blockDates,
 );
 
 export default propertyRouter;

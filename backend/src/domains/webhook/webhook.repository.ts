@@ -21,7 +21,12 @@ function backoffMinutes(retryCount: number): number {
   return Math.min(Math.pow(2, retryCount), 60); // 1, 2, 4, 8, 16, 60 min
 }
 
-export const webhookRepository = {
+export class WebhookRepository {
+  /**
+   * @description Record failure entry
+   * @param {object} data - Data
+   * @returns {Promise<void>} Nothing
+   */
   async logFailure(data: {
     gateway:       PaymentGateway;
     transactionId: string;
@@ -35,8 +40,12 @@ export const webhookRepository = {
        ON CONFLICT DO NOTHING`,
       [data.gateway, data.transactionId, JSON.stringify(data.rawPayload), data.failureReason, nextRetryAt]
     );
-  },
+  }
 
+  /**
+   * @description Get pending retries
+   * @returns {Promise<WebhookLog[]>} The query result
+   */
   async getPendingRetries(): Promise<WebhookLog[]> {
     return query<WebhookLog>(
       `SELECT * FROM webhook_logs
@@ -47,8 +56,14 @@ export const webhookRepository = {
        LIMIT 20`,
       [MAX_WEBHOOK_RETRIES]
     );
-  },
+  }
 
+  /**
+   * @description Increment retry
+   * @param {string} id - Id
+   * @param {string} reason - Reason
+   * @returns {Promise<void>} Nothing
+   */
   async incrementRetry(id: string, reason: string): Promise<void> {
     const log = await queryOne<WebhookLog>(`SELECT retry_count FROM webhook_logs WHERE id = $1`, [id]);
     if (!log) return;
@@ -66,12 +81,19 @@ export const webhookRepository = {
        WHERE id = $5`,
       [nextCount, reason, nextStatus, nextRetry, id]
     );
-  },
+  }
 
+  /**
+   * @description Mark completed
+   * @param {string} id - Id
+   * @returns {Promise<void>} Nothing
+   */
   async markCompleted(id: string): Promise<void> {
     await query(
       `UPDATE webhook_logs SET status = 'completed', updated_at = now() WHERE id = $1`,
       [id]
     );
-  },
-};
+  }
+}
+
+export const webhookRepository = new WebhookRepository();

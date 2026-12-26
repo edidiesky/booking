@@ -6,7 +6,12 @@ import {
   requestContext,
 } from "@booking/shared";
 
-export const reviewService = {
+export class ReviewService {
+  /**
+   * @description Create review
+   * @param {object} input - Input
+   * @returns The result of create review
+   */
   async createReview(input: {
     guestUserId: string;
     bookingId: string;
@@ -55,8 +60,14 @@ export const reviewService = {
       requestId: requestContext.get()?.requestId,
     });
     return review;
-  },
+  }
 
+  /**
+   * @description Get room type reviews
+   * @param {string} roomTypeId - Room type id
+   * @param {object} filters - Filters
+   * @returns The result of get room type reviews
+   */
   async getRoomTypeReviews(
     roomTypeId: string,
     filters: {
@@ -81,16 +92,35 @@ export const reviewService = {
       page: filters.page,
       limit: filters.limit,
     };
-  },
+  }
 
+  /**
+   * @description Get tenant reviews
+   * @param {string} tenantId - Tenant id
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns The result of get tenant reviews
+   */
   async getTenantReviews(tenantId: string, page = 1, limit = 20) {
     return reviewRepository.findByTenant(tenantId, page, limit);
-  },
+  }
 
+  /**
+   * @description Get tenant review stats
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get tenant review stats
+   */
   async getTenantReviewStats(tenantId: string) {
     return reviewRepository.getStatsForTenant(tenantId);
-  },
+  }
 
+  /**
+   * @description Respond to review
+   * @param {string} reviewId - Review id
+   * @param {string} text - Text
+   * @param {string} respondedBy - Responded by
+   * @returns The result of respond to review
+   */
   async respondToReview(reviewId: string, text: string, respondedBy: string) {
     const review = await reviewRepository.addResponse(
       reviewId,
@@ -99,11 +129,19 @@ export const reviewService = {
     );
     if (!review) throw AppError.notFound("Review not found.");
     return review;
-  },
+  }
 
+  /**
+   * @description Mark helpful
+   * @param {string} reviewId - Review id
+   * @param {boolean} helpful - Helpful
+   * @returns The result of mark helpful
+   */
   async markHelpful(reviewId: string, helpful: boolean) {
     const review = await reviewRepository.markHelpful(reviewId, helpful);
     if (!review) throw AppError.notFound("Review not found.");
     return review;
-  },
-};
+  }
+}
+
+export const reviewService = new ReviewService();

@@ -14,6 +14,14 @@ async function assertParticipantOrThrow(conversationId: string, userId: string) 
 }
 
 export class MessageService {
+  /**
+   * @description List messages
+   * @param {string} conversationId - Conversation id
+   * @param {string} requestingUserId - Requesting user id
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns {Promise<Message[]>} The result of list messages
+   */
   async listMessages(
     conversationId: string,
     requestingUserId: string,
@@ -25,15 +33,9 @@ export class MessageService {
   }
 
   /**
-   * steps:
-   * 1. fetch the conversaiton
-   * 2. if none, throw a detailed error
-   * 3. persist the message to the db
-   * 4. push socket events (? we can use the outbox patetrn to fan it also)
-   * 5. reds pub sub fanout the evetns to all conencted connection irrespective of what process that resides (async)
-   * 6. return the message
-   * @param params 
-   * @returns 
+   * @description steps:
+   * @param {{ conversationId: string; senderId: string; body: string; }} params - Params
+   * @returns {Promise<Message>} The result of send message
    */
   async sendMessage(params: {
     conversationId: string;
@@ -63,6 +65,12 @@ export class MessageService {
     return message;
   }
 
+  /**
+   * @description Mark read
+   * @param {string} conversationId - Conversation id
+   * @param {string} readerUserId - Reader user id
+   * @returns {Promise<void>} Nothing
+   */
   async markRead(conversationId: string, readerUserId: string): Promise<void> {
     const conversation = await assertParticipantOrThrow(conversationId, readerUserId);
 

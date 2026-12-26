@@ -11,6 +11,7 @@ import { withTransaction } from "@booking/shared";
 import { auditEventRepository } from "../audit/auditEvent.repository";
 import { v4 } from "uuid";
 import { publishNotifyAuthOtp } from "../../messaging/publisher";
+import { setPinSchema, changePinSchema, resetPinSchema, verifyOtpSchema } from "./security.validator";
 
 const OTP_TTL_SEC = 10 * 60;
 const MAX_OTP_ATTEMPTS = 5;
@@ -27,34 +28,12 @@ function generateOtp(): string {
   return crypto.randomInt(0, 1_000_000).toString().padStart(6, "0");
 }
 
-const setPinSchema = Joi.object({
-  pin: Joi.string()
-    .pattern(/^\d{4,6}$/)
-    .required()
-    .messages({
-      "string.pattern.base": "PIN must be 4-6 digits.",
-    }),
-});
-
-const changePinSchema = Joi.object({
-  currentPin: Joi.string().required(),
-  newPin: Joi.string()
-    .pattern(/^\d{4,6}$/)
-    .required(),
-});
-
-const resetPinSchema = Joi.object({
-  password: Joi.string().required(),
-  newPin: Joi.string()
-    .pattern(/^\d{4,6}$/)
-    .required(),
-});
-
-const verifyOtpSchema = Joi.object({
-  code: Joi.string().length(6).required(),
-});
-
-export const securityService = {
+export class SecurityService {
+  /**
+   * @description Get status
+   * @param {string} userId - User id
+   * @returns The result of get status
+   */
   async getStatus(userId: string) {
     const user = await userRepository.findById(userId);
     if (!user) throw AppError.notFound("User.");
@@ -67,9 +46,14 @@ export const securityService = {
       hasPin:
         (await userRepository.findByIdWithSecrets(userId))?.pin_hash != null,
     };
-  },
+  }
 
-  // First-time PIN setup, no existing PIN required.
+  /**
+   * @description First-time PIN setup, no existing PIN required.
+   * @param {string} userId - User id
+   * @param {unknown} body - Body
+   * @returns The result of set pin
+   */
   async setPin(userId: string, body: unknown) {
     const { error, value } = setPinSchema.validate(body);
     if (error) throw AppError.badRequest(error.details[0].message);
@@ -99,9 +83,14 @@ export const securityService = {
 
     logger.info("pin_set", { event: "pin_set", userId, ...ctx() });
     return { message: "PIN set." };
-  },
+  }
 
-  // Requires the current PIN, matches "Change Rise PIN" in the reference.
+  /**
+   * @description Requires the current PIN, matches "Change Rise PIN" in the reference.
+   * @param {string} userId - User id
+   * @param {unknown} body - Body
+   * @returns The result of change pin
+   */
   async changePin(userId: string, body: unknown) {
     const { error, value } = changePinSchema.validate(body);
     if (error) throw AppError.badRequest(error.details[0].message);
@@ -135,9 +124,14 @@ export const securityService = {
 
     logger.info("pin_changed", { event: "pin_changed", userId, ...ctx() });
     return { message: "PIN changed." };
-  },
+  }
 
-  // Password-gated reset
+  /**
+   * @description Password-gated reset
+   * @param {string} userId - User id
+   * @param {unknown} body - Body
+   * @returns The result of reset pin
+   */
   async resetPin(userId: string, body: unknown) {
     const { error, value } = resetPinSchema.validate(body);
     if (error) throw AppError.badRequest(error.details[0].message);
@@ -168,26 +162,31 @@ export const securityService = {
 
     logger.info("pin_reset", { event: "pin_reset", userId, ...ctx() });
     return { message: "PIN reset." };
-  },
+  }
 
+  /**
+   * @description Verify pin
+   * @param {string} userId - User id
+   * @param {string} pin - Pin
+   * @returns {Promise<boolean>} The result of verify pin
+   */
   async verifyPin(userId: string, pin: string): Promise<boolean> {
     const user = await userRepository.findByIdWithSecrets(userId);
     if (!user?.pin_hash) return false;
     return bcrypt.compare(pin, user.pin_hash);
-  },
+  }
 
-  // OTPs live in Redis, not Postgres: short-lived, one write per request,
-  // and TTL gives free expiry instead of a manual otp_expires_at check +
-  // a background sweep to clean up stale rows. Key is scoped by purpose
-  // so a pending email-verify OTP and a pending 2FA-disable OTP for the
-  // same user don't collide, each purpose gets its own slot with its own
-  // TTL and attempt counter.
+  /**
+   * @description Request otp
+   * @param {string} userId - User id
+   * @param {| "email_verify" | "phone_verify" | "two_factor_disable"} purpose - Purpose
+   * @returns The result of request otp
+   */
   async requestOtp(
     userId: string,
     purpose:
       | "email_verify"
       | "phone_verify"
-      | "two_factor_enable"
       | "two_factor_disable",
   ) {
     const user = await userRepository.findByIdWithSecrets(userId);
@@ -240,7 +239,15 @@ export const securityService = {
       message: "Verification code sent.",
       expiresInSeconds: OTP_TTL_SEC,
     };
-  },
+  }
+
+  /**
+   * @description Verify otp
+   * @param {string} userId - User id
+   * @param {string} purpose - Purpose
+   * @param {unknown} body - Body
+   * @returns The result of verify otp
+   */
   async verifyOtp(userId: string, purpose: string, body: unknown) {
     const { error, value } = verifyOtpSchema.validate(body);
     if (error) throw AppError.badRequest(error.details[0].message);
@@ -284,13 +291,11 @@ export const securityService = {
     const actionByPurpose: Record<string, string> = {
       email_verify: "auth.email_verified",
       phone_verify: "auth.phone_verified",
-      two_factor_enable: "auth.mfa_enabled",
       two_factor_disable: "auth.mfa_disabled",
     };
 
     const user = await userRepository.findByIdWithSecrets(userId);
     if (!user) throw AppError.notFound("User.");
-
 
     const applyUpdate = async (client?: import("pg").PoolClient) => {
       switch (purpose) {
@@ -308,13 +313,6 @@ export const securityService = {
             client,
           );
           break;
-        // case "two_factor_enable":
-        //   await userRepository.updateById(
-        //     userId,
-        //     { two_factor_enabled: true },
-        //     client,
-        //   );
-        //   break;
         case "two_factor_disable":
           await userRepository.updateById(
             userId,
@@ -354,9 +352,14 @@ export const securityService = {
       ...ctx(),
     });
     return { message: "Verified." };
-  },
+  }
 
-  // Stores the preference only.
+  /**
+   * @description Stores the preference only.
+   * @param {string} userId - User id
+   * @param {boolean} enabled - Enabled
+   * @returns The result of set login with pin
+   */
   async setLoginWithPin(userId: string, enabled: boolean) {
     const user = await userRepository.findByIdWithSecrets(userId);
     if (!user) throw AppError.notFound("User.");
@@ -375,8 +378,14 @@ export const securityService = {
       ...ctx(),
     });
     return { message: enabled ? "PIN login enabled." : "PIN login disabled." };
-  },
+  }
 
+  /**
+   * @description Set country
+   * @param {string} userId - User id
+   * @param {unknown} body - Body
+   * @returns The result of set country
+   */
   async setCountry(userId: string, body: unknown) {
     const schema = Joi.object({
       countryCode: Joi.string().length(2).uppercase().required(),
@@ -393,5 +402,7 @@ export const securityService = {
       ...ctx(),
     });
     return { message: "Location updated." };
-  },
-};
+  }
+}
+
+export const securityService = new SecurityService();

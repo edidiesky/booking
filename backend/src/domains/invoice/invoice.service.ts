@@ -8,10 +8,13 @@ import { uploadToCloudinary } from "../../utils/cloudinary";
 import { AppError } from "../../utils/AppError";
 import logger from "../../utils/logger";
 
-export const invoiceService = {
-  // On-demand: a guest clicks "download invoice". Checked-first against
-  // an existing row so re-clicking doesn't burn a new sequence number or
-  // re-render a PDF that already exists.
+export class InvoiceService {
+  /**
+   * @description On-demand: a guest clicks "download invoice".
+   * @param {string} bookingId - Booking id
+   * @param {string} guestUserId - Guest user id
+   * @returns {Promise<Invoice>} The result of get or create guest invoice
+   */
   async getOrCreateGuestInvoice(
     bookingId: string,
     guestUserId: string,
@@ -91,5 +94,16 @@ export const invoiceService = {
       invoiceNumber,
     });
     return invoice;
-  },
-};
+  }
+
+  /**
+   * @description Find by booking and type invoice record
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  findByBookingAndTypeInvoiceRecord(...args: Parameters<typeof invoiceRepository.findByBookingAndType>) {
+    return invoiceRepository.findByBookingAndType(...args);
+  }
+}
+
+export const invoiceService = new InvoiceService();

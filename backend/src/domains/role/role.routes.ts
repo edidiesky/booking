@@ -2,67 +2,53 @@
 import { Router } from "express";
 import { authenticate, authorize, requireTenantMember } from "../../middleware/auth.middleware";
 import { requirePermission } from "../../middleware/require-permission.middleware";
-import {
-  ListRolesHandler,
-  GetTenantRolesHandler,
-  GetTenantRoleListHandler,
-  GetRoleDetailHandler,
-  CreateCustomRoleHandler,
-  UpdateRolePermissionsHandler,
-  GetUserRoleHandler,
-  AssignRoleHandler,
-  RevokeRoleHandler,
-  GrantUserPermissionHandler,
-  GetUserPermissionsHandler,
-  RevokeUserPermissionHandler,
-  GetResolvedPermissionsHandler,
-} from "./role.controller";
+import { roleController } from "./role.controller";
 
 const router = Router();
 
-router.get("/", authenticate, ListRolesHandler);
+router.get("/", authenticate, roleController.listRoles);
 
 router.get(
   "/tenant",
   authenticate,
   requireTenantMember,
   requirePermission("role", "read"),
-  GetTenantRolesHandler,
+  roleController.getTenantRoles,
 );
 router.get(
   "/tenant/list",
   authenticate,
   requireTenantMember,
   requirePermission("role", "read"),
-  GetTenantRoleListHandler,
+  roleController.getTenantRoleList,
 );
 router.get(
   "/tenant/roles/:roleId",
   authenticate,
   requireTenantMember,
   requirePermission("role", "read"),
-  GetRoleDetailHandler,
+  roleController.getRoleDetail,
 );
 router.get(
   "/tenant/users/:userId",
   authenticate,
   requireTenantMember,
   requirePermission("role", "read"),
-  GetUserRoleHandler,
+  roleController.getUserRole,
 );
 router.get(
   "/tenant/users/:userId/permissions",
   authenticate,
   requireTenantMember,
   requirePermission("permission", "read"),
-  GetUserPermissionsHandler,
+  roleController.getUserPermissions,
 );
 router.get(
   "/tenant/users/:userId/permissions/resolved",
   authenticate,
   requireTenantMember,
   requirePermission("permission", "read"),
-  GetResolvedPermissionsHandler,
+  roleController.getResolvedPermissions,
 );
 
 router.post(
@@ -71,7 +57,7 @@ router.post(
   requireTenantMember,
   authorize("host:admin"),
   requirePermission("permission", "assign"),
-  CreateCustomRoleHandler,
+  roleController.createCustomRole,
 );
 router.patch(
   "/tenant/roles/:roleId/permissions",
@@ -79,7 +65,7 @@ router.patch(
   requireTenantMember,
   authorize("host:admin"),
   requirePermission("permission", "assign"),
-  UpdateRolePermissionsHandler,
+  roleController.updateRolePermissions,
 );
 router.post(
   "/tenant/assign",
@@ -87,7 +73,7 @@ router.post(
   requireTenantMember,
   authorize("host:admin"),
   requirePermission("role", "assign"),
-  AssignRoleHandler,
+  roleController.assignRole,
 );
 router.delete(
   "/tenant/users/:userId/revoke",
@@ -95,7 +81,7 @@ router.delete(
   requireTenantMember,
   authorize("host:admin"),
   requirePermission("role", "revoke"),
-  RevokeRoleHandler,
+  roleController.revokeRole,
 );
 router.post(
   "/tenant/users/permissions",
@@ -103,7 +89,7 @@ router.post(
   requireTenantMember,
   authorize("host:admin"),
   requirePermission("permission", "assign"),
-  GrantUserPermissionHandler,
+  roleController.grantUserPermission,
 );
 router.delete(
   "/tenant/users/:userId/permissions/:permissionId",
@@ -111,7 +97,7 @@ router.delete(
   requireTenantMember,
   authorize("host:admin"),
   requirePermission("permission", "revoke"),
-  RevokeUserPermissionHandler,
+  roleController.revokeUserPermission,
 );
 
 export default router;

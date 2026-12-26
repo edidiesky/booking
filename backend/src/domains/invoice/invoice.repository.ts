@@ -26,20 +26,36 @@ const PREFIX_BY_TYPE: Record<InvoiceType, string> = {
   host_statement: "PAY",
 };
 
-export const invoiceRepository = {
+export class InvoiceRepository {
+  /**
+   * @description Find by booking and type
+   * @param {string} bookingId - Booking id
+   * @param {InvoiceType} type - Type
+   * @returns {Promise<Invoice | null>} The query result
+   */
   async findByBookingAndType(bookingId: string, type: InvoiceType): Promise<Invoice | null> {
     return queryOne<Invoice>(
       `SELECT * FROM invoices WHERE booking_id = $1 AND type = $2`,
       [bookingId, type],
     );
-  },
-  
+  }
+
+  /**
+   * @description Reserve invoice number
+   * @param {InvoiceType} type - Type
+   * @returns {Promise<string>} The query result
+   */
   async reserveInvoiceNumber(type: InvoiceType): Promise<string> {
     const row = await queryOne<{ nextval: string }>(`SELECT nextval('${SEQUENCE_BY_TYPE[type]}')`);
     const seq = row?.nextval ?? "0";
     return `${PREFIX_BY_TYPE[type]}-${new Date().getFullYear()}-${seq.padStart(6, "0")}`;
-  },
+  }
 
+  /**
+   * @description Insert invoice
+   * @param {object} data - Data
+   * @returns {Promise<Invoice>} The query result
+   */
   async insert(data: {
     invoiceNumber: string;
     type:          InvoiceType;
@@ -63,5 +79,7 @@ export const invoiceRepository = {
       trackError("invoice_create_failed", "invoice_repository", "high");
       throw err;
     }
-  },
-};
+  }
+}
+
+export const invoiceRepository = new InvoiceRepository();

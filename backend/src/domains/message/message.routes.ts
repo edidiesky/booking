@@ -1,11 +1,7 @@
 import { Router } from "express";
 import { authenticate } from "../../middleware/auth.middleware";
 import { validate } from "../../middleware/validate.middleware";
-import {
-  GetMessagesHandler,
-  SendMessageHandler,
-  MarkConversationReadHandler,
-} from "./message.controller";
+import { messageController } from "./message.controller";
 import { sendMessageSchema } from "./message.validator";
 import { listQuerySchema } from "../conversation/conversation.validator";
 
@@ -15,18 +11,18 @@ messageRouter.get(
   "/:conversationId/messages",
   authenticate,
   validate(listQuerySchema, "query"),
-  GetMessagesHandler,
+  messageController.getMessages,
 );
 messageRouter.post(
   "/:conversationId/messages",
   authenticate,
   validate(sendMessageSchema),
-  SendMessageHandler,
+  messageController.sendMessage,
 );
 messageRouter.patch(
   "/:conversationId/read",
   authenticate,
-  MarkConversationReadHandler,
+  messageController.markConversationRead,
 );
 
 export default messageRouter;

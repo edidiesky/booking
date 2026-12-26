@@ -127,7 +127,13 @@ export interface AuditEventFilters {
   occurredBefore?: Date;
 }
 
-export const auditEventRepository = {
+export class AuditEventRepository {
+  /**
+   * @description Record audit event
+   * @param {RecordAuditEventInput} input - Input
+   * @param {PoolClient} client - Client
+   * @returns {Promise<AuditEventRow>} The query result
+   */
   async record(
     input: RecordAuditEventInput,
     client: PoolClient,
@@ -173,7 +179,15 @@ export const auditEventRepository = {
       ],
     );
     return rows[0];
-  },
+  }
+
+  /**
+   * @description List audit events
+   * @param {AuditEventFilters} filters - Filters
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns {Promise<AuditEventRow[]>} The query result
+   */
   async list(
     filters: AuditEventFilters,
     page: number,
@@ -188,8 +202,13 @@ export const auditEventRepository = {
        LIMIT $${limitIdx} OFFSET $${offsetIdx}`,
       params,
     );
-  },
+  }
 
+  /**
+   * @description Count audit event
+   * @param {AuditEventFilters} filters - Filters
+   * @returns {Promise<number>} The query result
+   */
   async count(filters: AuditEventFilters): Promise<number> {
     const { clause, params } = auditWhere(filters);
     const row = await queryOne<{ count: number }>(
@@ -197,27 +216,34 @@ export const auditEventRepository = {
       params,
     );
     return row?.count ?? 0;
-  },
-  // Single-event fetch by id, deliberately separate from list()'s
-  // structured-filter surface, "get me event X" and "filter events by
-  // Y" are different real operations, not the same thing with a
-  // narrower filter. tenantId still required, RLS aside, this is a
-  // real, explicit belt-and-suspenders check at the query level too.
+  }
+
+  /**
+   * @description Get by id
+   * @param {string} id - Id
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<AuditEventRow | null>} The query result
+   */
   async getById(id: string, tenantId: string): Promise<AuditEventRow | null> {
     return queryOne<AuditEventRow>(
       `SELECT * FROM audit_events WHERE id = $1 AND tenant_id = $2`,
       [id, tenantId],
     );
-  },
+  }
 
-  // The one exception to append-only, a narrow, auditable-itself
-  // operation. See migration 048's erase_audit_identity function, this
-  // just calls it, doesn't reimplement it.
+  /**
+   * @description The one exception to append-only, a narrow, auditable-itself operation.
+   * @param {string} userId - User id
+   * @param {PoolClient} client - Client
+   * @returns {Promise<number>} The query result
+   */
   async eraseIdentity(userId: string, client: PoolClient): Promise<number> {
     const result = await client.query<{ erase_audit_identity: number }>(
       `SELECT erase_audit_identity($1)`,
       [userId],
     );
     return result.rows[0]?.erase_audit_identity ?? 0;
-  },
-};
+  }
+}
+
+export const auditEventRepository = new AuditEventRepository();

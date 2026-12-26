@@ -30,6 +30,8 @@ import { sessionRepository } from "../session/session.repository";
 import { idleTrackingRepository } from "./idleTracking.repository";
 import { instrumentService } from "../../utils/instrumentService";
 import { measureAuthOp } from "../../utils/metrics";
+import type { OnboardingState, SessionDeviceMeta, InitiateOnboardingInput, ConfirmEmailInput, RegisterGuestInput, RegisterHostInput, LoginInput, AuthTokens } from "./auth.dto";
+export type { SessionDeviceMeta, InitiateOnboardingInput, ConfirmEmailInput, RegisterGuestInput, RegisterHostInput, LoginInput, AuthTokens };
 
 const googleClient = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID,
@@ -50,23 +52,6 @@ const refreshKey = (token: string) => `refresh:${token}`;
 const blocklistKey = (userId: string) => `blocklist:${userId}`;
 const passwordResetKey = (token: string) => `password-reset:${token}`;
 
-interface OnboardingState {
-  step: "email_sent" | "email_verified" | "complete";
-  passwordHash: string;
-  token?: string;
-  tokenExpiresAt?: number;
-}
-
-export type SessionDeviceMeta = {
-  deviceLabel: string;
-  deviceType: "desktop" | "mobile" | "tablet" | "unknown";
-  os: string | null;
-  browser: string | null;
-  ipAddress: string;
-  city: string | null;
-  country: string | null;
-};
-
 function signAccessToken(
   payload: JWTPayload,
   sessionId: string,
@@ -83,47 +68,12 @@ function signAccessToken(
   );
 }
 
-export interface InitiateOnboardingInput {
-  email: string;
-  password: string;
-}
-
-export interface ConfirmEmailInput {
-  email: string;
-  token: string;
-}
-
-export interface RegisterGuestInput {
-  email: string;
-  firstName: string;
-  lastName: string;
-  phone?: string;
-}
-
-export interface RegisterHostInput extends RegisterGuestInput {
-  tenantName: string;
-  tenantSlug: string;
-  platformFeePct?: number;
-}
-
-export interface LoginInput {
-  email: string;
-  password: string;
-}
-
-export interface AuthTokens {
-  accessToken: string;
-  refreshToken: string;
-  user: {
-    id: string;
-    firstName?: string;
-    lastName?: string;
-    userType: UserType;
-    tenantId?: string;
-  };
-}
-
 export class AuthService {
+  /**
+   * @description Initiate onboarding
+   * @param {InitiateOnboardingInput} input - Input
+   * @returns {Promise<{ message: string; debug?: string }>} The result of initiate onboarding
+   */
   async initiateOnboarding(
     input: InitiateOnboardingInput,
   ): Promise<{ message: string; debug?: string }> {
@@ -174,6 +124,11 @@ export class AuthService {
     };
   }
 
+  /**
+   * @description Confirm email
+   * @param {ConfirmEmailInput} input - Input
+   * @returns {Promise<void>} Nothing
+   */
   async confirmEmail(input: ConfirmEmailInput): Promise<void> {
     const email = input.email.toLowerCase().trim();
     const raw = await redisClient.get(onboardingKey(email));
@@ -207,6 +162,12 @@ export class AuthService {
     });
   }
 
+  /**
+   * @description Register guest
+   * @param {RegisterGuestInput} input - Input
+   * @param {SessionDeviceMeta} [device] - Device
+   * @returns {Promise<AuthTokens>} The result of register guest
+   */
   async registerGuest(
     input: RegisterGuestInput,
     device?: SessionDeviceMeta,
@@ -308,6 +269,12 @@ export class AuthService {
     );
   }
 
+  /**
+   * @description Register host
+   * @param {RegisterHostInput} input - Input
+   * @param {SessionDeviceMeta} [device] - Device
+   * @returns {Promise<AuthTokens>} The result of register host
+   */
   async registerHost(
     input: RegisterHostInput,
     device?: SessionDeviceMeta,
@@ -459,6 +426,11 @@ export class AuthService {
     );
   }
 
+  /**
+   * @description Refresh token
+   * @param {string} token - Token
+   * @returns {Promise<{ accessToken: string; refreshToken: string }>} The result of refresh token
+   */
   async refreshToken(
     token: string,
   ): Promise<{ accessToken: string; refreshToken: string }> {
@@ -517,6 +489,15 @@ export class AuthService {
 
     return { accessToken, refreshToken: newRefreshToken };
   }
+
+  /**
+   * @description Logout auth
+   * @param {string} userId - User id
+   * @param {string} accessToken - Access token
+   * @param {string} [refreshToken] - Refresh token
+   * @param {string} [sessionId] - Session id
+   * @returns {Promise<void>} Nothing
+   */
   async logout(
     userId: string,
     accessToken: string,
@@ -572,6 +553,11 @@ export class AuthService {
     });
   }
 
+  /**
+   * @description Resend otp
+   * @param {string} email - Email
+   * @returns {Promise<{ message: string; debug?: string }>} The result of resend otp
+   */
   async resendOtp(email: string): Promise<{ message: string; debug?: string }> {
     const normalised = email.toLowerCase().trim();
     const raw = await redisClient.get(onboardingKey(normalised));
@@ -616,6 +602,15 @@ export class AuthService {
     };
   }
 
+  /**
+   * @description _build tokens
+   * @param {string} userId - User id
+   * @param {UserType} userType - User type
+   * @param {string} name - Name
+   * @param {string | undefined} tenantId - Tenant id
+   * @param {SessionDeviceMeta} [device] - Device
+   * @returns {Promise<AuthTokens>} The result of _build tokens
+   */
   async _buildTokens(
     userId: string,
     userType: UserType,
@@ -673,6 +668,12 @@ export class AuthService {
     };
   }
 
+  /**
+   * @description Change password
+   * @param {string} userId - User id
+   * @param {unknown} body - Body
+   * @returns The result of change password
+   */
   async changePassword(userId: string, body: unknown) {
     const schema = Joi.object({
       currentPassword: Joi.string().required(),
@@ -705,7 +706,11 @@ export class AuthService {
     return { message: "Password changed." };
   }
 
-  // request password reset
+  /**
+   * @description request password reset
+   * @param {string} email - Email
+   * @returns The result of request password reset
+   */
   async requestPasswordReset(email: string) {
     const schema = Joi.object({ email: Joi.string().email().required() });
     const { error, value } = schema.validate({ email });
@@ -748,6 +753,11 @@ export class AuthService {
     };
   }
 
+  /**
+   * @description Confirm password reset
+   * @param {unknown} body - Body
+   * @returns The result of confirm password reset
+   */
   async confirmPasswordReset(body: unknown) {
     const schema = Joi.object({
       token: Joi.string().required(),
@@ -809,6 +819,12 @@ export class AuthService {
       message: "Password reset. You can now sign in with your new password.",
     };
   }
+
+  /**
+   * @description Login auth
+   * @param {LoginInput} input - Input
+   * @returns The result of login
+   */
   async login(
     input: LoginInput,
   ): Promise<
@@ -937,7 +953,7 @@ export class AuthService {
         otp,
       });
     } else {
-      await publishNotifyAuthOtp({
+      void publishNotifyAuthOtp({
         notificationId: uuid(),
         email: user.email,
         otp,
@@ -959,6 +975,13 @@ export class AuthService {
     };
   }
 
+  /**
+   * @description Verify login email otp
+   * @param {string} email - Email
+   * @param {string} code - Code
+   * @param {SessionDeviceMeta} [device] - Device
+   * @returns {Promise<AuthTokens>} The result of verify login email otp
+   */
   async verifyLoginEmailOtp(
     email: string,
     code: string,
@@ -1091,6 +1114,13 @@ export class AuthService {
     );
   }
 
+  /**
+   * @description Verify two factor login
+   * @param {string} challengeToken - Challenge token
+   * @param {string} code - Code
+   * @param {SessionDeviceMeta} [device] - Device
+   * @returns {Promise<AuthTokens>} The result of verify two factor login
+   */
   async verifyTwoFactorLogin(
     challengeToken: string,
     code: string,
@@ -1193,6 +1223,12 @@ export class AuthService {
     );
   }
 
+  /**
+   * @description Disable two factor
+   * @param {string} userId - User id
+   * @param {string} password - Password
+   * @returns The result of disable two factor
+   */
   async disableTwoFactor(userId: string, password: string) {
     const user = await userRepository.findByIdWithSecrets(userId);
     if (!user) throw AppError.notFound("User.");
@@ -1220,6 +1256,12 @@ export class AuthService {
     return { message: "Two-factor authentication disabled." };
   }
 
+  /**
+   * @description Verify and enable two factor
+   * @param {string} userId - User id
+   * @param {string} token - Token
+   * @returns The result of verify and enable two factor
+   */
   async verifyAndEnableTwoFactor(userId: string, token: string) {
     const user = await userRepository.findByIdWithSecrets(userId);
     if (!user) throw AppError.notFound("User.");
@@ -1283,6 +1325,12 @@ export class AuthService {
 
     return { message: "Two-factor authentication enabled.", backupCodes };
   }
+
+  /**
+   * @description Setup two factor
+   * @param {string} userId - User id
+   * @returns The result of setup two factor
+   */
   async setupTwoFactor(userId: string) {
     const user = await userRepository.findByIdWithSecrets(userId);
     if (!user) throw AppError.notFound("User.");
@@ -1301,6 +1349,14 @@ export class AuthService {
 
     return { secret, qrCodeDataUrl };
   }
+
+  /**
+   * @description Login with google
+   * @param {string} code - Code
+   * @param {string} codeVerifier - Code verifier
+   * @param {SessionDeviceMeta} [device] - Device
+   * @returns {Promise<AuthTokens>} The result of login with google
+   */
   async loginWithGoogle(
     code: string,
     codeVerifier: string,

@@ -1,55 +1,38 @@
 import { Router } from "express";
 import { authenticate } from "../../middleware/auth.middleware";
 import { authorize } from "../../middleware/auth.middleware";
-import {
-  ListGuestsHandler,
-  ListAdministratorsHandler,
-  PromoteAdministratorHandler,
-  DemoteAdministratorHandler,
-  ListAuditLogsHandler,
-  ListPropertiesAdminHandler,
-  ListBookingsAdminHandler,
-  ListPaymentsAdminHandler,
-  GetCalendarAdminHandler,
-  GetTenantActivityHandler,
-  GetPlatformStatsHandler,
-  ListNotificationsAdminHandler,
-  GetAdminRevenueTrendHandler,
-  ListEscrowHandler,
-  GetEscrowStatsHandler,
-  GetGanttBookingsInRangeHandler,
-} from "./admin.controller";
+import { adminController } from "./admin.controller";
 import { requirePermission } from "../../middleware/require-permission.middleware";
 
 const router = Router();
 router.use(authenticate, authorize("platform:admin"));
-router.get("/stats", GetPlatformStatsHandler);
-router.get("/properties", ListPropertiesAdminHandler);
-router.get("/bookings", ListBookingsAdminHandler);
-router.get("/payments", ListPaymentsAdminHandler);
-router.get("/calendar", GetCalendarAdminHandler);
-router.get("/guests", ListGuestsHandler);
-router.get("/audit-logs", ListAuditLogsHandler);
-router.get("/notifications", ListNotificationsAdminHandler);
+router.get("/stats", adminController.getPlatformStats);
+router.get("/properties", adminController.listPropertiesAdmin);
+router.get("/bookings", adminController.listBookingsAdmin);
+router.get("/payments", adminController.listPaymentsAdmin);
+router.get("/calendar", adminController.getCalendarAdmin);
+router.get("/guests", adminController.listGuests);
+router.get("/audit-logs", adminController.listAuditLogs);
+router.get("/notifications", adminController.listNotificationsAdmin);
 router.get(
   "/revenue-trend",
   requirePermission("payment", "read"),
-  GetAdminRevenueTrendHandler,
+  adminController.getAdminRevenueTrend,
 );
-router.get("/administrators", ListAdministratorsHandler);
-router.get("/escrow", requirePermission("escrow", "read"), ListEscrowHandler);
+router.get("/administrators", adminController.listAdministrators);
+router.get("/escrow", requirePermission("escrow", "read"), adminController.listEscrow);
 router.get(
   "/escrow/stats",
   requirePermission("escrow", "read"),
-  GetEscrowStatsHandler,
+  adminController.getEscrowStats,
 );
 router.get(
   "/gantt/bookings-in-range",
   requirePermission("booking", "read"),
-  GetGanttBookingsInRangeHandler,
+  adminController.getGanttBookingsInRange,
 );
-router.post("/administrators/:userId/promote", PromoteAdministratorHandler);
-router.post("/administrators/:userId/demote", DemoteAdministratorHandler);
-router.get("/tenants/:tenantId/activity", GetTenantActivityHandler);
+router.post("/administrators/:userId/promote", adminController.promoteAdministrator);
+router.post("/administrators/:userId/demote", adminController.demoteAdministrator);
+router.get("/tenants/:tenantId/activity", adminController.getTenantActivity);
 
 export default router;

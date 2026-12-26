@@ -16,24 +16,50 @@ import {
 import { query, requestContext, withTransaction } from "@booking/shared";
 import { auditRepository } from "../audit/audit.repository";
 import { auditEventRepository } from "../audit/auditEvent.repository";
+import { jobRepository } from "@booking/shared";
+import { outboxRepository } from "@booking/shared";
 const SEED_WINDOW_DAYS = 365;
 
 const PUBLISH_BLOCKED_MESSAGE =
   "Add at least one active room type before publishing this property.";
 
 export class PropertyService {
+  /**
+   * @description List public properties
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns The result of list public properties
+   */
   async listPublicProperties(page: number, limit: number) {
     return propertyRepository.listPublicPropertiesWithRoomTypes(page, limit);
   }
 
+  /**
+   * @description Search properties
+   * @param {PropertySearchFilters} filters - Filters
+   * @returns The result of search properties
+   */
   async searchProperties(filters: PropertySearchFilters) {
     return propertyRepository.searchPublicProperties(filters);
   }
 
+  /**
+   * @description List tenant properties
+   * @param {string} tenantId - Tenant id
+   * @param {number} page - Page
+   * @param {number} limit - Limit
+   * @returns The result of list tenant properties
+   */
   async listTenantProperties(tenantId: string, page: number, limit: number) {
     return propertyRepository.listProperties(tenantId, page, limit);
   }
 
+  /**
+   * @description Get property by id
+   * @param {string} propertyId - Property id
+   * @param {string} [tenantId] - Tenant id
+   * @returns The result of get property by id
+   */
   async getPropertyById(propertyId: string, tenantId?: string) {
     const property = await propertyRepository.findPropertyById(
       propertyId,
@@ -44,6 +70,12 @@ export class PropertyService {
     return { ...property, roomTypes };
   }
 
+  /**
+   * @description Create property
+   * @param {string} tenantId - Tenant id
+   * @param {object} body - Body
+   * @returns The result of create property
+   */
   async createProperty(
     tenantId: string,
     body: {
@@ -141,6 +173,13 @@ export class PropertyService {
     });
   }
 
+  /**
+   * @description Create room type
+   * @param {string} tenantId - Tenant id
+   * @param {string} propertyId - Property id
+   * @param {object} body - Body
+   * @returns The result of create room type
+   */
   async createRoomType(
     tenantId: string,
     propertyId: string,
@@ -215,6 +254,14 @@ export class PropertyService {
     return roomType;
   }
 
+  /**
+   * @description Seed calendar
+   * @param {string} tenantId - Tenant id
+   * @param {string} roomTypeId - Room type id
+   * @param {string} startDate - Start date
+   * @param {string} endDate - End date
+   * @returns Nothing
+   */
   async seedCalendar(
     tenantId: string,
     roomTypeId: string,
@@ -236,6 +283,15 @@ export class PropertyService {
     });
   }
 
+  /**
+   * @description Set date block
+   * @param {string} tenantId - Tenant id
+   * @param {string} roomTypeId - Room type id
+   * @param {string} startDate - Start date
+   * @param {string} endDate - End date
+   * @param {boolean} block - Block
+   * @returns Nothing
+   */
   async setDateBlock(
     tenantId: string,
     roomTypeId: string,
@@ -264,6 +320,13 @@ export class PropertyService {
     }
   }
 
+  /**
+   * @description Get availability
+   * @param {string} roomTypeId - Room type id
+   * @param {string} checkIn - Check in
+   * @param {string} checkOut - Check out
+   * @returns The result of get availability
+   */
   async getAvailability(roomTypeId: string, checkIn: string, checkOut: string) {
     return availabilityRepository.getAvailability(
       roomTypeId,
@@ -272,7 +335,12 @@ export class PropertyService {
     );
   }
 
-  // property.service.ts, corrected
+  /**
+   * @description property.service.ts, corrected
+   * @param {string} roomTypeId - Room type id
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get room type detail
+   */
   async getRoomTypeDetail(roomTypeId: string, tenantId: string) {
     const roomType = await propertyRepository.findRoomTypeById(
       roomTypeId,
@@ -298,8 +366,13 @@ export class PropertyService {
 
     return { roomType, occupant: occupant[0] ?? null };
   }
-  // property.service.ts, add this method to the exported object
 
+  /**
+   * @description property.service.ts, add this method to the exported object
+   * @param {string} propertyId - Property id
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get property detail
+   */
   async getPropertyDetail(propertyId: string, tenantId: string) {
     const property = await propertyRepository.findPropertyById(
       propertyId,
@@ -337,6 +410,13 @@ export class PropertyService {
     };
   }
 
+  /**
+   * @description Update room type
+   * @param {string} tenantId - Tenant id
+   * @param {string} roomTypeId - Room type id
+   * @param {object} body - Body
+   * @returns The result of update room type
+   */
   async updateRoomType(
     tenantId: string,
     roomTypeId: string,
@@ -380,6 +460,15 @@ export class PropertyService {
 
     return updated;
   }
+
+  /**
+   * @description Update property
+   * @param {string} tenantId - Tenant id
+   * @param {string} propertyId - Property id
+   * @param {string} userId - User id
+   * @param {object} body - Body
+   * @returns The result of update property
+   */
   async updateProperty(
     tenantId: string,
     propertyId: string,
@@ -462,8 +551,124 @@ export class PropertyService {
 
     return updated;
   }
-}
 
+  /**
+   * @description List properties with room types
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  listPropertiesWithRoomTypes(...args: Parameters<typeof propertyRepository.listPropertiesWithRoomTypes>) {
+    return propertyRepository.listPropertiesWithRoomTypes(...args);
+  }
+
+  /**
+   * @description Count for tenant
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  countForTenant(...args: Parameters<typeof propertyRepository.countForTenant>) {
+    return propertyRepository.countForTenant(...args);
+  }
+
+  /**
+   * @description Get stats for tenant
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  getStatsForTenant(...args: Parameters<typeof propertyRepository.getStatsForTenant>) {
+    return propertyRepository.getStatsForTenant(...args);
+  }
+
+  /**
+   * @description Find property with room types
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  findPropertyWithRoomTypes(...args: Parameters<typeof propertyRepository.findPropertyWithRoomTypes>) {
+    return propertyRepository.findPropertyWithRoomTypes(...args);
+  }
+
+  /**
+   * @description Find property by id property record
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  findPropertyByIdPropertyRecord(...args: Parameters<typeof propertyRepository.findPropertyById>) {
+    return propertyRepository.findPropertyById(...args);
+  }
+
+  /**
+   * @description Set state job
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  setStateJob(...args: Parameters<typeof jobRepository.setState>) {
+    return jobRepository.setState(...args);
+  }
+
+  /**
+   * @description Publish to queue job
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  publishToQueueJob(...args: Parameters<typeof jobRepository.publishToQueue>) {
+    return jobRepository.publishToQueue(...args);
+  }
+
+  /**
+   * @description Set room sort mode
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  setRoomSortMode(...args: Parameters<typeof propertyRepository.setRoomSortMode>) {
+    return propertyRepository.setRoomSortMode(...args);
+  }
+
+  /**
+   * @description Reorder room types
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  reorderRoomTypes(...args: Parameters<typeof propertyRepository.reorderRoomTypes>) {
+    return propertyRepository.reorderRoomTypes(...args);
+  }
+
+  /**
+   * @description Record audit entry
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  logAudit(...args: Parameters<typeof auditRepository.log>) {
+    return auditRepository.log(...args);
+  }
+
+  /**
+   * @description Set gantt max visible rooms
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  setGanttMaxVisibleRooms(...args: Parameters<typeof propertyRepository.setGanttMaxVisibleRooms>) {
+    return propertyRepository.setGanttMaxVisibleRooms(...args);
+  }
+
+  /**
+   * @description Delete property
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  deleteProperty(...args: Parameters<typeof propertyRepository.deleteProperty>) {
+    return propertyRepository.deleteProperty(...args);
+  }
+
+  /**
+   * @description Create outbox event
+   * @param {...unknown} args - Forwarded to the repository
+   * @returns The repository result
+   */
+  createOutboxEvent(...args: Parameters<typeof outboxRepository.create>) {
+    return outboxRepository.create(...args);
+  }
+}
 
 export const propertyService = instrumentService(
   new PropertyService(),

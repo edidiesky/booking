@@ -1,4 +1,4 @@
-import Joi from "joi";
+
 import { permissionRepository } from "./permission.repository";
 import { rolePermissionRepository } from "../role/role-permission.repository";
 import { roleRepository } from "../role/role.repository";
@@ -9,22 +9,17 @@ import logger from "../../utils/logger";
 import { requestContext } from "../../context/requestContext";
 import { auditEventRepository } from "../audit/auditEvent.repository";
 import { withTransaction } from "@booking/shared";
-
-const addPermissionToRoleSchema = Joi.object({
-  roleId: Joi.string().uuid().required(),
-  permissionId: Joi.string().uuid().required(),
-});
-
-const removePermissionFromRoleSchema = Joi.object({
-  roleId: Joi.string().uuid().required(),
-  permissionId: Joi.string().uuid().required(),
-});
+import { addPermissionToRoleSchema, removePermissionFromRoleSchema } from "./permission.validator";
 
 function ctx() {
   return requestContext.get() ?? {};
 }
 
-export const permissionService = {
+export class PermissionService {
+  /**
+   * @description List all
+   * @returns The result of list all
+   */
   async listAll() {
     const permissions = await permissionRepository.findAll();
     logger.info("permissions_listed", {
@@ -33,8 +28,13 @@ export const permissionService = {
       ...ctx(),
     });
     return permissions;
-  },
+  }
 
+  /**
+   * @description Get by role
+   * @param {string} roleId - Role id
+   * @returns The result of get by role
+   */
   async getByRole(roleId: string) {
     const role = await roleRepository.findById(roleId);
     if (!role) throw AppError.notFound("Role.");
@@ -52,8 +52,15 @@ export const permissionService = {
       ...ctx(),
     });
     return perms;
-  },
+  }
 
+  /**
+   * @description Add permission to role
+   * @param {unknown} body - Body
+   * @param {string} requestingUserId - Requesting user id
+   * @param {string} [tenantId] - Tenant id
+   * @returns Nothing
+   */
   async addPermissionToRole(
     body: unknown,
     requestingUserId: string,
@@ -118,8 +125,15 @@ export const permissionService = {
       permissionId,
       ...ctx(),
     });
-  },
+  }
 
+  /**
+   * @description Remove permission from role
+   * @param {unknown} body - Body
+   * @param {string} requestingUserId - Requesting user id
+   * @param {string} [tenantId] - Tenant id
+   * @returns Nothing
+   */
   async removePermissionFromRole(
     body: unknown,
     requestingUserId: string,
@@ -178,5 +192,7 @@ export const permissionService = {
       permissionId,
       ...ctx(),
     });
-  },
-};
+  }
+}
+
+export const permissionService = new PermissionService();

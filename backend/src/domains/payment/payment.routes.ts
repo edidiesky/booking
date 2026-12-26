@@ -5,13 +5,7 @@ import {
   requireTenantMember,
 } from "../../middleware/auth.middleware";
 import { validate } from "../../middleware/validate.middleware";
-import {
-  GetPaymentByBookingHandler,
-  GetTenantPaymentsHandler,
-  GetTenantPaymentStatsHandler,
-  InitializePaymentHandler,
-  ExportTenantPaymentsHandler,
-} from "./payment.controller";
+import { paymentController } from "./payment.controller";
 import { requirePermission } from "../../middleware/require-permission.middleware";
 import { tenantPaymentsQuerySchema } from "./payment.validator";
 import { paymentInitTimer } from "../../middleware/payment-init-timer.middleware";
@@ -29,30 +23,30 @@ router.post(
   authenticate,
   validate(initPaymentSchema),
   paymentInitTimer,
-  InitializePaymentHandler,
+  paymentController.initializePayment,
 );
-router.get("/booking/:bookingId", authenticate, GetPaymentByBookingHandler);
+router.get("/booking/:bookingId", authenticate, paymentController.getPaymentByBooking);
 router.get(
   "/tenant",
   authenticate,
   requireTenantMember,
   requirePermission("payment", "read"),
   validate(tenantPaymentsQuerySchema, "query"),
-  GetTenantPaymentsHandler,
+  paymentController.getTenantPayments,
 );
 router.get(
   "/tenant/stats",
   authenticate,
   requireTenantMember,
   requirePermission("payment", "read"),
-  GetTenantPaymentStatsHandler,
+  paymentController.getTenantPaymentStats,
 );
 router.post(
   "/tenant/export",
   authenticate,
   requireTenantMember,
   requirePermission("report", "export"),
-  ExportTenantPaymentsHandler,
+  paymentController.exportTenantPayments,
 );
 
 

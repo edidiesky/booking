@@ -1,26 +1,7 @@
 import { Router } from "express";
 import { validate } from "../../middleware/validate.middleware";
 import { authenticate } from "../../middleware/auth.middleware";
-import {
-  InitiateOnboardingHandler,
-  ConfirmEmailHandler,
-  RegisterGuestHandler,
-  RegisterHostHandler,
-  LoginHandler,
-  RefreshTokenHandler,
-  LogoutHandler,
-  MeHandler,
-  ChangePasswordHandler,
-  RequestPasswordResetHandler,
-  ConfirmPasswordResetHandler,
-  ResendOtpHandler,
-  SetupTwoFactorHandler,
-  VerifyEnableTwoFactorHandler,
-  DisableTwoFactorHandler,
-  VerifyTwoFactorLoginHandler,
-  GoogleOAuthHandler,
-  VerifyLoginEmailOtpHandler,
-} from "./auth.controller";
+import { authController } from "./auth.controller";
 import {
   initiateSchema,
   confirmEmailSchema,
@@ -37,57 +18,57 @@ import {
 } from "./auth.validator";
 
 const router = Router();
-router.post("/oauth/google", validate(oauthGoogleSchema), GoogleOAuthHandler);
+router.post("/oauth/google", validate(oauthGoogleSchema), authController.googleOAuth);
 router.post(
   "/onboarding/initiate",
   validate(initiateSchema),
-  InitiateOnboardingHandler,
+  authController.initiateOnboarding,
 );
 router.post(
   "/onboarding/confirm",
   validate(confirmEmailSchema),
-  ConfirmEmailHandler,
+  authController.confirmEmail,
 );
-router.post("/onboarding/resend", validate(resendOtpSchema), ResendOtpHandler);
+router.post("/onboarding/resend", validate(resendOtpSchema), authController.resendOtp);
 router.post(
   "/register/guest",
   validate(registerGuestSchema),
-  RegisterGuestHandler,
+  authController.registerGuest,
 );
 router.post(
   "/register/host",
   validate(registerHostSchema),
-  RegisterHostHandler,
+  authController.registerHost,
 );
 router.post(
   "/login/verify-email-otp",
   validate(verifyLoginEmailOtpSchema),
-  VerifyLoginEmailOtpHandler,
+  authController.verifyLoginEmailOtp,
 );
-router.post("/login", validate(loginSchema), LoginHandler);
-router.post("/refresh", validate(refreshSchema), RefreshTokenHandler);
-router.post("/logout", authenticate, LogoutHandler);
-router.get("/me", authenticate, MeHandler);
-router.patch("/password", authenticate, ChangePasswordHandler);
-router.post("/password-reset/request", RequestPasswordResetHandler);
-router.post("/password-reset/confirm", ConfirmPasswordResetHandler);
-router.post("/2fa/setup", authenticate, SetupTwoFactorHandler);
+router.post("/login", validate(loginSchema), authController.login);
+router.post("/refresh", validate(refreshSchema), authController.refreshToken);
+router.post("/logout", authenticate, authController.logout);
+router.get("/me", authenticate, authController.me);
+router.patch("/password", authenticate, authController.changePassword);
+router.post("/password-reset/request", authController.requestPasswordReset);
+router.post("/password-reset/confirm", authController.confirmPasswordReset);
+router.post("/2fa/setup", authenticate, authController.setupTwoFactor);
 router.post(
   "/2fa/verify-enable",
   authenticate,
   validate(verifyEnableTwoFactorSchema),
-  VerifyEnableTwoFactorHandler,
+  authController.verifyEnableTwoFactor,
 );
 router.post(
   "/2fa/disable",
   authenticate,
   validate(disableTwoFactorSchema),
-  DisableTwoFactorHandler,
+  authController.disableTwoFactor,
 );
 router.post(
   "/2fa/verify-login",
   validate(verifyTwoFactorLoginSchema),
-  VerifyTwoFactorLoginHandler,
+  authController.verifyTwoFactorLogin,
 );
 
 export default router;

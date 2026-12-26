@@ -31,17 +31,33 @@ export interface Tenant {
   caddy_custom_route_id: string | null;
 }
 
-export const tenantRepository = {
+export class TenantRepository {
+  /**
+   * @description Find by slug
+   * @param {string} slug - Slug
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async findBySlug(slug: string): Promise<Tenant | null> {
     return queryOne<Tenant>(`SELECT * FROM tenants WHERE slug = $1 LIMIT 1`, [
       slug,
     ]);
-  },
+  }
 
+  /**
+   * @description Find by id
+   * @param {string} id - Id
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async findById(id: string): Promise<Tenant | null> {
     return queryOne<Tenant>(`SELECT * FROM tenants WHERE id = $1`, [id]);
-  },
+  }
 
+  /**
+   * @description Create tenant
+   * @param {object} data - Data
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Tenant>} The query result
+   */
   async create(
     data: {
       slug: string;
@@ -63,7 +79,14 @@ export const tenantRepository = {
       ? ((await client.query(sql, params)).rows[0] as Tenant)
       : await queryOne<Tenant>(sql, params);
     return row!;
-  },
+  }
+
+  /**
+   * @description Update settings
+   * @param {string} id - Id
+   * @param {Partial<TenantSettings>} settings - Settings
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async updateSettings(
     id: string,
     settings: Partial<TenantSettings>,
@@ -72,8 +95,14 @@ export const tenantRepository = {
       `UPDATE tenants SET settings = settings || $1::jsonb, updated_at = now() WHERE id = $2 RETURNING *`,
       [JSON.stringify(settings), id],
     );
-  },
+  }
 
+  /**
+   * @description Update profile
+   * @param {string} id - Id
+   * @param {object} data - Data
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async updateProfile(
     id: string,
     data: {
@@ -103,8 +132,14 @@ export const tenantRepository = {
         id,
       ],
     );
-  },
+  }
 
+  /**
+   * @description Update cancellation policy
+   * @param {string} id - Id
+   * @param {CancellationPolicyTier[]} policy - Policy
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async updateCancellationPolicy(
     id: string,
     policy: CancellationPolicyTier[],
@@ -113,23 +148,42 @@ export const tenantRepository = {
       `UPDATE tenants SET cancellation_policy = $1::jsonb, updated_at = now() WHERE id = $2 RETURNING *`,
       [JSON.stringify(policy), id],
     );
-  },
+  }
 
+  /**
+   * @description Slug exists
+   * @param {string} slug - Slug
+   * @returns {Promise<boolean>} The query result
+   */
   async slugExists(slug: string): Promise<boolean> {
     const row = await queryOne<{ count: string }>(
       `SELECT COUNT(*) AS count FROM tenants WHERE slug = $1`,
       [slug],
     );
     return parseInt(row?.count ?? "0", 10) > 0;
-  },
+  }
 
+  /**
+   * @description List all
+   * @param {unknown} [page] - Page
+   * @param {unknown} [limit] - Limit
+   * @returns {Promise<Tenant[]>} The query result
+   */
   async listAll(page = 1, limit = 20): Promise<Tenant[]> {
     const offset = (page - 1) * limit;
     return query<Tenant>(
       `SELECT * FROM tenants ORDER BY created_at DESC LIMIT $1 OFFSET $2`,
       [limit, offset],
     );
-  },
+  }
+
+  /**
+   * @description Update status
+   * @param {string} id - Id
+   * @param {TenantStatus} status - Status
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async updateStatus(
     id: string,
     status: TenantStatus,
@@ -139,7 +193,12 @@ export const tenantRepository = {
     if (client)
       return (await client.query<Tenant>(sql, [status, id])).rows[0] ?? null;
     return queryOne<Tenant>(sql, [status, id]);
-  },
+  }
+
+  /**
+   * @description Count all by status
+   * @returns {Promise<{ active: number; suspended: number; draft: number; }>} The query result
+   */
   async countAllByStatus(): Promise<{
     active: number;
     suspended: number;
@@ -161,15 +220,27 @@ export const tenantRepository = {
       suspended: Number(row?.suspended ?? 0),
       draft: Number(row?.draft ?? 0),
     };
-  },
+  }
 
+  /**
+   * @description Find by custom domain
+   * @param {string} domain - Domain
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async findByCustomDomain(domain: string): Promise<Tenant | null> {
     return queryOne<Tenant>(
       `SELECT * FROM tenants WHERE custom_domain = $1 LIMIT 1`,
       [domain],
     );
-  },
+  }
 
+  /**
+   * @description Set caddy subdomain route id
+   * @param {string} tenantId - Tenant id
+   * @param {string} routeId - Route id
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<void>} Nothing
+   */
   async setCaddySubdomainRouteId(
     tenantId: string,
     routeId: string,
@@ -181,8 +252,15 @@ export const tenantRepository = {
       return;
     }
     await query(sql, [routeId, tenantId]);
-  },
+  }
 
+  /**
+   * @description Set pending custom domain
+   * @param {string} tenantId - Tenant id
+   * @param {string} domain - Domain
+   * @param {string} verificationToken - Verification token
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async setPendingCustomDomain(
     tenantId: string,
     domain: string,
@@ -195,8 +273,15 @@ export const tenantRepository = {
        WHERE id = $3 RETURNING *`,
       [domain, verificationToken, tenantId],
     );
-  },
+  }
 
+  /**
+   * @description Mark custom domain verified
+   * @param {string} tenantId - Tenant id
+   * @param {string} caddyRouteId - Caddy route id
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async markCustomDomainVerified(
     tenantId: string,
     caddyRouteId: string,
@@ -212,15 +297,26 @@ export const tenantRepository = {
         null
       );
     return queryOne<Tenant>(sql, [caddyRouteId, tenantId]);
-  },
+  }
 
+  /**
+   * @description Mark custom domain failed
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<void>} Nothing
+   */
   async markCustomDomainFailed(tenantId: string): Promise<void> {
     await query(
       `UPDATE tenants SET custom_domain_status = 'failed', updated_at = now() WHERE id = $1`,
       [tenantId],
     );
-  },
+  }
 
+  /**
+   * @description Clear custom domain
+   * @param {string} tenantId - Tenant id
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async clearCustomDomain(
     tenantId: string,
     client?: PoolClient,
@@ -233,15 +329,27 @@ export const tenantRepository = {
     if (client)
       return (await client.query<Tenant>(sql, [tenantId])).rows[0] ?? null;
     return queryOne<Tenant>(sql, [tenantId]);
-  },
+  }
 
+  /**
+   * @description Find by subdomain
+   * @param {string} subdomain - Subdomain
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async findBySubdomain(subdomain: string): Promise<Tenant | null> {
     return queryOne<Tenant>(
       `SELECT * FROM tenants WHERE subdomain = $1 LIMIT 1`,
       [subdomain],
     );
-  },
+  }
 
+  /**
+   * @description Set subdomain
+   * @param {string} tenantId - Tenant id
+   * @param {string} subdomain - Subdomain
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async setSubdomain(
     tenantId: string,
     subdomain: string,
@@ -253,5 +361,7 @@ export const tenantRepository = {
         (await client.query<Tenant>(sql, [subdomain, tenantId])).rows[0] ?? null
       );
     return queryOne<Tenant>(sql, [subdomain, tenantId]);
-  },
-};
+  }
+}
+
+export const tenantRepository = new TenantRepository();

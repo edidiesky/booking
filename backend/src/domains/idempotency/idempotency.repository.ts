@@ -33,14 +33,29 @@ export interface ClaimResult {
   ownerToken: string;
 }
 
-export const idempotencyRepository = {
+export class IdempotencyRepository {
+  /**
+   * @description Build hash
+   * @param {string} method - Method
+   * @param {string} endpoint - Endpoint
+   * @param {string} userId - User id
+   * @param {Record<string, unknown>} body - Body
+   * @returns {string} The query result
+   */
   buildHash(method: string, endpoint: string, userId: string, body: Record<string, unknown>): string {
     return crypto
     .createHash("sha256")
     .update(JSON.stringify({ method, endpoint, userId, body }))
     .digest("hex");
-  },
+  }
 
+  /**
+   * @description Claim idempotency
+   * @param {string} requestHash - Request hash
+   * @param {string} endpoint - Endpoint
+   * @param {string} [userId] - User id
+   * @returns {Promise<ClaimResult | null>} The query result
+   */
   async claim(requestHash: string, endpoint: string, userId?: string): Promise<ClaimResult | null> {
     const ownerToken = randomUUID();
     const expiresAt  = new Date(Date.now() + TTL_MS);
@@ -91,8 +106,13 @@ export const idempotencyRepository = {
 
     idempotencyStateCounter.inc({ status: "conflict" });
     throw new IdempotencyConflictError();
-  },
+  }
 
+  /**
+   * @description Find idempotency
+   * @param {string} requestHash - Request hash
+   * @returns {Promise<IdempotencyKey | null>} The query result
+   */
   async find(requestHash: string): Promise<IdempotencyKey | null> {
     try {
       return await queryOne<IdempotencyKey>(
@@ -103,8 +123,16 @@ export const idempotencyRepository = {
       trackError("idempotency_lookup_failed", "idempotency_repository", "medium");
       return null;
     }
-  },
+  }
 
+  /**
+   * @description Mark completed
+   * @param {string} id - Id
+   * @param {string} ownerToken - Owner token
+   * @param {number} statusCode - Status code
+   * @param {Record<string, unknown>} responseBody - Response body
+   * @returns {Promise<boolean>} The query result
+   */
   async markCompleted(id: string, ownerToken: string, statusCode: number, responseBody: Record<string, unknown>): Promise<boolean> {
     const result = await queryOne<{ id: string }>(
       `UPDATE idempotency_keys
@@ -118,8 +146,15 @@ export const idempotencyRepository = {
       logger.warn("idempotency_mark_completed_lost_lease", { event: "idempotency_mark_completed_lost_lease", id });
     }
     return !!result;
-  },
+  }
 
+  /**
+   * @description Mark failed
+   * @param {string} id - Id
+   * @param {string} ownerToken - Owner token
+   * @param {string} reason - Reason
+   * @returns {Promise<boolean>} The query result
+   */
   async markFailed(id: string, ownerToken: string, reason: string): Promise<boolean> {
     const result = await queryOne<{ id: string }>(
       `UPDATE idempotency_keys
@@ -133,10 +168,16 @@ export const idempotencyRepository = {
       logger.warn("idempotency_mark_failed_lost_lease", { event: "idempotency_mark_failed_lost_lease", id });
     }
     return !!result;
-  },
+  }
 
+  /**
+   * @description Purge expired
+   * @returns {Promise<number>} The query result
+   */
   async purgeExpired(): Promise<number> {
     const result = await query<{ id: string }>(`DELETE FROM idempotency_keys WHERE expires_at < now() RETURNING id`);
     return result.length;
-  },
-};
+  }
+}
+
+export const idempotencyRepository = new IdempotencyRepository();

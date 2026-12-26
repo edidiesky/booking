@@ -1,5 +1,5 @@
 import { describe, it, expect, jest, beforeEach } from "@jest/globals";
-import { MarkUserNotificationReadHandler } from "./user-notification.controller";
+import { userNotificationController } from "./user-notification.controller";
 import { userNotificationRepository } from "./user-notification.repository";
 
 jest.mock("express-async-handler", () => ({
@@ -17,11 +17,11 @@ const response = () => {
 };
 const repo = userNotificationRepository as unknown as Mocked;
 
-beforeEach(() => {jest.clearAllMocks()});
+beforeEach(() => jest.clearAllMocks());
 
 describe("user notification controller", () => {
   it("scopes mark-as-read to the signed-in user", async () => {
-    await MarkUserNotificationReadHandler(
+    await userNotificationController.markUserNotificationRead(
       { params: { id: "n-1" }, user: { userId: "u-1" } } as never, response(), jest.fn(),
     );
 
@@ -31,7 +31,7 @@ describe("user notification controller", () => {
   it("rejects an anonymous caller", async () => {
     const next = jest.fn();
 
-    await MarkUserNotificationReadHandler({ params: { id: "n-1" } } as never, response(), next);
+    await userNotificationController.markUserNotificationRead({ params: { id: "n-1" } } as never, response(), next);
 
     expect(next).toHaveBeenCalledWith(expect.objectContaining({ statusCode: 401 }));
   });

@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { GetPopularPropertiesHandler, GetNewPropertiesHandler } from "./discovery.controller";
+import { discoveryController } from "./discovery.controller";
 
 const router = Router();
 
-router.get("/popular", GetPopularPropertiesHandler);
-router.get("/new",     GetNewPropertiesHandler);
+router.get("/popular", discoveryController.getPopularProperties);
+router.get("/new",     discoveryController.getNewProperties);
 
 export default router;

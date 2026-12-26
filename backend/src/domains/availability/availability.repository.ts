@@ -26,8 +26,14 @@ export interface BookingLock {
 
 function ctx() { return requestContext.get() ?? {}; }
 
-export const availabilityRepository = {
-async seedCalendar(
+export class AvailabilityRepository {
+  /**
+   * @description Seed calendar
+   * @param {object} data - Data
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<void>} Nothing
+   */
+  async seedCalendar(
   data: {
     roomTypeId: string;
     tenantId:   string;
@@ -55,8 +61,15 @@ async seedCalendar(
     trackError("availability_seed_failed", "availability_repository", "medium");
     throw err;
   }
-},
+}
 
+  /**
+   * @description Get availability
+   * @param {string} roomTypeId - Room type id
+   * @param {string} checkIn - Check in
+   * @param {string} checkOut - Check out
+   * @returns {Promise<AvailabilitySlot[]>} The query result
+   */
   async getAvailability(roomTypeId: string, checkIn: string, checkOut: string): Promise<AvailabilitySlot[]> {
     try {
       return await query<AvailabilitySlot>(
@@ -82,19 +95,30 @@ async seedCalendar(
       trackError("availability_fetch_failed", "availability_repository", "medium");
       throw err;
     }
-  },
+  }
 
   /**
-   * Serialize concurrent bookers for the same room type within a transaction.
-   * Must be called inside an open transaction; lock is released on COMMIT/ROLLBACK.
+   * @description Serialize concurrent bookers for the same room type within a transaction. Must be called inside an open transaction; lock is released on COMMIT/ROLLBACK.
+   * @param {string} roomTypeId - Room type id
+   * @param {PoolClient} client - Client
+   * @returns {Promise<void>} Nothing
    */
   async lockRoomType(roomTypeId: string, client: PoolClient): Promise<void> {
     // hashtext → int4; advisory xact lock scopes to this transaction only
     await client.query(`SELECT pg_advisory_xact_lock(hashtext($1))`, [
       `avail:${roomTypeId}`,
     ]);
-  },
+  }
 
+  /**
+   * @description Is available
+   * @param {string} roomTypeId - Room type id
+   * @param {string} checkIn - Check in
+   * @param {string} checkOut - Check out
+   * @param {number} roomsNeeded - Rooms needed
+   * @param {PoolClient} client - Client
+   * @returns {Promise<boolean>} The query result
+   */
   async isAvailable(
     roomTypeId: string,
     checkIn: string,
@@ -155,9 +179,14 @@ async seedCalendar(
       trackError("availability_check_failed", "availability_repository", "high");
       throw err;
     }
-  },
-  
+  }
 
+  /**
+   * @description Acquire lock
+   * @param {object} data - Data
+   * @param {PoolClient} client - Client
+   * @returns {Promise<BookingLock>} The query result
+   */
   async acquireLock(data: {
     roomTypeId: string;
     checkIn:    string;
@@ -193,14 +222,31 @@ async seedCalendar(
       });
       throw err;
     }
-  },
+  }
 
-  async releaseLock(sessionId: string): Promise<void> {
-    await query(`DELETE FROM booking_locks WHERE session_id = $1`, [sessionId]);
+  /**
+   * @description Release lock
+   * @param {string} sessionId - Session id
+   * @param {PoolClient} [client] - Client
+   * @returns {Promise<void>} Nothing
+   */
+  async releaseLock(sessionId: string, client?: PoolClient): Promise<void> {
+    const sql = `DELETE FROM booking_locks WHERE session_id = $1`;
+    if (client) await client.query(sql, [sessionId]);
+    else await query(sql, [sessionId]);
     availabilityLockCounter.inc({ action: "released" });
     logger.info("booking_lock_released", { event: "booking_lock_released", sessionId, ...ctx() });
-  },
+  }
 
+  /**
+   * @description Decrement availability
+   * @param {string} roomTypeId - Room type id
+   * @param {string} checkIn - Check in
+   * @param {string} checkOut - Check out
+   * @param {number} roomsBooked - Rooms booked
+   * @param {PoolClient} client - Client
+   * @returns {Promise<void>} Nothing
+   */
   async decrementAvailability(
     roomTypeId:  string,
     checkIn:     string,
@@ -219,8 +265,17 @@ async seedCalendar(
       trackError("availability_decrement_failed", "availability_repository", "critical");
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Increment availability
+   * @param {string} roomTypeId - Room type id
+   * @param {string} checkIn - Check in
+   * @param {string} checkOut - Check out
+   * @param {number} rooms - Rooms
+   * @param {PoolClient} client - Client
+   * @returns {Promise<void>} Nothing
+   */
   async incrementAvailability(
     roomTypeId: string,
     checkIn:    string,
@@ -239,8 +294,13 @@ async seedCalendar(
       trackError("availability_increment_failed", "availability_repository", "high");
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Block dates
+   * @param {object} data - Data
+   * @returns {Promise<void>} Nothing
+   */
   async blockDates(data: { roomTypeId: string; tenantId: string; startDate: string; endDate: string }): Promise<void> {
     try {
       await query(
@@ -252,8 +312,13 @@ async seedCalendar(
       trackError("availability_block_failed", "availability_repository", "medium");
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Unblock dates
+   * @param {{ roomTypeId: string; startDate: string; endDate: string }} data - Data
+   * @returns {Promise<void>} Nothing
+   */
   async unblockDates(data: { roomTypeId: string; startDate: string; endDate: string }): Promise<void> {
     try {
       await query(
@@ -265,8 +330,12 @@ async seedCalendar(
       trackError("availability_unblock_failed", "availability_repository", "medium");
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Purge expired locks
+   * @returns {Promise<number>} The query result
+   */
   async purgeExpiredLocks(): Promise<number> {
     try {
       const result = await query<{ count: string }>(
@@ -278,8 +347,10 @@ async seedCalendar(
       trackError("lock_purge_failed", "availability_repository", "low");
       return 0;
     }
-  },
-};
+  }
+}
+
+export const availabilityRepository = new AvailabilityRepository();
 /** Inclusive nights between date-only YYYY-MM-DD strings (UTC). */
 function nightsBetween(checkIn: string, checkOut: string): number {
   const start = Date.parse(`${checkIn.slice(0, 10)}T00:00:00.000Z`);

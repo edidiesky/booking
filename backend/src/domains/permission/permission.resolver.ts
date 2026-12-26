@@ -17,10 +17,22 @@ const CACHE_TTL    = 300; // 5 minutes
  *  4. Explicit denials WIN over role-level; explicit grants ADD to role-level
  */
 class PermissionResolverService {
-   private cacheKey(userId: string, tenantId: string | null): string {
+  /**
+   * @description Cache key
+   * @param {string} userId - User id
+   * @param {string | null} tenantId - Tenant id
+   * @returns {string} The result of cache key
+   */
+  private cacheKey(userId: string, tenantId: string | null): string {
     return `${CACHE_PREFIX}${userId}:${tenantId ?? "platform"}`;
   }
 
+  /**
+   * @description Resolve permission resolver
+   * @param {string} userId - User id
+   * @param {string | null} tenantId - Tenant id
+   * @returns {Promise<Set<string>>} The result of resolve
+   */
   async resolve(userId: string, tenantId: string | null): Promise<Set<string>> {
     /**
      * 1. check for the user permission in the cache
@@ -134,11 +146,25 @@ class PermissionResolverService {
     return finalGranted;
   }
 
+  /**
+   * @description Has permission resolver
+   * @param {string} userId - User id
+   * @param {string | null} tenantId - Tenant id
+   * @param {string} resource - Resource
+   * @param {string} action - Action
+   * @returns {Promise<boolean>} The result of has
+   */
   async has(userId: string, tenantId: string | null, resource: string, action: string): Promise<boolean> {
     const granted = await this.resolve(userId, tenantId);
     return granted.has(`${resource}:${action}`);
   }
 
+  /**
+   * @description Invalidate permission resolver
+   * @param {string} userId - User id
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<void>} Nothing
+   */
   async invalidate(userId: string, tenantId: string): Promise<void> {
     try {
       await redisClient.del(this.cacheKey(userId, tenantId));
@@ -153,6 +179,11 @@ class PermissionResolverService {
     }
   }
 
+  /**
+   * @description Invalidate all in tenant
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<void>} Nothing
+   */
   async invalidateAllInTenant(tenantId: string): Promise<void> {
     try {
       const pattern = `${CACHE_PREFIX}*:${tenantId}`;

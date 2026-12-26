@@ -6,22 +6,7 @@ import {
   requireTenantMember,
 } from "../../middleware/auth.middleware";
 import { validate } from "../../middleware/validate.middleware";
-import {
-  GetMyTenantHandler,
-  UpdateTenantSettingsHandler,
-  UpdateTenantProfileHandler,
-  UpdateCancellationPolicyHandler,
-  ListTenantsHandler,
-  SuspendTenantHandler,
-  ActivateTenantHandler,
-  GetPublicTenantProfileHandler,
-  GetAdminTenantDetailHandler,
-  ResolveSubdomainHandler,
-  ClaimSubdomainHandler,
-  AddCustomDomainHandler,
-  VerifyCustomDomainHandler,
-  RemoveCustomDomainHandler,
-} from "./tenant.controller";
+import { tenantController } from "./tenant.controller";
 import { requirePermission } from "../../middleware/require-permission.middleware";
 import { requireInternalSecret } from "../../middleware/internal.middleware";
 
@@ -54,14 +39,14 @@ const cancellationPolicySchema = Joi.object({
 const router = Router();
 
 // static routes
-router.get("/me", authenticate, GetMyTenantHandler);
+router.get("/me", authenticate, tenantController.getMyTenant);
 router.patch(
   "/me/settings",
   authenticate,
   requireTenantMember,
   requirePermission("tenant", "update"),
   validate(updateSettingsSchema),
-  UpdateTenantSettingsHandler,
+  tenantController.updateTenantSettings,
 );
 router.patch(
   "/me/profile",
@@ -69,7 +54,7 @@ router.patch(
   requireTenantMember,
   requirePermission("tenant", "update"),
   validate(updateProfileSchema),
-  UpdateTenantProfileHandler,
+  tenantController.updateTenantProfile,
 );
 router.patch(
   "/me/policy",
@@ -77,65 +62,65 @@ router.patch(
   requireTenantMember,
   requirePermission("tenant", "update"),
   validate(cancellationPolicySchema),
-  UpdateCancellationPolicyHandler,
+  tenantController.updateCancellationPolicy,
 );
-router.get("/", authenticate, authorize("platform:admin"), ListTenantsHandler);
+router.get("/", authenticate, authorize("platform:admin"), tenantController.listTenants);
 
-router.get("/:tenantId/profile", GetPublicTenantProfileHandler);
+router.get("/:tenantId/profile", tenantController.getPublicTenantProfile);
 
 router.patch(
   "/:tenantId/suspend",
   authenticate,
   authorize("platform:admin"),
-  SuspendTenantHandler,
+  tenantController.suspendTenant,
 );
 router.patch(
   "/:tenantId/activate",
   authenticate,
   authorize("platform:admin"),
-  ActivateTenantHandler,
+  tenantController.activateTenant,
 );
 router.patch(
   "/me/subdomain",
   authenticate,
   requireTenantMember,
-  ClaimSubdomainHandler,
+  tenantController.claimSubdomain,
 );
 
 router.post(
   "/me/custom-domain",
   authenticate,
   requireTenantMember,
-  AddCustomDomainHandler,
+  tenantController.addCustomDomain,
 );
 router.post(
   "/me/custom-domain/verify",
   authenticate,
   requireTenantMember,
-  VerifyCustomDomainHandler,
+  tenantController.verifyCustomDomain,
 );
 router.delete(
   "/me/custom-domain",
   authenticate,
   requireTenantMember,
-  RemoveCustomDomainHandler,
+  tenantController.removeCustomDomain,
 );
 
 router.get(
   "/:tenantId/admin-detail",
   authenticate,
   authorize("platform:admin"),
-  GetAdminTenantDetailHandler,
+  tenantController.getAdminTenantDetail,
 );
 router.get(
   "/internal/subdomain/:subdomain",
   requireInternalSecret,
-  ResolveSubdomainHandler,
+  tenantController.resolveSubdomain,
 );
 
 router.get(
   "/by-subdomain/:subdomain",
-  ResolveSubdomainHandler,
+  tenantController.resolveSubdomain,
 );
 
 export default router;

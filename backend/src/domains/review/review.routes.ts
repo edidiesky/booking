@@ -4,14 +4,7 @@ import {
   requireTenantMember,
 } from "../../middleware/auth.middleware";
 import { validate } from "../../middleware/validate.middleware";
-import {
-  CreateReviewHandler,
-  GetRoomTypeReviewsHandler,
-  GetTenantReviewsHandler,
-  GetTenantReviewStatsHandler,
-  RespondToReviewHandler,
-  MarkHelpfulHandler,
-} from "./review.controller";
+import { reviewController } from "./review.controller";
 import {
   createReviewSchema,
   respondSchema,
@@ -23,29 +16,29 @@ router.post(
   "/",
   authenticate,
   validate(createReviewSchema),
-  CreateReviewHandler,
+  reviewController.createReview,
 );
  // public
-router.get("/room-types/:roomTypeId", GetRoomTypeReviewsHandler);
+router.get("/room-types/:roomTypeId", reviewController.getRoomTypeReviews);
 router.get(
   "/tenant",
   authenticate,
   requireTenantMember,
-  GetTenantReviewsHandler,
+  reviewController.getTenantReviews,
 );
 router.get(
   "/tenant/stats",
   authenticate,
   requireTenantMember,
-  GetTenantReviewStatsHandler,
+  reviewController.getTenantReviewStats,
 );
 router.post(
   "/:reviewId/respond",
   authenticate,
   requireTenantMember,
   validate(respondSchema),
-  RespondToReviewHandler,
+  reviewController.respondToReview,
 );
-router.post("/:reviewId/helpful", validate(helpfulSchema), MarkHelpfulHandler); 
+router.post("/:reviewId/helpful", validate(helpfulSchema), reviewController.markHelpful); 
 
 export default router;
