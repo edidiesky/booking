@@ -52,7 +52,7 @@ export default function VerifyInterstitial({
         <button
           type="button"
           onClick={onContinue}
-          className="w-full h-12 rounded-full text-[15px] font-medium text-white transition-opacity hover:opacity-90"
+          className="w-full h-12 rounded-xl text-[15px] font-medium text-white transition-opacity hover:opacity-90"
           style={{ backgroundColor: "var(--color-primary)" }}
         >
           Request OTP

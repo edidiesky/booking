@@ -60,43 +60,6 @@ export interface User {
   googleId: string;
 }
 
-export interface InitiateOnboardingPayload {
-  email: string;
-  password: string;
-}
-
-export interface InitiateOnboardingResponse {
-  success: boolean;
-  message: string;
-  debug?: string; // OTP returned in dev mode only
-}
-
-export interface ConfirmEmailPayload {
-  email: string;
-  token: string;
-}
-
-export interface ResendOtpPayload {
-  email: string;
-}
-
-export interface RegisterGuestPayload {
-  email: string;
-  firstName: string;
-  lastName: string;
-  phone?: string;
-}
-
-export interface RegisterHostPayload {
-  email: string;
-  firstName: string;
-  lastName: string;
-  phone?: string;
-  tenantName: string;
-  tenantSlug: string;
-  platformFeePct?: number;
-}
-
 export type LoginStep =
   | { step: "password" }
   | { step: "email_otp"; email: string }
@@ -1156,4 +1119,26 @@ export interface UpdateTenantProfilePayload {
   addressLine1?: string;
   addressLine2?: string;
   postalCode?: string;
+}
+
+export type AuthIntent = "guest" | "host";
+
+export interface RequestAuthCodePayload {
+  email: string;
+  intent: AuthIntent;
+}
+
+export interface VerifyAuthCodePayload {
+  email: string;
+  code: string;
+}
+
+export interface BecomeHostPayload {
+  tenantName: string;
+  tenantSlug: string;
+}
+
+export interface SlugAvailabilityResponse {
+  success: boolean;
+  data: { available: boolean; suggestion?: string };
 }

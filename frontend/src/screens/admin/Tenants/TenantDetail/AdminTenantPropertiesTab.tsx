@@ -9,7 +9,7 @@ export default function AdminTenantPropertiesTab({ tenantId }: { tenantId: strin
 
   return (
     <div className="flex flex-col gap-4">
-      <table className="w-full text-xs">
+      <table className="w-full text-sm">
         <thead>
           <tr className="border-b text-left" style={{ borderColor: "#e8e6e3", color: "#a3a6af" }}>
             <th className="py-2 font-normal">Name</th>
@@ -35,9 +35,9 @@ export default function AdminTenantPropertiesTab({ tenantId }: { tenantId: strin
       </table>
       {totalPages > 1 && (
         <div className="flex items-center gap-3">
-          <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} className="text-xs disabled:opacity-40">Previous</button>
-          <span className="text-xs" style={{ color: "#a3a6af" }}>Page {page} of {totalPages}</span>
-          <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page === totalPages} className="text-xs disabled:opacity-40">Next</button>
+          <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} className="text-sm disabled:opacity-40">Previous</button>
+          <span className="text-sm" style={{ color: "#a3a6af" }}>Page {page} of {totalPages}</span>
+          <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page === totalPages} className="text-sm disabled:opacity-40">Next</button>
         </div>
       )}
     </div>

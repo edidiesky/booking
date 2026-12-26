@@ -52,7 +52,7 @@ export default function StepInitiate({
           Set up your account
         </h4>
         <p
-          className="text-sm"
+          className="text-base"
           style={{ color: "var(--color-muted-stone)" }}
         >
           {userChoice === "host"
@@ -66,7 +66,7 @@ export default function StepInitiate({
           <GoogleAuthButton label="Sign up with Google" />
           <div className="flex items-center gap-3">
             <div className="flex-1 h-px" style={{ backgroundColor: "#e2e2e2" }} />
-            <span className="text-xs" style={{ color: "var(--color-hint-of-grey)" }}>or use your email</span>
+            <span className="text-sm" style={{ color: "var(--color-hint-of-grey)" }}>or use your email</span>
             <div className="flex-1 h-px" style={{ backgroundColor: "#e2e2e2" }} />
           </div>
         </>
@@ -107,7 +107,7 @@ export default function StepInitiate({
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full h-12 rounded-full flex items-center justify-center text-xs lg:text-[13px]   transition-opacity hover:opacity-80 disabled:opacity-50"
+          className="w-full h-12 rounded-xl flex items-center justify-center text-sm lg:text-base  transition-opacity hover:opacity-80 disabled:opacity-50"
           style={{
             backgroundColor: "var(--color-vivid)",
             color: "var(--color-vivid-foreground)",
@@ -118,7 +118,7 @@ export default function StepInitiate({
       </form>
 
       <p
-        className="text-xs lg:text-[13px]     text-center"
+        className="text-sm lg:text-base    text-center"
         style={{ color: "var(--color-muted-stone)" }}
       >
         Already have an account?{" "}

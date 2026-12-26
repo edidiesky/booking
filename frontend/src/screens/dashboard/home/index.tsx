@@ -9,6 +9,7 @@ import RevenueTrendCard from "./RevenueTrendCard";
 import RecentTransactionsCard from "./BookingFunnelCard";
 import TodaysFocusCard from "./TodaysFocusCard";
 import QuickActionsRow from "./QuickActionsRow";
+// import SetupChecklist from "./SetupChecklist";
 import RadialTickCard from "@/components/common/charts/RadialTickCard";
 import LinearTickBarCard from "@/components/common/charts/LinearTickBarCard";
 import { StatCardGrid } from "@/components/common/widgets/StatCardGrid";
@@ -64,6 +65,7 @@ export default function DashboardHome() {
         </div>
       ) : (
         <>
+          {/* <SetupChecklist /> */}
           <StatCardGrid
             isLoading={isLoading}
             cards={[

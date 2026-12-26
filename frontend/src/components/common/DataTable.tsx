@@ -50,20 +50,20 @@ export function DataTable({
           value={search}
           onChange={(e) => { onSearch(e.target.value); if (currentPage !== 1) onPageChange(1); }}
           placeholder={searchPlaceholder}
-          className="w-48 lg:w-64 h-9 px-3 text-xs lg:text-[13px]     border outline-none transition-colors"
+          className="w-48 lg:w-64 h-9 px-3 text-sm lg:text-base    border outline-none transition-colors"
           style={{ borderColor: "#e8e6e3", color: "var(--color-ink)", backgroundColor: "var(--color-canvas)" }}
         />
-        <span className="text-xs" style={{ color: "var(--color-hint-of-grey)" }}>
+        <span className="text-sm" style={{ color: "var(--color-hint-of-grey)" }}>
           {total} {total === 1 ? "record" : "records"}
         </span>
       </div>
 
       <div className="border overflow-x-auto" style={{ borderColor: "#e8e6e3" }}>
-        <table className="w-full text-xs">
+        <table className="w-full text-sm">
           <thead>
             <tr className="border-b" style={{ borderColor: "#e8e6e3" }}>
               {headers.map((h) => (
-                <th key={h} className="px-5 py-3 text-left text-xs lg:text-xsuppercase whitespace-nowrap"
+                <th key={h} className="px-5 py-3 text-left text-sm lg:text-sm uppercase whitespace-nowrap"
                     style={{ color: "var(--color-hint-of-grey)" }}>
                   {h}
                 </th>
@@ -74,7 +74,7 @@ export function DataTable({
             {isLoading ? <Skeleton colSpan={colSpan} />
               : isEmpty ? (
                 <tr>
-                  <td colSpan={colSpan} className="px-5 py-12 text-center text-xs"
+                  <td colSpan={colSpan} className="px-5 py-12 text-center text-sm"
                       style={{ color: "var(--color-hint-of-grey)" }}>
                     {search ? `${emptyMessage} for "${search}"` : emptyMessage}
                   </td>
@@ -85,18 +85,18 @@ export function DataTable({
       </div>
 
       <div className="flex items-center justify-between">
-        <span className="text-xs" style={{ color: "var(--color-hint-of-grey)" }}>
+        <span className="text-sm" style={{ color: "var(--color-hint-of-grey)" }}>
           Page {currentPage} of {totalPages}
         </span>
         <div className="flex items-center gap-1">
           <button onClick={() => onPageChange(Math.max(1, currentPage - 1))} disabled={currentPage === 1}
-            className="h-8 px-3 text-xs lg:text-[13px]     border disabled:opacity-40 hover:bg-[#f2f0ed] transition-colors"
+            className="h-8 px-3 text-sm lg:text-base    border disabled:opacity-40 hover:bg-[#f2f0ed] transition-colors"
             style={{ borderColor: "#e8e6e3", color: "var(--color-muted-stone)" }}>
             Prev
           </button>
           {pages.map((p) => (
             <button key={p} onClick={() => onPageChange(p)}
-              className="h-8 w-8 text-xs lg:text-[13px]     border transition-colors"
+              className="h-8 w-8 text-sm lg:text-base    border transition-colors"
               style={{
                 backgroundColor: currentPage === p ? "var(--color-ink)" : "transparent",
                 color:           currentPage === p ? "var(--color-canvas)" : "var(--color-muted-stone)",
@@ -106,7 +106,7 @@ export function DataTable({
             </button>
           ))}
           <button onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))} disabled={currentPage === totalPages}
-            className="h-8 px-3 text-xs lg:text-[13px]     border disabled:opacity-40 hover:bg-[#f2f0ed] transition-colors"
+            className="h-8 px-3 text-sm lg:text-base    border disabled:opacity-40 hover:bg-[#f2f0ed] transition-colors"
             style={{ borderColor: "#e8e6e3", color: "var(--color-muted-stone)" }}>
             Next
           </button>

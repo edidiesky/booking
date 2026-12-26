@@ -2,7 +2,7 @@ import type { Redis } from "ioredis";
 import logger from "../../utils/logger";
 import {
   ALL_FEATURE_FLAG_KEYS,
-  FEATURE_FLAG_DEFAULT,
+  defaultFor,
   type FeatureFlagKey,
 } from "../../config/feature-registry";
 
@@ -19,6 +19,7 @@ export interface FeatureFlagUpdateMessage {
 export class FeatureFlagRepository {
   constructor(private readonly redis: Redis) {}
 
+<<<<<<< HEAD
   /**
    * @description Parse feature flag
    * @param {string | null} raw - Raw
@@ -26,6 +27,10 @@ export class FeatureFlagRepository {
    */
   private parse(raw: string | null): boolean {
     if (raw === null) return FEATURE_FLAG_DEFAULT;
+=======
+  private parse(raw: string | null, key: FeatureFlagKey): boolean {
+    if (raw === null) return defaultFor(key);
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
     return raw === "true";
   }
 
@@ -37,7 +42,7 @@ export class FeatureFlagRepository {
     const result = {} as Record<FeatureFlagKey, boolean>;
     for (const key of ALL_FEATURE_FLAG_KEYS) {
       const raw = await this.redis.get(KEY_PREFIX + key);
-      result[key] = this.parse(raw);
+      result[key] = this.parse(raw, key);
     }
     return result;
   }
@@ -48,7 +53,7 @@ export class FeatureFlagRepository {
    * @returns {Promise<boolean>} The query result
    */
   async get(key: FeatureFlagKey): Promise<boolean> {
-    return this.parse(await this.redis.get(KEY_PREFIX + key));
+    return this.parse(await this.redis.get(KEY_PREFIX + key), key);
   }
 
   /**

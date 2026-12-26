@@ -12,7 +12,7 @@ export default function Title({ title, description, action }: Props) {
           {title}
         </h4>
         {description && (
-          <p className="text-sm lg:text-sm medium mt-1 max-w-[520px]" style={{ color: "#64645f" }}>
+          <p className="text-base lg:text-base medium mt-1 max-w-[520px]" style={{ color: "#64645f" }}>
             {description}
           </p>
         )}

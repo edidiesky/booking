@@ -45,14 +45,14 @@ const PopularCities = () => {
                 Across Nigeria
               </AnimateTextWord>
             </h2>
-            <p className="max-w-[48ch] text-sm text-[var(--primary)] md:text-base">
+            <p className="max-w-[48ch] text-base text-[var(--primary)] md:text-base">
               Discover some of the most sought-after communities where location,
               design, and long-term investment potential come together.
             </p>
           </div>
           <Link
             to="/search"
-            className="btn family1 w-fit rounded-full px-6 py-3.5 text-xs font-normal text-white md:px-8 md:text-base"
+            className="btn family1 w-fit rounded-xl px-6 py-3.5 text-sm font-normal text-white md:px-8 md:text-base"
           >
             Browse all Homes
           </Link>
@@ -68,7 +68,7 @@ const PopularCities = () => {
                 type="button"
                 onClick={() => setActiveName(city.name)}
                 aria-pressed={isActive}
-                className={`shrink-0 rounded-full border px-6 py-3 text-base font-medium transition-colors duration-200 ${
+                className={`shrink-0 rounded-xl border px-6 py-3 text-base font-medium transition-colors duration-200 ${
                   isActive
                     ? "border-[var(--primary)] bg-white text-[var(--primary)]"
                     : "border-transparent bg-white text-[var(--dark-1)] hover:border-black/10"

@@ -3,21 +3,48 @@
  */
 import { describe, it, expect, jest, beforeEach } from "@jest/globals";
 import bcrypt from "bcryptjs";
+<<<<<<< HEAD:backend/src/domains/auth/auth.service.test.ts
 import redisClient from "../../config/redis";
+=======
+import redisClient from "../../../config/redis";
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7:backend/src/__tests__/unit/auth/auth.service.test.ts
 import {
   AuthService,
-  type InitiateOnboardingInput,
-  type ConfirmEmailInput,
-  type RegisterGuestInput,
   type LoginInput,
 } from "./auth.service";
 import {
   userRepository,
   type User,
+<<<<<<< HEAD:backend/src/domains/auth/auth.service.test.ts
 } from "./auth.repository";
 import { roleRepository } from "../role/role.repository";
 import type { UserStatus, UserType } from "../../types";
 import { expectAppError } from "../../__tests__/helpers/expectAppError";
+=======
+} from "../../../domains/auth/auth.repository";
+import type { UserStatus, UserType } from "../../../types";
+import { expectAppError } from "../../helpers/expectAppError";
+import { issueAuthCode, verifyAuthCode } from "../../../domains/auth/authCode";
+import { tenantRepository } from "../../../domains/tenant/tenant.repository";
+import { roleRepository } from "../../../domains/role/role.repository";
+import { userRoleRepository } from "../../../domains/user-role/user-role.repository";
+import { publishNotifyAuthOtp } from "../../../messaging/publisher";
+import { sessionVersionRepository } from "../../../domains/auth/sessionVersion.repository";
+jest.mock("../../../config/redis", () => ({
+  __esModule: true,
+  default: {
+    get: jest.fn(),
+    set: jest.fn().mockResolvedValue("OK" as never),
+    del: jest.fn().mockResolvedValue(1 as never),
+    incr: jest.fn().mockResolvedValue(1 as never),
+    expire: jest.fn().mockResolvedValue(1 as never),
+  },
+}));
+const mockRedis = redisClient as unknown as Record<
+  "get" | "set" | "del" | "incr" | "expire",
+  jest.Mock<(...args: unknown[]) => Promise<unknown>>
+>;
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7:backend/src/__tests__/unit/auth/auth.service.test.ts
 jest.mock("bcryptjs");
 jest.mock("jsonwebtoken", () => ({
   sign: jest.fn(() => "signed.access.token"),
@@ -27,6 +54,7 @@ jest.mock("jsonwebtoken", () => ({
 jest.mock("nanoid", () => ({ nanoid: jest.fn(() => "nano-id-fixed") }));
 jest.mock("uuid", () => ({ v4: jest.fn(() => "uuid-fixed") }));
 
+<<<<<<< HEAD:backend/src/domains/auth/auth.service.test.ts
 jest.mock("../../config/redis", () => ({
   __esModule: true,
   default: {
@@ -49,6 +77,9 @@ jest.mock("../../utils/instrumentService", () => ({ instrumentService: (s: unkno
 jest.mock("../../utils/metrics", () => ({ measureAuthOp: jest.fn() }));
 
 jest.mock("./auth.repository", () => ({
+=======
+jest.mock("../../../domains/auth/auth.repository", () => ({
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7:backend/src/__tests__/unit/auth/auth.service.test.ts
   userRepository: {
     emailExists: jest.fn(),
     findByEmail: jest.fn(),
@@ -56,6 +87,7 @@ jest.mock("./auth.repository", () => ({
     findByIdWithSecrets: jest.fn(),
     create: jest.fn(),
     updateById: jest.fn(),
+    promoteGuestToHost: jest.fn(),
   },
 }));
 
@@ -70,6 +102,7 @@ jest.mock("../tenant/tenant.repository", () => ({
     findById: jest.fn(),
     create: jest.fn(),
     slugExists: jest.fn(),
+    findBySubdomain: jest.fn(),
   },
 }));
 
@@ -85,8 +118,44 @@ jest.mock("../audit/auditEvent.repository", () => ({
   },
 }));
 
+<<<<<<< HEAD:backend/src/domains/auth/auth.service.test.ts
 jest.mock("../role/role.repository", () => ({
   roleRepository: { findBySlug: jest.fn() },
+=======
+jest.mock("../../../domains/role/role.repository", () => ({
+  roleRepository: {
+    findBySlug: jest.fn().mockResolvedValue({ id: "role-1" } as never),
+  },
+}));
+
+jest.mock("../../../domains/session/session.repository", () => ({
+  sessionRepository: {
+    create: jest.fn().mockResolvedValue({ id: "session-1" } as never),
+  },
+}));
+
+jest.mock("../../../domains/auth/idleTracking.repository", () => ({
+  idleTrackingRepository: { start: jest.fn() },
+}));
+
+jest.mock("../../../domains/auth/sessionVersion.repository", () => ({
+  sessionVersionRepository: {
+    get: jest.fn().mockResolvedValue(0 as never),
+    bump: jest.fn().mockResolvedValue(undefined as never),
+  },
+}));
+
+jest.mock("../../../domains/auth/authCode", () => ({
+  ...jest.requireActual<object>("../../../domains/auth/authCode"),
+  issueAuthCode: jest.fn(),
+  verifyAuthCode: jest.fn(),
+}));
+
+jest.mock("../../../domains/tenant/tenant.service", () => ({
+  tenantService: {
+    resolveAndClaimSubdomain: jest.fn().mockResolvedValue("acme" as never),
+  },
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7:backend/src/__tests__/unit/auth/auth.service.test.ts
 }));
 
 jest.mock("../user-role/user-role.repository", () => ({
@@ -97,7 +166,7 @@ jest.mock("../user-role/user-role.repository", () => ({
 
 jest.mock("@booking/shared", () => ({
   withTransaction: jest.fn(async (fn: (client: object) => Promise<unknown>) =>
-    fn({}),
+    fn({ query: jest.fn() }),
   ),
 }));
 
@@ -156,25 +225,6 @@ function makeUser(overrides: Partial<User> = {}): User {
   };
 }
 
-interface OnboardingState {
-  step: "email_sent" | "email_verified" | "complete";
-  passwordHash: string;
-  token?: string;
-  tokenExpiresAt?: number;
-}
-
-function makeOnboardingState(
-  overrides: Partial<OnboardingState> = {},
-): OnboardingState {
-  return {
-    step: "email_sent",
-    passwordHash: "$2b$12$hashed",
-    token: "123456",
-    tokenExpiresAt: Date.now() + 15 * 60 * 1000,
-    ...overrides,
-  };
-}
-
 describe("AuthService – critical paths", () => {
   let service: AuthService;
 
@@ -185,6 +235,7 @@ describe("AuthService – critical paths", () => {
     mockedBcrypt.compare.mockResolvedValue(true as never);
   });
 
+<<<<<<< HEAD:backend/src/domains/auth/auth.service.test.ts
   describe("initiateOnboarding", () => {
     const input: InitiateOnboardingInput = {
       email: "New@Test.com",
@@ -304,18 +355,30 @@ describe("AuthService – critical paths", () => {
 
   });
 
+=======
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7:backend/src/__tests__/unit/auth/auth.service.test.ts
   describe("login", () => {
     const input: LoginInput = {
       email: "guest@test.com",
       password: "Password1!",
     };
 
+<<<<<<< HEAD:backend/src/domains/auth/auth.service.test.ts
     it.each([
       { name: "an email OTP without 2FA", twoFactor: false, challenge: { emailOtpRequired: true, method: "email" } },
       { name: "a TOTP challenge with 2FA", twoFactor: true, challenge: { twoFactorRequired: true, method: "totp" } },
     ])("issues $name", async ({ twoFactor, challenge }) => {
       mockedUserRepo.findByEmail.mockResolvedValue(makeUser({ two_factor_enabled: twoFactor }) as never);
       await expect(service.login(input)).resolves.toMatchObject(challenge);
+=======
+    it("issues email OTP challenge without 2FA", async () => {
+      mockedUserRepo.findByEmail.mockResolvedValue(makeUser() as never);
+      const result = await service.login(input);
+      expect(result).toMatchObject({
+        emailOtpRequired: true,
+        method: "email",
+      });
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7:backend/src/__tests__/unit/auth/auth.service.test.ts
     });
 
     it.each([
@@ -340,7 +403,7 @@ describe("AuthService – critical paths", () => {
 
   describe("verifyLoginEmailOtp", () => {
     it("rejects when OTP key missing", async () => {
-      redisMock.get.mockResolvedValue(null as never);
+      mockRedis.get.mockResolvedValue(null as never);
       await expectAppError(
         service.verifyLoginEmailOtp("guest@test.com", "123456"),
         400,
@@ -349,7 +412,7 @@ describe("AuthService – critical paths", () => {
     });
 
     it("rejects when OTP does not match", async () => {
-      redisMock.get.mockResolvedValue(
+      mockRedis.get.mockResolvedValue(
         JSON.stringify({
           userId: "user-1",
           otpHash: "$2b$10$wrong",
@@ -363,7 +426,7 @@ describe("AuthService – critical paths", () => {
     });
 
     it("returns tokens when OTP is valid", async () => {
-      redisMock.get.mockResolvedValue(
+      mockRedis.get.mockResolvedValue(
         JSON.stringify({
           userId: "user-1",
           otpHash: "$2b$10$validhash",
@@ -392,20 +455,201 @@ describe("AuthService – critical paths", () => {
       expect(tokens.accessToken).toBeDefined();
       expect(tokens.refreshToken).toBeDefined();
       expect(tokens.user.id).toBe("user-1");
-      expect(redisMock.del).toHaveBeenCalledWith("login-otp:guest@test.com");
+      expect(mockRedis.del).toHaveBeenCalledWith("login-otp:guest@test.com");
+    });
+  });
+
+  describe("requestCode", () => {
+    it("publishes a code for any email", async () => {
+      (issueAuthCode as jest.Mock).mockResolvedValue("654321" as never);
+      await service.requestCode({ email: "A@Test.com", intent: "guest" });
+      expect(issueAuthCode).toHaveBeenCalledWith("a@test.com");
+      expect(publishNotifyAuthOtp).toHaveBeenCalledWith(
+        expect.objectContaining({ email: "a@test.com", otp: "654321" }),
+      );
+    });
+
+    it("resolves silently and sends nothing when throttled", async () => {
+      (issueAuthCode as jest.Mock).mockResolvedValue(null as never);
+      await expect(
+        service.requestCode({ email: "a@test.com", intent: "host" }),
+      ).resolves.toBeUndefined();
+      expect(publishNotifyAuthOtp).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("verifyCode", () => {
+    beforeEach(() => {
+      (verifyAuthCode as jest.Mock).mockResolvedValue(undefined as never);
+      mockedBcrypt.hash.mockResolvedValue("random-hash" as never);
+    });
+
+    it("propagates a bad code without touching users", async () => {
+      (verifyAuthCode as jest.Mock).mockRejectedValue(
+        new Error("bad") as never,
+      );
+      await expect(service.verifyCode("a@test.com", "000000")).rejects.toThrow(
+        "bad",
+      );
+      expect(mockedUserRepo.findByEmail).not.toHaveBeenCalled();
+    });
+
+    it("creates a passwordless guest with profile and role for a new email", async () => {
+      mockedUserRepo.findByEmail.mockResolvedValue(null as never);
+      mockedUserRepo.create.mockResolvedValue({ id: "new-1" } as never);
+      mockedUserRepo.updateById.mockResolvedValue(undefined as never);
+      mockedUserRepo.findByIdWithSecrets.mockResolvedValue(
+        makeUser({ id: "new-1", first_name: undefined, last_name: undefined }) as never,
+      );
+
+      const result = await service.verifyCode("new@test.com", "123456");
+
+      expect(mockedUserRepo.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          email: "new@test.com",
+          passwordHash: "random-hash",
+          userType: "guest",
+        }),
+        expect.anything(),
+      );
+      expect(mockedUserRepo.updateById).toHaveBeenCalledWith(
+        "new-1",
+        expect.objectContaining({ status: "active", is_email_verified: true }),
+        expect.anything(),
+      );
+      expect(roleRepository.findBySlug).toHaveBeenCalledWith("guest");
+      expect(userRoleRepository.assign).toHaveBeenCalledWith(
+        expect.objectContaining({ userId: "new-1", tenantId: null }),
+        expect.anything(),
+      );
+      expect("accessToken" in result).toBe(true);
+    });
+
+    it("signs in an existing user and marks the email verified", async () => {
+      mockedUserRepo.findByEmail.mockResolvedValue(
+        makeUser({ is_email_verified: false }) as never,
+      );
+      mockedUserRepo.updateById.mockResolvedValue(undefined as never);
+      const result = await service.verifyCode("guest@test.com", "123456");
+      expect(mockedUserRepo.create).not.toHaveBeenCalled();
+      expect(mockedUserRepo.updateById).toHaveBeenCalledWith("user-1", {
+        is_email_verified: true,
+      });
+      expect("accessToken" in result).toBe(true);
+    });
+
+    it("blocks suspended accounts", async () => {
+      mockedUserRepo.findByEmail.mockResolvedValue(
+        makeUser({ status: "suspended" as UserStatus }) as never,
+      );
+      await expectAppError(
+        service.verifyCode("guest@test.com", "123456"),
+        403,
+        /suspended/i,
+      );
+    });
+
+    it("returns a 2FA challenge instead of tokens when 2FA is on", async () => {
+      mockedUserRepo.findByEmail.mockResolvedValue(
+        makeUser({ two_factor_enabled: true }) as never,
+      );
+      const result = await service.verifyCode("guest@test.com", "123456");
+      expect(result).toMatchObject({
+        twoFactorRequired: true,
+        method: "totp",
+      });
+      expect("accessToken" in result).toBe(false);
+    });
+  });
+
+  describe("becomeHost", () => {
+    const input = { tenantName: "Acme Stays", tenantSlug: "acme-stays" };
+    const mockedTenantRepo = tenantRepository as jest.Mocked<
+      typeof tenantRepository
+    >;
+
+    beforeEach(() => {
+      mockedUserRepo.findById.mockResolvedValue(makeUser() as never);
+      mockedTenantRepo.slugExists.mockResolvedValue(false as never);
+      mockedTenantRepo.findBySubdomain.mockResolvedValue(null as never);
+      mockedTenantRepo.create.mockResolvedValue({ id: "tenant-1" } as never);
+      mockedUserRepo.promoteGuestToHost.mockResolvedValue(makeUser() as never);
+      mockedUserRepo.updateById.mockResolvedValue(undefined as never);
+    });
+
+    it("rejects accounts that are not guests", async () => {
+      mockedUserRepo.findById.mockResolvedValue(
+        makeUser({ user_type: "host:admin" as UserType }) as never,
+      );
+      await expectAppError(service.becomeHost("user-1", input), 409);
+      expect(mockedTenantRepo.create).not.toHaveBeenCalled();
+    });
+
+    it("rejects a slug that is taken as slug or subdomain", async () => {
+      mockedTenantRepo.findBySubdomain.mockResolvedValue({ id: "x" } as never);
+      await expectAppError(
+        service.becomeHost("user-1", input),
+        409,
+        /already taken/i,
+      );
+    });
+
+    it("rejects when a concurrent request already promoted the user", async () => {
+      mockedUserRepo.promoteGuestToHost.mockResolvedValue(null as never);
+      await expectAppError(service.becomeHost("user-1", input), 409);
+      expect(mockedTenantRepo.create).not.toHaveBeenCalled();
+    });
+
+    it("creates the tenant without a client supplied fee and reissues host tokens", async () => {
+      const tokens = await service.becomeHost("user-1", input);
+
+      const createArg = mockedTenantRepo.create.mock.calls[0][0] as Record<
+        string,
+        unknown
+      >;
+      expect(createArg).toEqual({
+        slug: "acme-stays",
+        name: "Acme Stays",
+        ownerUserId: "user-1",
+      });
+      expect(userRoleRepository.assign).toHaveBeenCalledWith(
+        expect.objectContaining({ userId: "user-1", tenantId: "tenant-1" }),
+        expect.anything(),
+      );
+      expect(sessionVersionRepository.bump).toHaveBeenCalledWith("user-1");
+      expect(tokens.user).toMatchObject({
+        userType: "host:admin",
+        tenantId: "tenant-1",
+      });
+    });
+  });
+
+  describe("verifyLoginEmailOtp attempt cap", () => {
+    it("burns the code after too many tries", async () => {
+      mockRedis.get.mockResolvedValue(
+        JSON.stringify({ userId: "user-1", otpHash: "$2b$10$x" }) as never,
+      );
+      mockRedis.incr.mockResolvedValue(6 as never);
+      await expectAppError(
+        service.verifyLoginEmailOtp("guest@test.com", "000000"),
+        400,
+        /Too many attempts/i,
+      );
+      expect(mockRedis.del).toHaveBeenCalledWith("login-otp:guest@test.com");
+      expect(mockedBcrypt.compare).not.toHaveBeenCalled();
     });
   });
 
   describe("logout", () => {
     it("blocklists userId and deletes refresh token", async () => {
       await service.logout("user-1", "not.a.real.token", "refresh-token-abc");
-      expect(redisMock.set).toHaveBeenCalledWith(
+      expect(mockRedis.set).toHaveBeenCalledWith(
         "blocklist:user-1",
         "1",
         "EX",
         expect.any(Number),
       );
-      expect(redisMock.del).toHaveBeenCalledWith("refresh:refresh-token-abc");
+      expect(mockRedis.del).toHaveBeenCalledWith("refresh:refresh-token-abc");
     });
   });
 });

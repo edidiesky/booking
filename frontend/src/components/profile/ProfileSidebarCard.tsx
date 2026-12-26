@@ -41,15 +41,15 @@ export function SidebarRow({
 }) {
   return (
     <div className="flex flex-row items-center gap-2">
-      <span className="text-sm text-[#a3a6af]">{label}</span>
-      <span className="text-sm text-[#17191c] break-words">{value}</span>
+      <span className="text-base text-[#a3a6af]">{label}</span>
+      <span className="text-base text-[#17191c] break-words">{value}</span>
     </div>
   );
 }
 
 export function SidebarChip({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded-md bg-[#eef2ff] text-[#3730a3] text-sm font-medium px-2 py-1">
+    <span className="inline-flex items-center rounded-md bg-[#eef2ff] text-[#3730a3] text-base font-medium px-2 py-1">
       {children}
     </span>
   );

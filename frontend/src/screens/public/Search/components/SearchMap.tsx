@@ -67,7 +67,7 @@ function priceIcon(price: number | null, active: boolean) {
       padding: 10px;
       font-size:12px;
       font-weight:600;
-      font-family:'Bricolage Grotesque', system-ui, sans-serif;
+      font-family:'Inter', system-ui, sans-serif;
       box-shadow:0 2px 8px rgba(0,0,0,.15);
       white-space:nowrap;
       text-align:center;
@@ -92,9 +92,19 @@ function FitBounds({ pins }: { pins: MapPin[] }) {
   return null;
 }
 
+function FlyToSelected({ pins, selectedId }: { pins: MapPin[]; selectedId?: string | null }) {
+  const map = useMap();
+  useEffect(() => {
+    const pin = pins.find((p) => p.id === selectedId);
+    if (pin) map.flyTo([pin.lat, pin.lng], Math.max(map.getZoom(), 13), { duration: 0.6 });
+  }, [map, pins, selectedId]);
+  return null;
+}
+
 interface Props {
   properties: PropertyCardData[];
   activeId?: string | null;
+  selectedId?: string | null;
   onSelect?: (id: string) => void;
   className?: string;
 }
@@ -102,6 +112,7 @@ interface Props {
 export default function SearchMap({
   properties,
   activeId,
+  selectedId,
   onSelect,
   className = "",
 }: Props) {
@@ -125,11 +136,12 @@ export default function SearchMap({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <FitBounds pins={pins} />
+        <FlyToSelected pins={pins} selectedId={selectedId} />
         {pins.map((pin) => (
           <Marker
             key={pin.id}
             position={[pin.lat, pin.lng]}
-            icon={priceIcon(pin.price, pin.id === activeId)}
+            icon={priceIcon(pin.price, pin.id === (selectedId ?? activeId))}
             eventHandlers={{
               click: () => onSelect?.(pin.id),
             }}

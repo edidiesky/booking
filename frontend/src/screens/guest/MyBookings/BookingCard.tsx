@@ -38,23 +38,23 @@ export default function BookingCard({ booking, onCancel }: Props) {
       <div className="w-full flex flex-col pt-3 gap-1.5">
         <h3
           onClick={() => navigate(`/trips/${booking?.bookingId}`)}
-          className="text-xs lg:text-[13px]   lg:text-lg leading-snug line-clamp-1 text-[#17191c]"
+          className="text-sm lg:text-base  lg:text-lg bold leading-snug line-clamp-1 text-[#17191c]"
         >
           {booking?.propertyName ?? booking?.bookingRef}
         </h3>
 
-        <p className="text-xs lg:text-[13px]     text-[#777b86]">
+        <p className="text-sm lg:text-base    text-[#777b86]">
           {checkInLabel} - {checkOutLabel} · {booking?.nights} night{booking?.nights !== 1 ? "s" : ""}
         </p>
 
         <div className="flex items-center justify-between pt-1">
-          <p className="text-xs lg:text-[13px]     text-[#17191c]">
+          <p className="text-sm lg:text-base    text-[#17191c]">
             {formatCurrency(booking?.totalAmountNgn)}
           </p>
           {cancelable && (
             <button
               onClick={() => onCancel(booking)}
-              className="text-s px-3 py-1 border border-[#e8e6e3] rounded-full text-[#4c4c4c] hover:bg-[#f2f0ed] transition-colors"
+              className="text-s px-3 py-1 border border-[#e8e6e3] rounded-xl text-[#4c4c4c] hover:bg-[#f2f0ed] transition-colors"
             >
               Cancel
             </button>

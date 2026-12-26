@@ -10,7 +10,7 @@ export default function AdminTenantPaymentsTab({ tenantId }: { tenantId: string 
 
   return (
     <div className="flex flex-col gap-4">
-      <table className="w-full text-xs">
+      <table className="w-full text-sm">
         <thead>
           <tr className="border-b text-left" style={{ borderColor: "#e8e6e3", color: "#a3a6af" }}>
             <th className="py-2 font-normal">Booking</th>
@@ -39,9 +39,9 @@ export default function AdminTenantPaymentsTab({ tenantId }: { tenantId: string 
         </tbody>
       </table>
       <div className="flex items-center gap-3">
-        <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} className="text-xs disabled:opacity-40">Previous</button>
-        <span className="text-xs" style={{ color: "#a3a6af" }}>Page {page}</span>
-        <button onClick={() => setPage((p) => (payments.length < 20 ? p : p + 1))} disabled={isFetching || payments.length < 20} className="text-xs disabled:opacity-40">Next</button>
+        <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} className="text-sm disabled:opacity-40">Previous</button>
+        <span className="text-sm" style={{ color: "#a3a6af" }}>Page {page}</span>
+        <button onClick={() => setPage((p) => (payments.length < 20 ? p : p + 1))} disabled={isFetching || payments.length < 20} className="text-sm disabled:opacity-40">Next</button>
       </div>
     </div>
   );

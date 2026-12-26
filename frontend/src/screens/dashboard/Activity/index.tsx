@@ -145,7 +145,7 @@ export default function DashboardActivity() {
         {hasActiveFilters && (
           <button
             onClick={resetFilters}
-            className="text-xs lg:text-[13px]     underline"
+            className="text-sm lg:text-base    underline"
             style={{ color: "#777b86" }}
           >
             Reset
@@ -157,44 +157,44 @@ export default function DashboardActivity() {
         className="border rounded-xl overflow-hidden"
         style={{ borderColor: "#e8e6e3" }}
       >
-        <table className="w-full text-xs">
+        <table className="w-full text-sm">
           <thead>
             <tr
               className="border-b"
               style={{ borderColor: "#e8e6e3", backgroundColor: "#fafaf9" }}
             >
               <th
-                className="text-left px-4 py-3 text-xs lg:text-[13px]   "
+                className="text-left px-4 py-3 text-sm lg:text-base  "
                 style={{ color: "#777b86" }}
               >
                 id
               </th>
               <th
-                className="text-left px-4 py-3 text-xs lg:text-[13px]   "
+                className="text-left px-4 py-3 text-sm lg:text-base  "
                 style={{ color: "#777b86" }}
               >
                 Resource
               </th>
               <th
-                className="text-left px-4 py-3 text-xs lg:text-[13px]   "
+                className="text-left px-4 py-3 text-sm lg:text-base  "
                 style={{ color: "#777b86" }}
               >
                 By
               </th>
               <th
-                className="text-left px-4 py-3 text-xs lg:text-[13px]   "
+                className="text-left px-4 py-3 text-sm lg:text-base  "
                 style={{ color: "#777b86" }}
               >
                 Action
               </th>
               <th
-                className="text-left px-4 py-3 text-xs lg:text-[13px]   "
+                className="text-left px-4 py-3 text-sm lg:text-base  "
                 style={{ color: "#777b86" }}
               >
                 IP address
               </th>
               <th
-                className="text-left px-4 py-3 text-xs lg:text-[13px]   "
+                className="text-left px-4 py-3 text-sm lg:text-base  "
                 style={{ color: "#777b86" }}
               >
                 When
@@ -221,7 +221,7 @@ export default function DashboardActivity() {
               <tr>
                 <td
                   colSpan={5}
-                  className="px-4 py-12 text-center text-xs"
+                  className="px-4 py-12 text-center text-sm"
                   style={{ color: "#a3a6af" }}
                 >
                   <EmptyState
@@ -250,26 +250,26 @@ export default function DashboardActivity() {
                     style={{ borderColor: "#f2f0ed" }}
                   >
                     <td
-                      className="px-4 py-3 text-xs"
+                      className="px-4 py-3 text-sm"
                       style={{ color: "#17191c" }}
                     >
                       {entry.id}
                     </td>
                     <td
-                      className="px-4 py-3 text-xs"
+                      className="px-4 py-3 text-sm"
                       style={{ color: "#17191c" }}
                     >
                       {resourceLabel(entry.resource)}
                     </td>
                     <td
-                      className="px-4 py-3 text-xs"
+                      className="px-4 py-3 text-sm"
                       style={{ color: "#17191c" }}
                     >
                       {actorName(entry)}
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className="inline-flex items-center gap-1.5 text-xs lg:text-[13px]     px-2 py-1 rounded-full"
+                        className="inline-flex items-center gap-1.5 text-sm lg:text-base    px-2 py-1 rounded-xl"
                         style={{ backgroundColor: cfg.bg, color: cfg.color }}
                       >
                         <Icon size={11} />
@@ -277,13 +277,13 @@ export default function DashboardActivity() {
                       </span>
                     </td>
                     <td
-                      className="px-4 py-3 text-xs"
+                      className="px-4 py-3 text-sm"
                       style={{ color: "#a3a6af" }}
                     >
                       {entry.ip_address ?? "—"}
                     </td>
                     <td
-                      className="px-4 py-3 text-xs"
+                      className="px-4 py-3 text-sm"
                       style={{ color: "#a3a6af" }}
                     >
                       {formatDate(entry.created_at)}

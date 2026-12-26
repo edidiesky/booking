@@ -66,7 +66,7 @@ export default function AuditLogFilters({ filters, onChange }: Props) {
         placeholder="Occurred date range"
       />
       {hasActiveFilters && (
-        <button onClick={() => onChange({ page: 1, limit: filters.limit })} className="text-xs lg:text-[13px] underline" style={{ color: "#777b86" }}>
+        <button onClick={() => onChange({ page: 1, limit: filters.limit })} className="text-sm lg:text-baseunderline" style={{ color: "#777b86" }}>
           Reset
         </button>
       )}

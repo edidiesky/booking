@@ -4,9 +4,23 @@ import { authenticate, authorize } from "../../middleware/auth.middleware";
 import { AppError } from "../../utils/AppError";
 import {
   isKnownFeatureFlag,
+  PUBLIC_FEATURE_FLAGS,
 } from "../../config/feature-registry";
 import type { FeatureFlagRepository } from "./featureFlag.repository";
 import type { FeatureFlagEngine } from "./FeatureFlagEngine";
+
+/** Unauthenticated read of the flags the web app needs before login. */
+export function createPublicFlagsRouter(engine: FeatureFlagEngine): Router {
+  const router = Router();
+  router.get("/", (_req, res) => {
+    const all = engine.getAll();
+    const data = Object.fromEntries(
+      PUBLIC_FEATURE_FLAGS.map((key) => [key, all[key]]),
+    );
+    res.status(200).json({ success: true, data });
+  });
+  return router;
+}
 
 export function createFeatureFlagRouter(
   repository: FeatureFlagRepository,

@@ -8,6 +8,7 @@ const app = buildApp();
 const SEED_PASSWORD = "TestPass123!";
 
 
+<<<<<<< HEAD:backend/src/domains/auth/authentication.routes.integration.test.ts
 describe("POST /api/v1/auth/register/guest", () => {
   describe("Happy Path", () => {
     /**
@@ -66,6 +67,18 @@ describe("POST /api/v1/auth/register/guest", () => {
 
       expect(res.status).toBe(409);
     });
+=======
+describe("removed legacy routes", () => {
+  it.each([
+    ["POST", "/api/v1/auth/register/guest"],
+    ["POST", "/api/v1/auth/register/host"],
+    ["POST", "/api/v1/auth/onboarding/initiate"],
+    ["POST", "/api/v1/auth/onboarding/confirm"],
+    ["POST", "/api/v1/auth/onboarding/resend"],
+  ])("%s %s no longer exists", async (_method, path) => {
+    const res = await request(app).post(path).send({});
+    expect(res.status).toBe(404);
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7:backend/src/__tests__/integration/authentication.routes.integration.test.ts
   });
 });
 

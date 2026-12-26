@@ -57,14 +57,14 @@ function avatarColor(seed: string) {
 function TwoFactorBadge({ enabled }: { enabled?: boolean }) {
   if (enabled) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs lg:text-[13px] font-medium text-green-700">
+      <span className="inline-flex items-center gap-1.5 text-sm lg:text-basefont-medium text-green-700">
         <CheckCircle2 size={14} className="text-green-600" />
         Enabled
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs lg:text-[13px] font-medium text-amber-700">
+    <span className="inline-flex items-center gap-1.5 text-sm lg:text-basefont-medium text-amber-700">
       <AlertCircle size={14} className="text-amber-500" />
       Disabled
     </span>
@@ -148,12 +148,12 @@ export default function TeamManagementTab({ onManageRoles }: Props) {
             placeholder="Search members"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-9 px-3 text-xs lg:text-[13px] border rounded-lg outline-none w-full sm:w-64"
+            className="h-9 px-3 text-sm lg:text-baseborder rounded-lg outline-none w-full sm:w-64"
             style={{ borderColor: "var(--color-fog)", color: "var(--color-ink)" }}
           />
           <button
             type="button"
-            className="h-9 px-3 rounded-lg border text-xs lg:text-[13px] inline-flex items-center gap-1.5 shrink-0 hover:bg-[#fafaf9]"
+            className="h-9 px-3 rounded-lg border text-sm lg:text-baseinline-flex items-center gap-1.5 shrink-0 hover:bg-[#fafaf9]"
             style={{ borderColor: "var(--color-fog)", color: "var(--color-ink)" }}
           >
             <Filter size={14} />
@@ -164,7 +164,7 @@ export default function TeamManagementTab({ onManageRoles }: Props) {
         <div className="flex items-center gap-2 shrink-0 flex-wrap">
           <button
             type="button"
-            className="h-9 px-3 rounded-lg border text-xs lg:text-[13px] inline-flex items-center gap-1.5 hover:bg-[#fafaf9]"
+            className="h-9 px-3 rounded-lg border text-sm lg:text-baseinline-flex items-center gap-1.5 hover:bg-[#fafaf9]"
             style={{ borderColor: "var(--color-fog)", color: "var(--color-ink)" }}
           >
             <ShieldCheck size={14} />
@@ -173,7 +173,7 @@ export default function TeamManagementTab({ onManageRoles }: Props) {
           <button
             type="button"
             onClick={onManageRoles}
-            className="h-9 px-3 rounded-lg border text-xs lg:text-[13px] inline-flex items-center gap-1.5 hover:bg-[#fafaf9]"
+            className="h-9 px-3 rounded-lg border text-sm lg:text-baseinline-flex items-center gap-1.5 hover:bg-[#fafaf9]"
             style={{ borderColor: "var(--color-fog)", color: "var(--color-ink)" }}
           >
             <UserCog size={14} />
@@ -182,7 +182,7 @@ export default function TeamManagementTab({ onManageRoles }: Props) {
           <button
             type="button"
             onClick={() => setShowInvite(true)}
-            className="h-9 px-4 rounded-lg text-xs lg:text-[13px] text-white inline-flex items-center gap-1.5 transition-opacity hover:opacity-90"
+            className="h-9 px-4 rounded-lg text-sm lg:text-basetext-white inline-flex items-center gap-1.5 transition-opacity hover:opacity-90"
             style={{ backgroundColor: "#6d28d9" }}
           >
             <UserPlus size={14} />
@@ -195,13 +195,13 @@ export default function TeamManagementTab({ onManageRoles }: Props) {
         className="border rounded-xl overflow-x-auto"
         style={{ borderColor: "var(--color-fog)" }}
       >
-        <table className="w-full text-xs">
+        <table className="w-full text-sm">
           <thead>
             <tr className="border-b" style={{ borderColor: "var(--color-fog)" }}>
               {HEADERS.map((h, i) => (
                 <th
                   key={h || `h-${i}`}
-                  className="px-4 py-3 text-left text-xs font-medium whitespace-nowrap"
+                  className="px-4 py-3 text-left text-sm font-medium whitespace-nowrap"
                   style={{ color: "var(--color-muted-stone)" }}
                 >
                   {i === 0 ? (
@@ -271,11 +271,11 @@ export default function TeamManagementTab({ onManageRoles }: Props) {
                           <img
                             src={a.profileImage}
                             alt=""
-                            className="w-8 h-8 rounded-full object-cover shrink-0"
+                            className="w-8 h-8 rounded-xl object-cover shrink-0"
                           />
                         ) : (
                           <div
-                            className="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-semibold shrink-0"
+                            className="w-8 h-8 rounded-xl flex items-center justify-center text-[11px] font-semibold shrink-0"
                             style={{
                               backgroundColor: avatarColor(seed),
                               color: "#374151",
@@ -285,7 +285,7 @@ export default function TeamManagementTab({ onManageRoles }: Props) {
                           </div>
                         )}
                         <span
-                          className="text-xs lg:text-[13px] font-medium truncate"
+                          className="text-sm lg:text-basefont-medium truncate"
                           style={{ color: "var(--color-ink)" }}
                         >
                           {name}
@@ -293,14 +293,14 @@ export default function TeamManagementTab({ onManageRoles }: Props) {
                       </div>
                     </td>
                     <td
-                      className="px-4 py-3 text-xs lg:text-[13px] whitespace-nowrap"
+                      className="px-4 py-3 text-sm lg:text-basewhitespace-nowrap"
                       style={{ color: "var(--color-muted-stone)" }}
                     >
                       {a.email ?? "—"}
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className="inline-flex items-center gap-1 text-xs lg:text-[13px]"
+                        className="inline-flex items-center gap-1 text-sm lg:text-[13px]"
                         style={{ color: "var(--color-ink)" }}
                       >
                         <ShieldCheck size={13} className="text-[#777b86]" />
@@ -308,7 +308,7 @@ export default function TeamManagementTab({ onManageRoles }: Props) {
                       </span>
                     </td>
                     <td
-                      className="px-4 py-3 text-xs lg:text-[13px] whitespace-nowrap"
+                      className="px-4 py-3 text-sm lg:text-basewhitespace-nowrap"
                       style={{ color: "var(--color-muted-stone)" }}
                     >
                       {a.lastActiveAt ? formatDate(a.lastActiveAt) : "—"}

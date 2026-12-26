@@ -8,6 +8,8 @@ jest.mock("../../../messaging/publisher", () => ({
   publishPaymentFailed:    jest.fn(),
   publishEscrowReleased:   jest.fn(),
   publishEscrowRefunded:   jest.fn(),
+  publishNotifyAuthOtp:        jest.fn(),
+  publishNotifyAuthRegistered: jest.fn(),
 }));
 
 jest.mock("../../../domains/outbox/outbox.repository", () => ({

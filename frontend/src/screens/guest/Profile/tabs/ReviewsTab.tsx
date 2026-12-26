@@ -11,8 +11,8 @@ export default function ReviewsTab() {
           {[5, 4, 3].map((n) => (
             <div key={n} className="flex items-center gap-2">
               <span className="w-14">{n} · —</span>
-              <div className="flex-1 h-1.5 rounded-full bg-[#f2f0ed] overflow-hidden">
-                <div className="h-full w-0 bg-[var(--color-primary)] rounded-full" />
+              <div className="flex-1 h-1.5 rounded-xl bg-[#f2f0ed] overflow-hidden">
+                <div className="h-full w-0 bg-[var(--color-primary)] rounded-xl" />
               </div>
               <span className="w-8 text-right">0</span>
             </div>

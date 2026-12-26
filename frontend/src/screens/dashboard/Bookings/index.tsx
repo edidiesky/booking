@@ -209,7 +209,7 @@ export default function DashboardBookings() {
             />
             <button
               onClick={resetFilters}
-              className="text-xs lg:text-[13px]     underline"
+              className="text-sm lg:text-base    underline"
               style={{ color: "#777b86" }}
             >
               Reset
@@ -225,13 +225,13 @@ export default function DashboardBookings() {
         </div>
 
         <div className="border border-[#e8e6e3] overflow-x-auto">
-          <table className="w-full text-xs">
+          <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-[#e8e6e3]">
                 {HEADERS.map((h) => (
                   <th
                     key={h}
-                    className="px-5 py-3 text-left text-xs lg:text-xs text-[#a3a6af] uppercase whitespace-nowrap"
+                    className="px-5 py-3 text-left text-sm lg:text-sm text-[#a3a6af] uppercase whitespace-nowrap"
                   >
                     {h}
                   </th>
@@ -253,7 +253,7 @@ export default function DashboardBookings() {
                 <tr>
                   <td
                     colSpan={7}
-                    className="px-5 py-10 text-center text-xs lg:text-[13px]     text-[#a3a6af]"
+                    className="px-5 py-10 text-center text-sm lg:text-base    text-[#a3a6af]"
                   >
                     <EmptyState
                       title="Bookings Empty"

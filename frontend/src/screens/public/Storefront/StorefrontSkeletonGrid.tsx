@@ -2,7 +2,7 @@ function pulse(width: string, height: string) {
   return (
     <div
       className="rounded-md animate-pulse"
-      style={{ width, height, backgroundColor: "#e9e9ec" }}
+      style={{ width, height, backgroundColor: "var(--sf-subtle)" }}
     />
   );
 }
@@ -11,8 +11,8 @@ function StorefrontCardSkeleton() {
   return (
     <div className="flex flex-col gap-3">
       <div
-        className="w-full rounded-2xl animate-pulse"
-        style={{ aspectRatio: "1 / 1", backgroundColor: "#e9e9ec" }}
+        className="w-full rounded-sf-card animate-pulse"
+        style={{ aspectRatio: "1 / 1", backgroundColor: "var(--sf-subtle)" }}
       />
 
       <div className="flex items-center gap-2">

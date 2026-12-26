@@ -176,7 +176,7 @@ export default function BookingCalendarMonth({
             <h4 className="text-xl font-semibold text-[#17191c]">
               Accommodation
             </h4>
-            <p className="text-xs text-[#a3a6af] mt-0.5">
+            <p className="text-sm text-[#a3a6af] mt-0.5">
               {format(startOfMonth(monthCursor), "MMM d")} –{" "}
               {format(endOfMonth(monthCursor), "MMM d, yyyy")}
             </p>
@@ -191,14 +191,14 @@ export default function BookingCalendarMonth({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search guest or property"
-                className="pl-8 h-9 text-xs rounded-full border-[#e8e6e3]"
+                className="pl-8 h-9 text-sm rounded-xl border-[#e8e6e3]"
               />
             </div>
             {onAddBooking && (
               <button
                 type="button"
                 onClick={onAddBooking}
-                className="h-9 px-4 rounded-full text-xs text-white"
+                className="h-9 px-4 rounded-xl text-sm text-white"
                 style={{ backgroundColor: "var(--color-ink)" }}
               >
                 Add booking
@@ -213,18 +213,18 @@ export default function BookingCalendarMonth({
             <button
               type="button"
               onClick={() => setMonthCursor((d) => subMonths(d, 1))}
-              className="p-1.5 hover:bg-[#f2f0ed] rounded-full transition-colors"
+              className="p-1.5 hover:bg-[#f2f0ed] rounded-xl transition-colors"
             >
               <ChevronLeft size={16} />
             </button>
             <button
               type="button"
               onClick={() => setMonthCursor((d) => addMonths(d, 1))}
-              className="p-1.5 hover:bg-[#f2f0ed] rounded-full transition-colors"
+              className="p-1.5 hover:bg-[#f2f0ed] rounded-xl transition-colors"
             >
               <ChevronRight size={16} />
             </button>
-            <p className="text-sm font-semibold text-[#17191c] ml-1">
+            <p className="text-base font-semibold text-[#17191c] ml-1">
               {format(monthCursor, "MMMM yyyy")}
             </p>
           </div>
@@ -232,11 +232,11 @@ export default function BookingCalendarMonth({
             <button
               type="button"
               onClick={() => setMonthCursor(new Date())}
-              className="h-8 px-4 border border-[#e8e6e3] rounded-full text-xs text-[#17191c] hover:bg-[#f2f0ed]"
+              className="h-8 px-4 border border-[#e8e6e3] rounded-xl text-sm text-[#17191c] hover:bg-[#f2f0ed]"
             >
               Today
             </button>
-            <span className="h-8 px-3 rounded-full text-xs bg-[#f2f0ed] text-[#17191c] flex items-center">
+            <span className="h-8 px-3 rounded-xl text-sm bg-[#f2f0ed] text-[#17191c] flex items-center">
               Month
             </span>
           </div>
@@ -340,7 +340,7 @@ export default function BookingCalendarMonth({
                             {range}
                           </span>
                           <span
-                            className="text-[11px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 leading-none"
+                            className="text-[11px] font-semibold px-1.5 py-0.5 rounded-xl shrink-0 leading-none"
                             style={{
                               backgroundColor: pill.bg,
                               color: pill.text,
@@ -380,10 +380,10 @@ function LegendDot({ color, label }: { color: string; label: string }) {
   return (
     <div className="flex items-center gap-1.5">
       <div
-        className="w-2.5 h-2.5 rounded-full"
+        className="w-2.5 h-2.5 rounded-xl"
         style={{ backgroundColor: color }}
       />
-      <span className="text-xs text-[#777b86]">{label}</span>
+      <span className="text-sm text-[#777b86]">{label}</span>
     </div>
   );
 }

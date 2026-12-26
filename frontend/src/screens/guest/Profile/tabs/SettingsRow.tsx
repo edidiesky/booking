@@ -42,7 +42,7 @@ export default function SettingsRow({
           <button
             type="button"
             onClick={isActive ? onCancel : onActivate}
-            className="text-sm underline text-[#17191c] shrink-0"
+            className="text-base underline text-[#17191c] shrink-0"
           >
             {isActive ? "Cancel" : value ? "Edit" : "Add"}
           </button>

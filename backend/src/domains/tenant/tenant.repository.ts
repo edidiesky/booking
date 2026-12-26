@@ -31,12 +31,37 @@ export interface Tenant {
   caddy_custom_route_id: string | null;
 }
 
+<<<<<<< HEAD
 export class TenantRepository {
   /**
    * @description Find by slug
    * @param {string} slug - Slug
    * @returns {Promise<Tenant | null>} The query result
    */
+=======
+export interface SetupStatusRow {
+  has_property: boolean;
+  has_payout: boolean;
+  has_teammate: boolean;
+}
+
+export const tenantRepository = {
+  getSetupStatus(tenantId: string): Promise<SetupStatusRow | null> {
+    return queryOne<SetupStatusRow>(
+      `SELECT
+         EXISTS (SELECT 1 FROM properties WHERE tenant_id = $1)
+           AS has_property,
+         EXISTS (SELECT 1 FROM tenant_payout_accounts WHERE tenant_id = $1)
+           AS has_payout,
+         (SELECT COUNT(DISTINCT user_id) FROM user_roles WHERE tenant_id = $1) > 1
+           OR EXISTS (SELECT 1 FROM invitations
+                      WHERE tenant_id = $1 AND status IN ('pending', 'accepted'))
+           AS has_teammate`,
+      [tenantId],
+    );
+  },
+
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
   async findBySlug(slug: string): Promise<Tenant | null> {
     return queryOne<Tenant>(`SELECT * FROM tenants WHERE slug = $1 LIMIT 1`, [
       slug,

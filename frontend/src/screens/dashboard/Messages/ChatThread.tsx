@@ -100,7 +100,7 @@ export function ChatThread({
               type="button"
               onClick={onBack}
               aria-label="Back to conversations"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-[#f5f5f3] md:hidden"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl hover:bg-[#f5f5f3] md:hidden"
             >
               <ArrowLeft size={18} />
             </button>
@@ -120,7 +120,7 @@ export function ChatThread({
             <p className="text-[12px] text-[#777b86]">
               {conversation.participant.isOnline ? (
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" />
+                  <span className="h-1.5 w-1.5 rounded-xl bg-[#22c55e]" />
                   Online
                 </span>
               ) : (
@@ -133,20 +133,20 @@ export function ChatThread({
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
-            className="hidden h-9 items-center gap-1.5 rounded-full border border-[#e8e6e3] px-3 text-[13px] font-medium text-[#17191c] hover:bg-[#fafaf9] sm:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-xl border border-[#e8e6e3] px-3 text-[13px] font-medium text-[#17191c] hover:bg-[#fafaf9] sm:inline-flex"
           >
             <Phone size={14} className="text-[#777b86]" />
             Call
           </button>
           <button
             type="button"
-            className="h-9 rounded-full bg-[var(--color-primary)] px-3.5 text-[13px] font-medium text-white hover:bg-black"
+            className="h-9 rounded-xl bg-[var(--color-primary)] px-3.5 text-[13px] font-medium text-white hover:bg-black"
           >
             See Profile
           </button>
           <button
             type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#f5f5f3]"
+            className="flex h-9 w-9 items-center justify-center rounded-xl hover:bg-[#f5f5f3]"
             aria-label="More"
           >
             <MoreHorizontal size={18} className="text-[#777b86]" />
@@ -162,7 +162,7 @@ export function ChatThread({
           {groups.map((group) => (
             <div key={group.label} className="flex flex-col gap-3">
               <div className="flex items-center justify-center">
-                <span className="rounded-full bg-[#f3f4f6] px-3 py-1 text-[11px] font-medium text-[#777b86]">
+                <span className="rounded-xl bg-[#f3f4f6] px-3 py-1 text-[11px] font-medium text-[#777b86]">
                   {group.label}
                 </span>
               </div>

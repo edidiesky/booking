@@ -62,7 +62,7 @@ export default function OnboardingShell({
             </span>
           </Link>
 
-          <nav className="hidden sm:flex items-center gap-1 text-xs">
+          <nav className="hidden sm:flex items-center gap-1 text-sm">
             {WIZARD_STEPS.map((s, i) => {
               const done = i < activeIdx;
               const active = i === activeIdx;
@@ -72,7 +72,7 @@ export default function OnboardingShell({
                     <span className="w-4 h-px bg-[#e8e6e3] mx-0.5" />
                   )}
                   <span
-                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-full ${
+                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-xl ${
                       active
                         ? "bg-[var(--color-primary)] text-white"
                         : done
@@ -90,7 +90,7 @@ export default function OnboardingShell({
 
           <Link
             to="/login"
-            className="text-xs text-[#777b86] hover:text-[#17191c] shrink-0"
+            className="text-sm text-[#777b86] hover:text-[#17191c] shrink-0"
           >
             Sign in
           </Link>
@@ -107,7 +107,7 @@ export default function OnboardingShell({
           {/* Form column */}
           <div className="flex flex-col gap-6">
             <div>
-              <p className="text-xs text-[#a3a6af] mb-2">{stepTitle}</p>
+              <p className="text-sm text-[#a3a6af] mb-2">{stepTitle}</p>
               <h1
                 className="text-[28px] lg:text-[32px] leading-[1.15] tracking-tight"
                 style={{ color: "var(--color-ink, #17191c)" }}
@@ -115,7 +115,7 @@ export default function OnboardingShell({
                 {headline}
               </h1>
               {subcopy && (
-                <p className="mt-2 text-sm text-[#777b86] max-w-md">{subcopy}</p>
+                <p className="mt-2 text-base text-[#777b86] max-w-md">{subcopy}</p>
               )}
             </div>
 
@@ -125,7 +125,7 @@ export default function OnboardingShell({
               <button
                 type="button"
                 onClick={onBack}
-                className="self-start text-xs text-[#777b86] hover:text-[#17191c]"
+                className="self-start text-sm text-[#777b86] hover:text-[#17191c]"
               >
                 ← Back
               </button>
@@ -136,7 +136,7 @@ export default function OnboardingShell({
           <div className="hidden lg:flex flex-col justify-center">
             <div className="rounded-2xl border border-[#e8e6e3] bg-white p-6 shadow-sm min-h-[320px]">
               {preview ?? (
-                <p className="text-sm text-[#a3a6af]">
+                <p className="text-base text-[#a3a6af]">
                   Your workspace, shaped around your properties.
                 </p>
               )}

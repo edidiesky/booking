@@ -81,7 +81,7 @@ export default function NotificationBell() {
     return (
       <Link
         to="/admin/notifications"
-        className="relative w-8 h-8 flex items-center justify-center rounded-full transition-colors hover:opacity-70 outline-none"
+        className="relative w-8 h-8 flex items-center justify-center rounded-xl transition-colors hover:opacity-70 outline-none"
         style={{ color: "var(--color-muted-stone)" }}
         title="Notifications"
       >
@@ -95,14 +95,14 @@ export default function NotificationBell() {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="relative w-8 h-8 flex items-center justify-center rounded-full transition-colors hover:opacity-70 outline-none"
+        className="relative w-8 h-8 flex items-center justify-center rounded-xl transition-colors hover:opacity-70 outline-none"
         style={{ color: "var(--color-muted-stone)" }}
         title="Notifications"
       >
         <Bell size={16} />
         {unreadCount > 0 && (
           <span
-            className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center text-[9px]"
+            className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-xl flex items-center justify-center text-[9px] bold"
             style={{ backgroundColor: "#dc2626", color: "#fff" }}
           >
             {unreadCount > 9 ? "9+" : unreadCount}
@@ -116,12 +116,12 @@ export default function NotificationBell() {
           style={{ borderColor: "#e8e6e3", width: 380, maxHeight: 520 }}
         >
           <div className="flex items-center justify-between px-5 pt-5 pb-3">
-            <p className="text-xs lg:text-[13px]   " style={{ color: "#17191c" }}>Notifications</p>
+            <p className="text-sm lg:text-base  " style={{ color: "#17191c" }}>Notifications</p>
             <button
               onClick={handleMarkAllRead}
               disabled={unreadCount === 0}
               title="Mark all as read"
-              className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f2f0ed] disabled:opacity-30 transition-colors"
+              className="w-7 h-7 flex items-center justify-center rounded-xl hover:bg-[#f2f0ed] disabled:opacity-30 transition-colors"
               style={{ color: "#777b86" }}
             >
               <MoreVertical size={16} />
@@ -133,7 +133,7 @@ export default function NotificationBell() {
               <button
                 key={t.key}
                 onClick={() => setActiveTab(t.key)}
-                className="shrink-0 h-11 px-3 rounded-full text-xs lg:text-[11px] transition-colors"
+                className="shrink-0 h-11 px-3 rounded-xl text-sm lg:text-[11px] transition-colors"
                 style={{
                   backgroundColor: activeTab === t.key ? "#f2f0ed" : "transparent",
                   color: activeTab === t.key ? "#17191c" : "#a3a6af",
@@ -146,9 +146,9 @@ export default function NotificationBell() {
 
           <div className="flex-1 overflow-y-auto">
             {isLoading ? (
-              <div className="p-8 text-center text-xs" style={{ color: "#a3a6af" }}>Loading...</div>
+              <div className="p-8 text-center text-sm" style={{ color: "#a3a6af" }}>Loading...</div>
             ) : visible.length === 0 ? (
-              <div className="p-8 text-center text-xs" style={{ color: "#a3a6af" }}>Nothing here yet.</div>
+              <div className="p-8 text-center text-sm" style={{ color: "#a3a6af" }}>Nothing here yet.</div>
             ) : (
               visible.map((n) => {
                 const cfg = TYPE_CONFIG[n.type];
@@ -161,21 +161,21 @@ export default function NotificationBell() {
                     style={{ borderColor: "#f2f0ed" }}
                   >
                     <span
-                      className="relative w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+                      className="relative w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
                       style={{ backgroundColor: cfg.bg }}
                     >
                       <Icon size={16} style={{ color: cfg.color }} />
                       {!n.is_read && (
                         <span
-                          className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-white"
+                          className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-xl border-2 border-white"
                           style={{ backgroundColor: "#dc2626" }}
                         />
                       )}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs lg:text-[13px]   " style={{ color: "#17191c" }}>{n.title}</p>
-                      <p className="text-xs lg:text-[13px]   mt-0.5 line-clamp-2" style={{ color: "#666" }}>{n.body}</p>
-                      <p className="text-xs lg:text-[13px]   mt-1" style={{ color: "#a3a6af" }}>{moment(n.created_at).format("DD MMM YYYY")}</p>
+                      <p className="text-sm lg:text-base  " style={{ color: "#17191c" }}>{n.title}</p>
+                      <p className="text-sm lg:text-base  mt-0.5 line-clamp-2" style={{ color: "#666" }}>{n.body}</p>
+                      <p className="text-sm lg:text-base  mt-1" style={{ color: "#a3a6af" }}>{moment(n.created_at).format("DD MMM YYYY")}</p>
                     </div>
                   </button>
                 );
@@ -187,7 +187,7 @@ export default function NotificationBell() {
             <Link
               to="/dashboard/notifications"
               onClick={() => setOpen(false)}
-              className="text-xs lg:text-[13px]   "
+              className="text-sm lg:text-base  "
               style={{ color: "#3b82f6" }}
             >
               View all notifications

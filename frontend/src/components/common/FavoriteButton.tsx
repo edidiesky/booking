@@ -23,7 +23,7 @@ export default function FavoriteButton({ propertyId, isFavorited, size = 18, cla
     e.stopPropagation();
 
     if (!token) {
-      navigate("/onboarding");
+      navigate("/auth");
       return;
     }
 
@@ -43,7 +43,7 @@ export default function FavoriteButton({ propertyId, isFavorited, size = 18, cla
     <button
       onClick={handleClick}
       disabled={adding || removing}
-      className={`flex items-center justify-center rounded-full transition-transform hover:scale-110 disabled:opacity-50 ${className}`}
+      className={`flex items-center justify-center rounded-xl transition-transform hover:scale-110 disabled:opacity-50 ${className}`}
       title={isFavorited ? "Remove from favorites" : "Save to favorites"}
     >
       <Heart

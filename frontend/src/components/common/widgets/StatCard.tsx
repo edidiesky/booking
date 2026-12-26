@@ -22,13 +22,13 @@ export function StatCard({
     >
       <div className="flex items-center justify-between gap-3">
         <p
-          className="text-sm font-semibold truncate"
+          className="text-base font-semibold truncate"
           style={{ color: "var(--color-secondary, #001325)" }}
         >
           {label}
         </p>
         <span
-          className={`text-xs font-semibold tabular-nums shrink-0 rounded-md px-1.5 py-0.5 ${t.pill}`}
+          className={`text-sm font-semibold tabular-nums shrink-0 rounded-md px-1.5 py-0.5 ${t.pill}`}
         >
           {Math.round(safe * 100)}%
         </span>
@@ -42,7 +42,7 @@ export function StatCard({
           {value}
         </span>
         {total != null && total !== "" && (
-          <span className="text-sm text-[var(--color-light-steel,#66798b)]">
+          <span className="text-base text-[var(--color-light-steel,#66798b)]">
             {total}
           </span>
         )}
@@ -52,8 +52,8 @@ export function StatCard({
         <MeterBar value={safe} tone={tone} label={label} />
 
         {footnote && (
-          <p className="flex items-center gap-1.5 text-xs text-[var(--color-light-steel,#66798b)]">
-            <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${t.dot}`} />
+          <p className="flex items-center gap-1.5 text-sm text-[var(--color-light-steel,#66798b)]">
+            <span className={`h-1.5 w-1.5 rounded-xl shrink-0 ${t.dot}`} />
             {footnote}
           </p>
         )}

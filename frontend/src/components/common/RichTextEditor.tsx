@@ -28,7 +28,7 @@ export default function RichTextEditor({
     editorProps: {
       attributes: {
         class:
-          "min-h-[160px] px-3 py-2 text-sm outline-none focus:outline-none",
+          "min-h-[160px] px-3 py-2 text-base outline-none focus:outline-none",
       },
     },
   });
@@ -115,7 +115,7 @@ function ToolbarBtn({
     <button
       type="button"
       onClick={onClick}
-      className={`px-2 py-1 text-xs rounded ${
+      className={`px-2 py-1 text-sm rounded ${
         active ? "bg-[var(--color-primary)] text-white" : "hover:bg-[#f2f0ed] text-[#17191c]"
       }`}
     >

@@ -45,8 +45,8 @@ function JourneyChecklist({
             <CheckCircle2 size={18} className="shrink-0 text-[#17191c]" />
           )}
           {step.status === "active" && (
-            <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2 border-[#17191c]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-primary)]" />
+            <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-xl border-2 border-[#17191c]">
+              <span className="h-1.5 w-1.5 rounded-xl bg-[var(--color-primary)]" />
             </span>
           )}
           {step.status === "pending" && (
@@ -81,7 +81,7 @@ function DetailRow({
     <div className="flex items-start gap-3 py-3">
       <span className="mt-0.5 text-[#777b86]">{icon}</span>
       <div className="min-w-0 flex-1">
-        <p className="text-sm lg:text-sm text-[#a3a6af]">{label}</p>
+        <p className="text-base lg:text-base text-[#a3a6af]">{label}</p>
         <p className="text-base lg:text-base font-medium text-[#17191c]">{value}</p>
       </div>
     </div>
@@ -176,7 +176,7 @@ export default function BookingSuccess() {
             <h1 className="text-2xl lg:text-3xl font-semibold tracking-tight text-[#17191c]">
               Booking confirmed
             </h1>
-            <p className="mt-1.5 text-sm lg:text-base text-[#777b86]">
+            <p className="mt-1.5 text-base lg:text-base text-[#777b86]">
               {booking?.propertyName ? (
                 <>
                   <span className="font-medium text-[#17191c]">
@@ -189,7 +189,7 @@ export default function BookingSuccess() {
               )}
             </p>
             {booking?.bookingRef && (
-              <p className="mt-2 text-sm lg:text-sm text-[#a3a6af]">
+              <p className="mt-2 text-base lg:text-base text-[#a3a6af]">
                 Reference{" "}
                 <span className=" font-medium text-[#17191c]">
                   {booking.bookingRef}
@@ -226,7 +226,7 @@ export default function BookingSuccess() {
                   <p className="truncate text-lg font-semibold text-[#17191c]">
                     {booking.propertyName ?? "Your stay"}
                   </p>
-                  <p className="truncate text-sm lg:text-base text-[#777b86]">
+                  <p className="truncate text-base lg:text-base text-[#777b86]">
                     {booking.roomTypeName}
                     {booking.propertyCity ? ` · ${booking.propertyCity}` : ""}
                   </p>
@@ -285,7 +285,7 @@ export default function BookingSuccess() {
                       bookingId ? `/bookings/${bookingId}` : "/guest/bookings",
                     );
                   }}
-                  className="flex h-12 w-full items-center justify-center rounded-full bg-[var(--color-primary)] text-[14px] font-medium text-white hover:bg-black"
+                  className="flex h-12 w-full items-center justify-center rounded-xl bg-[var(--color-primary)] text-[14px] font-medium text-white hover:bg-black"
                 >
                   View booking details
                 </button>
@@ -295,7 +295,7 @@ export default function BookingSuccess() {
                       href={booking.receiptUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#e8e6e3] text-[13px] font-medium text-[#17191c] hover:bg-[#fafaf9]"
+                      className="flex h-11 items-center justify-center gap-1.5 rounded-xl border border-[#e8e6e3] text-[13px] font-medium text-[#17191c] hover:bg-[#fafaf9]"
                     >
                       <Receipt size={15} />
                       Receipt
@@ -304,7 +304,7 @@ export default function BookingSuccess() {
                   <button
                     type="button"
                     onClick={() => navigate("/messages")}
-                    className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#e8e6e3] text-[13px] font-medium text-[#17191c] hover:bg-[#fafaf9]"
+                    className="flex h-11 items-center justify-center gap-1.5 rounded-xl border border-[#e8e6e3] text-[13px] font-medium text-[#17191c] hover:bg-[#fafaf9]"
                   >
                     <MessageCircle size={15} />
                     Message host

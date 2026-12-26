@@ -28,7 +28,7 @@ export default function NotFound() {
             Page not found
           </h1>
           <p
-            className="text-xs lg:text-[13px]   leading-relaxed"
+            className="text-sm lg:text-base  leading-relaxed"
             style={{ color: "var(--color-muted-stone)" }}
           >
             The page you're looking for doesn't exist or has been moved. If you
@@ -40,7 +40,7 @@ export default function NotFound() {
           style={{ backgroundColor: "var(--color-fog)" }}
         >
           <p
-            className="text-xs lg:text-[13px]     medium uppercase"
+            className="text-sm lg:text-base    medium uppercase"
             style={{ color: "var(--color-muted-stone)" }}
           >
             Try one of these instead
@@ -52,7 +52,7 @@ export default function NotFound() {
           ].map((s, i) => (
             <div key={s} className="flex items-center gap-3">
               <span
-                className="w-8 h-8 flex items-center justify-center text-xs lg:text-[13px]   rounded-xl shrink-0 mt-0.5"
+                className="w-8 h-8 flex items-center justify-center text-sm lg:text-base  rounded-xl shrink-0 mt-0.5"
                 style={{
                   backgroundColor: "var(--color-ink)",
                   color: "var(--color-canvas)",
@@ -61,7 +61,7 @@ export default function NotFound() {
                 {i + 1}
               </span>
               <p
-                className="text-sm  medium"
+                className="text-base  medium"
                 style={{ color: "var(--color-muted-stone)" }}
               >
                 {s}
@@ -71,7 +71,7 @@ export default function NotFound() {
         </div>
         <button
           onClick={() => navigate(-1)}
-          className="w-full h-12 flex items-center justify-center text-xs lg:text-[13px]   rounded-full  transition-opacity hover:opacity-80"
+          className="w-full h-12 flex items-center justify-center text-sm lg:text-base  rounded-xl  transition-opacity hover:opacity-80"
           style={{
             backgroundColor: "var(--color-ink)",
             color: "var(--color-canvas)",
@@ -81,7 +81,7 @@ export default function NotFound() {
         </button>
         <button
           onClick={() => navigate("/")}
-          className="w-full h-12 flex items-center justify-center text-xs lg:text-[13px]   rounded-full  border transition-opacity hover:opacity-70"
+          className="w-full h-12 flex items-center justify-center text-sm lg:text-base  rounded-xl  border transition-opacity hover:opacity-70"
           style={{ color: "var(--color-ink)", borderColor: "var(--color-ink)" }}
         >
           Return to homepage

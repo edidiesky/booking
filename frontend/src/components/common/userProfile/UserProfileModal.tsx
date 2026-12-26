@@ -25,14 +25,14 @@ export default function UserProfileModal({ userId, onClose }: Props) {
         className="w-full max-w-[860px] h-[80vh] rounded-2xl bg-white flex flex-col overflow-hidden"
       >
         <div className="flex items-center justify-between px-5 py-4 border-b shrink-0" style={{ borderColor: "#e8e6e3" }}>
-          <p className="text-sm font-semibold text-[#17191c]">User Detail</p>
+          <p className="text-base font-semibold text-[#17191c]">User Detail</p>
           <button onClick={onClose} className="p-1 rounded hover:bg-[#f2f0ed]">
             <X size={16} className="text-[#777b86]" />
           </button>
         </div>
 
         {isLoading || !user ? (
-          <div className="flex-1 flex items-center justify-center text-sm text-[#a3a6af]">Loading profile...</div>
+          <div className="flex-1 flex items-center justify-center text-base text-[#a3a6af]">Loading profile...</div>
         ) : (
           <div className="flex-1 flex min-h-0">
             <ProfileSidebar user={user} />

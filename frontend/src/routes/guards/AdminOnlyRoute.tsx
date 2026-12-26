@@ -9,7 +9,7 @@ export function AdminOnlyRoute({ children }: Props) {
   const currentUser = useSelector(selectCurrentUser);
 
   if (!accessToken || !currentUser) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/auth" replace />;
   }
 
   if (currentUser.userType !== "platform:admin") {

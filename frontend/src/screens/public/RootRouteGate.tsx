@@ -6,10 +6,10 @@ const Landing = lazy(() => import("@/screens/public/Landing"));
 const TenantStorefront = lazy(() => import("@/screens/public/Storefront"));
 
 export default function RootRouteGate() {
-  const { isSubdomainContext } = useTenantContext();
+  const { isStorefrontContext } = useTenantContext();
   return (
     <Suspense fallback={<PageLoader />}>
-      {isSubdomainContext ? <TenantStorefront /> : <Landing />}
+      {isStorefrontContext ? <TenantStorefront /> : <Landing />}
     </Suspense>
   );
 }

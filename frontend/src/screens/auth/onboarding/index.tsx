@@ -118,7 +118,7 @@ export default function Onboarding() {
         <button
           type="button"
           onClick={() => dispatch(setOnboardingStep(step - 1))}
-          className="mt-6 text-xs lg:text-[13px] transition-opacity hover:opacity-60 flex items-center gap-1"
+          className="mt-6 text-sm lg:text-basetransition-opacity hover:opacity-60 flex items-center gap-1"
           style={{ color: "var(--color-muted-stone)" }}
         >
           Back
@@ -127,7 +127,7 @@ export default function Onboarding() {
         <button
           type="button"
           onClick={() => setUserChoice(null)}
-          className="mt-6 text-xs lg:text-[13px] transition-opacity hover:opacity-60 flex items-center gap-1"
+          className="mt-6 text-sm lg:text-basetransition-opacity hover:opacity-60 flex items-center gap-1"
           style={{ color: "var(--color-muted-stone)" }}
         >
           Change account type

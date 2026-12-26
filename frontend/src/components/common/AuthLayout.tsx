@@ -23,7 +23,7 @@ function StepChecklist({ steps }: { steps: StepItem[] }) {
           <div key={i} className="flex items-center gap-3 py-2.5">
             <span
               className={`
-                flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2
+                flex h-4 w-4 shrink-0 items-center justify-center rounded-xl border-2
                 ${
                   isDone
                     ? "border-[#c5c9d1] bg-[#c5c9d1] text-white"
@@ -38,7 +38,7 @@ function StepChecklist({ steps }: { steps: StepItem[] }) {
             </span>
 
             <span
-              className={`text-sm font-bold leading-none ${
+              className={`text-base font-bold leading-none ${
                 isDone
                   ? "text-[#a3a8b3] line-through decoration-[#a3a8b3]"
                   : isActive
@@ -113,7 +113,7 @@ export default function AuthLayout({
           )}
         </div>
 
-        <p className="text-xs text-[#a3a8b3]">
+        <p className="text-sm text-[#a3a8b3]">
           © {new Date().getFullYear()} {brandName}. All rights reserved.
         </p>
       </aside>
@@ -131,7 +131,7 @@ export default function AuthLayout({
               {resolvedSteps.map((s, i) => (
                 <span
                   key={i}
-                  className={`text-xs px-2.5 py-1 rounded-full ${
+                  className={`text-sm px-2.5 py-1 rounded-xl ${
                     s.status === "active"
                       ? "bg-[#1a56ff] text-white"
                       : s.status === "done"

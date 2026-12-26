@@ -116,7 +116,7 @@ export default function AuditLogTable({
             {HEADERS.map((h) => (
               <th
                 key={h}
-                className="px-5 py-3 text-left text-sm font-medium text-[#a3a6af] tracking-wide whitespace-nowrap"
+                className="px-5 py-3 text-left text-base font-medium text-[#a3a6af] tracking-wide whitespace-nowrap"
               >
                 {h}
               </th>
@@ -165,7 +165,7 @@ export default function AuditLogTable({
                         {actorLabel(e)}
                       </span>
                       <span
-                        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium whitespace-nowrap"
+                        className="inline-flex items-center gap-1 rounded-xl px-2 py-0.5 font-medium whitespace-nowrap"
                         style={{ color: visual.color, backgroundColor: visual.bg }}
                       >
                         <ActionIcon icon={visual.icon} color={visual.color} />

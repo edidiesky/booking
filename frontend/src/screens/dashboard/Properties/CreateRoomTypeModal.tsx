@@ -110,7 +110,7 @@ function ImageSection({
 
   return (
     <div className="flex flex-col gap-3">
-      <span className="text-xs lg:text-[13px]     text-[#17191c]">
+      <span className="text-sm lg:text-base    text-[#17191c]">
         Room Photos
       </span>
 
@@ -182,7 +182,7 @@ function ImageSection({
             className="aspect-square border-2 border-dashed border-[#e8e6e3] flex flex-col items-center justify-center gap-1 hover:border-[#17191c] hover:bg-[#fafaf9] transition-colors"
           >
             <ImagePlus size={18} className="text-[#a3a6af]" />
-            <span className="text-xs lg:text-[13px]     text-[#a3a6af]">
+            <span className="text-sm lg:text-base    text-[#a3a6af]">
               Add
             </span>
           </button>
@@ -198,10 +198,10 @@ function ImageSection({
           className="border-2 border-dashed border-[#e8e6e3] h-[130px] flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-[#17191c] hover:bg-[#fafaf9] transition-colors"
         >
           <Upload size={20} className="text-[#a3a6af]" />
-          <p className="text-xs lg:text-[13px]     text-[#777b86]">
+          <p className="text-sm lg:text-base    text-[#777b86]">
             Drag & drop or <span className="text-[#17191c]">browse</span>
           </p>
-          <p className="text-xs lg:text-[13px]     text-[#a3a6af]">
+          <p className="text-sm lg:text-base    text-[#a3a6af]">
             PNG, JPG, WebP
           </p>
         </div>
@@ -346,7 +346,7 @@ export default function CreateRoomTypeModal({
             <h4 className="text-base  text-[#17191c]">
               {isEdit ? "Edit Room Type" : "Add Room Type"}
             </h4>
-            <p className="text-xs lg:text-[13px]     text-[#777b86] mt-0.5">
+            <p className="text-sm lg:text-base    text-[#777b86] mt-0.5">
               {isEdit
                 ? "Update pricing, capacity, or availability for this room type."
                 : "Define a room category, pricing, and availability for this property."}
@@ -406,7 +406,7 @@ export default function CreateRoomTypeModal({
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs lg:text-[13px]     text-[#17191c]">
+                <label className="text-sm lg:text-base    text-[#17191c]">
                   Status
                 </label>
                 <Select
@@ -415,7 +415,7 @@ export default function CreateRoomTypeModal({
                     setField("status", v as "active" | "inactive")
                   }
                 >
-                  <SelectTrigger className="h-[42px] border border-[#e8e6e3] px-3 text-xs lg:text-[13px]   outline-none focus:border-[#17191c] transition-colors bg-white text-[#17191c] w-full rounded-none shadow-none focus:ring-0">
+                  <SelectTrigger className="h-[42px] border border-[#e8e6e3] px-3 text-sm lg:text-base  outline-none focus:border-[#17191c] transition-colors bg-white text-[#17191c] w-full rounded-none shadow-none focus:ring-0">
                     <SelectValue placeholder="Select status" />
                   </SelectTrigger>
                   <SelectContent className="bg-white border border-[#e8e6e3] shadow-sm rounded-xl">
@@ -426,7 +426,7 @@ export default function CreateRoomTypeModal({
                       <SelectItem
                         key={opt.value}
                         value={opt.value}
-                        className="text-xs lg:text-[13px]     text-[#17191c] cursor-pointer hover:bg-[#f2f0ed] focus:bg-[#f2f0ed] focus:text-[#17191c]"
+                        className="text-sm lg:text-base    text-[#17191c] cursor-pointer hover:bg-[#f2f0ed] focus:bg-[#f2f0ed] focus:text-[#17191c]"
                       >
                         {opt.label}
                       </SelectItem>
@@ -451,7 +451,7 @@ export default function CreateRoomTypeModal({
               />
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs lg:text-[13px] text-[#17191c]">
+                <label className="text-sm lg:text-basetext-[#17191c]">
                   Description
                 </label>
                 <RichTextEditor
@@ -467,14 +467,14 @@ export default function CreateRoomTypeModal({
         <div className="border-t border-[#e8e6e3] bg-white h-[68px] flex items-center justify-between px-8 shrink-0">
           <button
             onClick={onClose}
-            className="text-xs lg:text-[13px]     text-[#4c4c4c] hover:text-[#17191c] transition-colors"
+            className="text-sm lg:text-base    text-[#4c4c4c] hover:text-[#17191c] transition-colors"
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
             disabled={isDisabled}
-            className="bg-[var(--color-primary)] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs lg:text-[13px]   rounded-full px-6 h-9 flex items-center gap-2 hover:opacity-90  transition-opacity"
+            className="bg-[var(--color-primary)] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm lg:text-base  rounded-xl px-6 h-9 flex items-center gap-2 hover:opacity-90  transition-opacity"
           >
             {isBusy
               ? "Saving..."

@@ -74,7 +74,7 @@ export default function TwoFactorSection({ enabled, onChanged }: Props) {
   return (
     <section>
       <p
-        className="text-xs lg:text-[13px] uppercase mb-3"
+        className="text-sm lg:text-baseuppercase mb-3"
         style={{ color: "#a3a6af" }}
       >
         Authenticator app
@@ -88,12 +88,12 @@ export default function TwoFactorSection({ enabled, onChanged }: Props) {
           <ShieldCheck size={16} style={{ color: "#4c4c4c" }} />
           <div>
             <p
-              className="text-xs lg:text-[13px]"
+              className="text-sm lg:text-[13px]"
               style={{ color: "var(--color-ink)" }}
             >
               {enabled ? "Authenticator is on" : "Authenticator is off"}
             </p>
-            <p className="text-xs mt-0.5" style={{ color: "#777b86" }}>
+            <p className="text-sm mt-0.5" style={{ color: "#777b86" }}>
               Use Google Authenticator or Authy when you sign in.
             </p>
           </div>
@@ -104,7 +104,7 @@ export default function TwoFactorSection({ enabled, onChanged }: Props) {
             type="button"
             onClick={startSetup}
             disabled={settingUp}
-            className="text-xs lg:text-[13px] px-3 py-1.5 rounded-full shrink-0 disabled:opacity-50"
+            className="text-sm lg:text-basepx-3 py-1.5 rounded-xl shrink-0 disabled:opacity-50"
             style={{
               backgroundColor: "var(--color-ink)",
               color: "var(--color-canvas)",
@@ -118,7 +118,7 @@ export default function TwoFactorSection({ enabled, onChanged }: Props) {
           <button
             type="button"
             onClick={() => setShowDisable(true)}
-            className="text-xs lg:text-[13px] px-3 py-1.5 rounded-full shrink-0"
+            className="text-sm lg:text-basepx-3 py-1.5 rounded-xl shrink-0"
             style={{ backgroundColor: "#fee2e2", color: "#991b1b" }}
           >
             Turn off
@@ -132,7 +132,7 @@ export default function TwoFactorSection({ enabled, onChanged }: Props) {
           className="mt-3 p-4 rounded-xl border flex flex-col gap-3"
           style={{ borderColor: "#e8e6e3", backgroundColor: "#fafaf9" }}
         >
-          <p className="text-xs" style={{ color: "#777b86" }}>
+          <p className="text-sm" style={{ color: "#777b86" }}>
             Scan this QR code with Google Authenticator, then enter the 6-digit
             code.
           </p>
@@ -164,7 +164,7 @@ export default function TwoFactorSection({ enabled, onChanged }: Props) {
               type="button"
               onClick={confirmSetup}
               disabled={code.length !== 6 || verifying}
-              className="h-10 px-4 rounded-lg text-xs disabled:opacity-50"
+              className="h-10 px-4 rounded-lg text-sm disabled:opacity-50"
               style={{
                 backgroundColor: "var(--color-ink)",
                 color: "var(--color-canvas)",
@@ -179,7 +179,7 @@ export default function TwoFactorSection({ enabled, onChanged }: Props) {
                 setSecret(null);
                 setCode("");
               }}
-              className="h-10 px-3 text-xs"
+              className="h-10 px-3 text-sm"
               style={{ color: "#777b86" }}
             >
               Cancel
@@ -194,14 +194,14 @@ export default function TwoFactorSection({ enabled, onChanged }: Props) {
           className="mt-3 p-4 rounded-xl border"
           style={{ borderColor: "#e8e6e3", backgroundColor: "#fafaf9" }}
         >
-          <p className="text-xs font-medium mb-2" style={{ color: "#17191c" }}>
+          <p className="text-sm font-medium mb-2" style={{ color: "#17191c" }}>
             Save these backup codes
           </p>
           <p className="text-[11px] mb-2" style={{ color: "#777b86" }}>
             Each code works once if you lose your authenticator.
           </p>
           <ul
-            className="grid grid-cols-2 gap-1 text-xs "
+            className="grid grid-cols-2 gap-1 text-sm "
             style={{ color: "#17191c" }}
           >
             {backupCodes.map((c) => (
@@ -210,7 +210,7 @@ export default function TwoFactorSection({ enabled, onChanged }: Props) {
           </ul>
           <button
             type="button"
-            className="mt-3 text-xs underline"
+            className="mt-3 text-sm underline"
             style={{ color: "#777b86" }}
             onClick={() => setBackupCodes(null)}
           >
@@ -225,7 +225,7 @@ export default function TwoFactorSection({ enabled, onChanged }: Props) {
           className="mt-3 p-4 rounded-xl border flex flex-col gap-2"
           style={{ borderColor: "#e8e6e3" }}
         >
-          <p className="text-xs" style={{ color: "#777b86" }}>
+          <p className="text-sm" style={{ color: "#777b86" }}>
             Enter your password to turn off authenticator.
           </p>
           <Input
@@ -239,7 +239,7 @@ export default function TwoFactorSection({ enabled, onChanged }: Props) {
               type="button"
               onClick={confirmDisable}
               disabled={!password || disabling}
-              className="h-10 px-4 rounded-lg text-xs disabled:opacity-50"
+              className="h-10 px-4 rounded-lg text-sm disabled:opacity-50"
               style={{ backgroundColor: "#fee2e2", color: "#991b1b" }}
             >
               {disabling ? "Disabling…" : "Disable"}
@@ -247,7 +247,7 @@ export default function TwoFactorSection({ enabled, onChanged }: Props) {
             <button
               type="button"
               onClick={() => setShowDisable(false)}
-              className="h-10 px-3 text-xs"
+              className="h-10 px-3 text-sm"
               style={{ color: "#777b86" }}
             >
               Cancel

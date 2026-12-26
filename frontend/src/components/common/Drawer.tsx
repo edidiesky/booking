@@ -31,7 +31,7 @@ export default function Drawer({
           <div>
             <p className="text-base  text-[#17191c]">{title}</p>
             {subtitle && (
-              <p className="text-xs lg:text-[13px]     text-[#777b86] mt-0.5">{subtitle}</p>
+              <p className="text-sm lg:text-base    text-[#777b86] mt-0.5">{subtitle}</p>
             )}
           </div>
           <button
@@ -45,7 +45,7 @@ export default function Drawer({
         <div className="flex-1 flex overflow-y-auto flex-col gap-2">
           {isLoading ? (
             <div className="flex-1 flex items-center justify-center">
-              <p className="text-xs lg:text-[13px]     text-[#777b86]">Loading...</p>
+              <p className="text-sm lg:text-base    text-[#777b86]">Loading...</p>
             </div>
           ) : (
             children

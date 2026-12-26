@@ -116,7 +116,7 @@ export default function HowItWorks() {
             {STEPS.map((s) => (
               <li key={s.title} className="bg-white p-8 text-brand-ink">
                 <h3 className="text-2xl">{s.title}</h3>
-                <p className="mt-3 text-sm text-brand-slate">{s.body}</p>
+                <p className="mt-3 text-base text-brand-slate">{s.body}</p>
               </li>
             ))}
           </ol>

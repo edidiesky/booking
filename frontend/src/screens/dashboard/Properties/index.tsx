@@ -127,7 +127,7 @@ export default function DashboardProperties() {
             <div className="relative">
               <button
                 onClick={() => setShowImportPicker((v) => !v)}
-                className="border border-[#e8e6e3] flex rounded-full items-center gap-2 hover:bg-[#f2f0ed] transition-colors text-[#17191c] text-xs lg:text-[13px] p-2 px-6"
+                className="border border-[#e8e6e3] flex rounded-xl items-center gap-2 hover:bg-[#f2f0ed] transition-colors text-[#17191c] text-sm lg:text-basep-2 bold px-6"
               >
                 Bulk Import
               </button>
@@ -148,7 +148,7 @@ export default function DashboardProperties() {
                         setImportPropertiesOpen(true);
                         setShowImportPicker(false);
                       }}
-                      className="w-full text-left text-xs lg:text-[13px] px-2 py-3 rounded-lg hover:bg-[#f2f0ed] transition-colors font-medium"
+                      className="w-full text-left text-sm lg:text-basepx-2 py-3 rounded-lg hover:bg-[#f2f0ed] transition-colors font-medium"
                       style={{ color: "#17191c" }}
                     >
                       New properties and room types
@@ -158,7 +158,7 @@ export default function DashboardProperties() {
                         setBulkPropertyImagesOpen(true);
                         setShowImportPicker(false);
                       }}
-                      className="w-full text-left text-xs lg:text-[13px] px-2 py-3 rounded-lg hover:bg-[#f2f0ed] transition-colors font-medium"
+                      className="w-full text-left text-sm lg:text-basepx-2 py-3 rounded-lg hover:bg-[#f2f0ed] transition-colors font-medium"
                       style={{ color: "#17191c" }}
                     >
                       Property photos
@@ -178,7 +178,7 @@ export default function DashboardProperties() {
 
                     {properties.length === 0 ? (
                       <p
-                        className="text-xs lg:text-[13px] px-2 py-2"
+                        className="text-sm lg:text-basepx-2 py-2"
                         style={{ color: "#a3a6af" }}
                       >
                         Add a property first.
@@ -192,7 +192,7 @@ export default function DashboardProperties() {
                               setImportPropertyId(p.id);
                               setShowImportPicker(false);
                             }}
-                            className="w-full text-left text-xs lg:text-[13px] px-2 py-3 rounded-lg hover:bg-[#f2f0ed] transition-colors truncate"
+                            className="w-full text-left text-sm lg:text-basepx-2 py-3 rounded-lg hover:bg-[#f2f0ed] transition-colors truncate"
                             style={{ color: "#17191c" }}
                           >
                             {p.name}
@@ -207,7 +207,7 @@ export default function DashboardProperties() {
 
             <button
               onClick={handleOpenCreate}
-              className="bg-[var(--color-primary)] flex rounded-full items-center gap-2 hover:opacity-90 text-white text-xs lg:text-[13px] p-2 px-6"
+              className="bg-[var(--color-primary)] flex rounded-xl items-center gap-2 hover:opacity-90 text-white text-sm lg:text-basep-2 bold px-6"
             >
               Add Property
             </button>
@@ -261,7 +261,7 @@ export default function DashboardProperties() {
               onValueChange={(v) => setStatusFilter(v as PropertyStatus | "")}
               options={STATUS_OPTIONS}
             />
-            <span className="text-xs lg:text-[13px]     text-[#a3a6af]">
+            <span className="text-sm lg:text-base    text-[#a3a6af]">
               {meta?.total ?? 0} propert{meta?.total === 1 ? "y" : "ies"}
             </span>
           </div>
@@ -274,13 +274,13 @@ export default function DashboardProperties() {
         </div>
 
         <div className="border border-[#e8e6e3] overflow-x-auto">
-          <table className="w-full text-xs">
+          <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-[#e8e6e3]">
                 {HEADERS.map((h) => (
                   <th
                     key={h}
-                    className="px-5 py-3 text-left text-xs lg:text-xs text-[#a3a6af] uppercase whitespace-nowrap"
+                    className="px-5 py-3 text-left text-sm lg:text-sm text-[#a3a6af] uppercase whitespace-nowrap"
                   >
                     {h}
                   </th>
@@ -302,7 +302,7 @@ export default function DashboardProperties() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-5 py-10 text-center text-xs lg:text-[13px]     text-[#a3a6af]"
+                    className="px-5 py-10 text-center text-sm lg:text-base    text-[#a3a6af]"
                   >
                     <EmptyState
                       title="Properties"

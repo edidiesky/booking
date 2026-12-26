@@ -91,7 +91,7 @@ export default function DashboardPayments() {
             description="View all payment transactions across your property bookings."
           />
 
-          <span className="text-xs lg:text-[13px]     text-[#a3a6af] mt-2">
+          <span className="text-sm lg:text-base    text-[#a3a6af] mt-2">
             {data?.meta.total ?? 0} total
           </span>
         </div>
@@ -171,7 +171,7 @@ export default function DashboardPayments() {
         <div className="border border-[#e8e6e3] overflow-x-auto">
           <table className="w-full ">
             <thead>
-              <tr className="border-b text-xs border-[#e8e6e3]">
+              <tr className="border-b text-sm border-[#e8e6e3]">
                 {[
                   "Payment ID",
                   "Booking ID",
@@ -182,7 +182,7 @@ export default function DashboardPayments() {
                 ].map((h) => (
                   <th
                     key={h}
-                    className="px-5 py-3 text-left text-xs lg:text-xs text-[#a3a6af] uppercase whitespace-nowrap"
+                    className="px-5 py-3 text-left text-sm lg:text-sm text-[#a3a6af] uppercase whitespace-nowrap"
                   >
                     {h}
                   </th>
@@ -194,7 +194,7 @@ export default function DashboardPayments() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-5 py-10 text-center text-xs lg:text-[13px]     text-[#a3a6af]"
+                    className="px-5 py-10 text-center text-sm lg:text-base    text-[#a3a6af]"
                   >
                     Loading payments...
                   </td>
@@ -211,7 +211,7 @@ export default function DashboardPayments() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-5 py-10 text-center text-xs lg:text-[13px]     text-[#a3a6af]"
+                    className="px-5 py-10 text-center text-sm lg:text-base    text-[#a3a6af]"
                   >
                     <EmptyState
                       title="Payment"

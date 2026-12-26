@@ -44,6 +44,7 @@ function toSessionDeviceMeta(
   };
 }
 
+<<<<<<< HEAD
 export class AuthController {
   /**
    * @description Initiate onboarding
@@ -129,6 +130,27 @@ export class AuthController {
       });
     },
   );
+=======
+export const VerifyTwoFactorLoginHandler = asyncHandler(
+  async (req: Request, res: Response): Promise<void> => {
+    const { challengeToken, code } = req.body as {
+      challengeToken: string;
+      code: string;
+    };
+    const device = toSessionDeviceMeta(await extractDeviceInfo(req));
+    const result = await authService.verifyTwoFactorLogin(
+      challengeToken,
+      code,
+      device,
+    );
+    res.status(200).json({
+      success: true,
+      message: "Login successful.",
+      data: result,
+    });
+  },
+);
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
 
   /**
    * @description Google o auth
@@ -157,6 +179,7 @@ export class AuthController {
     },
   );
 
+<<<<<<< HEAD
   /**
    * @description Verify login email otp
    * @route POST /api/v1/auth/login/verify-email-otp
@@ -169,6 +192,55 @@ export class AuthController {
       const { email, code } = req.body as { email: string; code: string };
       const device = toSessionDeviceMeta(await extractDeviceInfo(req));
       const tokens = await authService.verifyLoginEmailOtp(email, code, device);
+=======
+export const RequestCodeHandler = asyncHandler(
+  async (req: Request, res: Response): Promise<void> => {
+    await authService.requestCode(
+      req.body as Parameters<typeof authService.requestCode>[0],
+    );
+    res.status(202).json({
+      success: true,
+      message: "If the address can receive email, a code is on its way.",
+    });
+  },
+);
+
+export const VerifyCodeHandler = asyncHandler(
+  async (req: Request, res: Response): Promise<void> => {
+    const { email, code } = req.body as { email: string; code: string };
+    const device = toSessionDeviceMeta(await extractDeviceInfo(req));
+    const result = await authService.verifyCode(email, code, device);
+    res.status(200).json({
+      success: true,
+      message: "Login successful.",
+      data: result,
+    });
+  },
+);
+
+export const BecomeHostHandler = asyncHandler(
+  async (req: Request, res: Response): Promise<void> => {
+    if (!req.user) throw AppError.unauthorized();
+    const device = toSessionDeviceMeta(await extractDeviceInfo(req));
+    const result = await authService.becomeHost(
+      req.user.userId,
+      req.body as Parameters<typeof authService.becomeHost>[1],
+      device,
+    );
+    res.status(201).json({
+      success: true,
+      message: "Workspace created.",
+      data: result,
+    });
+  },
+);
+
+export const VerifyLoginEmailOtpHandler = asyncHandler(
+  async (req: Request, res: Response): Promise<void> => {
+    const { email, code } = req.body as { email: string; code: string };
+    const device = toSessionDeviceMeta(await extractDeviceInfo(req));
+    const tokens = await authService.verifyLoginEmailOtp(email, code, device);
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
 
       res.status(200).json({
         success: true,
@@ -178,6 +250,7 @@ export class AuthController {
     },
   );
 
+<<<<<<< HEAD
   /**
    * @description Confirm email
    * @route POST /api/v1/auth/onboarding/confirm
@@ -210,6 +283,8 @@ export class AuthController {
         .json({ success: true, message: "Login successful.", data: result });
     },
   );
+=======
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
 
   /**
    * @description Refresh token
@@ -335,6 +410,7 @@ export class AuthController {
     },
   );
 
+<<<<<<< HEAD
   /**
    * @description Setup two factor
    * @route POST /api/v1/auth/2fa/setup
@@ -369,6 +445,15 @@ export class AuthController {
       });
     },
   );
+=======
+export const SetupTwoFactorHandler = asyncHandler(
+  async (req: Request, res: Response): Promise<void> => {
+    if (!req.user) throw AppError.unauthorized();
+    const result = await authService.setupTwoFactor(req.user.userId);
+    res.status(200).json({ success: true, data: result });
+  },
+);
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
 
   /**
    * @description Disable two factor

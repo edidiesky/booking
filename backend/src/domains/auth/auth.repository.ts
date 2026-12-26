@@ -268,10 +268,26 @@ export class UserRepository {
     );
   }
 
+<<<<<<< HEAD
   /**
    * @description Get guest breakdown
    * @returns {Promise<{ total: number; verified: number; viaGoogle: number; }>} The query result
    */
+=======
+  /** Returns null when the user is not a guest, so concurrent calls promote once. */
+  async promoteGuestToHost(
+    userId: string,
+    client: PoolClient,
+  ): Promise<User | null> {
+    const result = await client.query(
+      `UPDATE users SET user_type = 'host:admin', updated_at = now()
+       WHERE id = $1 AND user_type = 'guest' RETURNING *`,
+      [userId],
+    );
+    return (result.rows[0] as User | undefined) ?? null;
+  },
+
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
   async getGuestBreakdown(): Promise<{
     total: number;
     verified: number;

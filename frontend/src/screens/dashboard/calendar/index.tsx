@@ -23,11 +23,11 @@ export default function DashboardCalendar() {
             title={`Reservation Calendar`}
             description="View all reserved rooms across your property bookings."
           />
-          <div className="flex gap-1 p-1 rounded-full bg-[#f2f0ed] w-fit">
+          <div className="flex gap-1 p-1 rounded-xl bg-[#f2f0ed] w-fit">
             <button
               type="button"
               onClick={() => setView("month")}
-              className="px-4 h-8 text-xs lg:text-[13px] rounded-full transition-colors"
+              className="px-4 h-8 text-sm lg:text-baserounded-xl transition-colors"
               style={{
                 backgroundColor: view === "month" ? "#17191c" : "transparent",
                 color: view === "month" ? "#fff" : "#777b86",
@@ -38,7 +38,7 @@ export default function DashboardCalendar() {
             <button
               type="button"
               onClick={() => setView("gantt")}
-              className="px-4 h-8 text-xs lg:text-[13px] rounded-full transition-colors"
+              className="px-4 h-8 text-sm lg:text-baserounded-xl transition-colors"
               style={{
                 backgroundColor: view === "gantt" ? "#17191c" : "transparent",
                 color: view === "gantt" ? "#fff" : "#777b86",

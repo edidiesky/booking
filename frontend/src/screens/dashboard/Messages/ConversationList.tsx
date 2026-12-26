@@ -53,7 +53,7 @@ export function ConversationList({
         <div className="mb-4 flex items-center gap-2">
           <h1 className="text-[18px] font-semibold text-[#17191c]">Chatting</h1>
           {conversations.length > 0 && (
-            <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#eef2ff] px-1.5 text-[11px] font-semibold text-[#4f46e5]">
+            <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-xl bg-[#eef2ff] px-1.5 text-[11px] font-semibold text-[#4f46e5]">
               {totalUnread > 0 ? totalUnread : conversations.length}
             </span>
           )}
@@ -124,7 +124,7 @@ export function ConversationList({
                       {conv.lastMessage?.body ?? "No messages yet"}
                     </p>
                     {conv.unreadCount > 0 && (
-                      <span className="flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-[#4f46e5] px-1 text-[10px] font-semibold text-white">
+                      <span className="flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-xl bg-[#4f46e5] px-1 text-[10px] font-semibold text-white">
                         {conv.unreadCount}
                       </span>
                     )}

@@ -44,7 +44,7 @@ export default function TablePagination({
 
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <span className="text-xs lg:text-[13px] text-[#a3a6af] inline-flex items-center gap-2">
+      <span className="text-sm lg:text-basetext-[#a3a6af] inline-flex items-center gap-2">
         Showing {from} to {to} of {total} {label}
         {isFetching && <Loader2 size={12} className="animate-spin" />}
       </span>
@@ -56,14 +56,14 @@ export default function TablePagination({
             onClick={() => go(page - 1)}
             disabled={page === 1 || isFetching}
             aria-label="Previous page"
-            className="h-8 px-2 rounded-lg text-xs lg:text-[13px] border border-[#e8e6e3] text-[#4c4c4c] disabled:opacity-40 hover:bg-[#f2f0ed] inline-flex items-center"
+            className="h-8 px-2 rounded-lg text-sm lg:text-baseborder border-[#e8e6e3] text-[#4c4c4c] disabled:opacity-40 hover:bg-[#f2f0ed] inline-flex items-center"
           >
             <ChevronLeft size={14} />
           </button>
 
           {pageWindow(page, totalPages).map((item, i) =>
             item === "gap" ? (
-              <span key={`gap-${i}`} className="px-1 text-xs text-[#a3a6af]">
+              <span key={`gap-${i}`} className="px-1 text-sm text-[#a3a6af]">
                 ...
               </span>
             ) : (
@@ -73,7 +73,7 @@ export default function TablePagination({
                 onClick={() => go(item)}
                 disabled={isFetching}
                 aria-current={item === page ? "page" : undefined}
-                className={`h-8 min-w-8 px-2 rounded-lg text-xs lg:text-[13px] border ${
+                className={`h-8 min-w-8 px-2 rounded-lg text-sm lg:text-baseborder ${
                   item === page
                     ? "bg-[var(--color-primary)] text-white border-[#17191c]"
                     : "border-[#e8e6e3] text-[#4c4c4c] hover:bg-[#f2f0ed]"
@@ -89,7 +89,7 @@ export default function TablePagination({
             onClick={() => go(page + 1)}
             disabled={page === totalPages || isFetching}
             aria-label="Next page"
-            className="h-8 px-2 rounded-lg text-xs lg:text-[13px] border border-[#e8e6e3] text-[#4c4c4c] disabled:opacity-40 hover:bg-[#f2f0ed] inline-flex items-center"
+            className="h-8 px-2 rounded-lg text-sm lg:text-baseborder border-[#e8e6e3] text-[#4c4c4c] disabled:opacity-40 hover:bg-[#f2f0ed] inline-flex items-center"
           >
             <ChevronRight size={14} />
           </button>

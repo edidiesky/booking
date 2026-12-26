@@ -1,4 +1,6 @@
 import bcrypt from "bcryptjs";
+import { randomInt } from "crypto";
+import type { PoolClient } from "pg";
 import jwt from "jsonwebtoken";
 import Joi from "joi";
 import { nanoid } from "nanoid";
@@ -30,8 +32,18 @@ import { sessionRepository } from "../session/session.repository";
 import { idleTrackingRepository } from "./idleTracking.repository";
 import { instrumentService } from "../../utils/instrumentService";
 import { measureAuthOp } from "../../utils/metrics";
+<<<<<<< HEAD
 import type { OnboardingState, SessionDeviceMeta, InitiateOnboardingInput, ConfirmEmailInput, RegisterGuestInput, RegisterHostInput, LoginInput, AuthTokens } from "./auth.dto";
 export type { SessionDeviceMeta, InitiateOnboardingInput, ConfirmEmailInput, RegisterGuestInput, RegisterHostInput, LoginInput, AuthTokens };
+=======
+import {
+  MAX_ATTEMPTS,
+  clearAttempts,
+  countAttempt,
+  issueAuthCode,
+  verifyAuthCode,
+} from "./authCode";
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
 
 const googleClient = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID,
@@ -39,19 +51,35 @@ const googleClient = new OAuth2Client(
   process.env.GOOGLE_REDIRECT_URI,
 );
 
+// Compared against when the email is unknown so response time does not
+// reveal whether an account exists.
+const DUMMY_PASSWORD_HASH =
+  "$2a$12$zYoOOh8CJUX/IAK5dssKQOAmO6s2p/bmlGV8Cxv8jaf5svZkvLkqq";
+
 const TWO_FACTOR_CHALLENGE_TTL_SEC = 5 * 60;
 const twoFactorChallengeKey = (token: string) => `2fa-challenge:${token}`;
 
 const JWT_EXPIRY_SEC = 15 * 60;
 const REFRESH_EXPIRY_SEC = 7 * 24 * 60 * 60;
-const ONBOARDING_TTL_SEC = 60 * 60;
 const PASSWORD_RESET_TTL_SEC = 15 * 60;
 
-const onboardingKey = (email: string) => `onboarding:${email}`;
 const refreshKey = (token: string) => `refresh:${token}`;
 const blocklistKey = (userId: string) => `blocklist:${userId}`;
 const passwordResetKey = (token: string) => `password-reset:${token}`;
 
+<<<<<<< HEAD
+=======
+export type SessionDeviceMeta = {
+  deviceLabel: string;
+  deviceType: "desktop" | "mobile" | "tablet" | "unknown";
+  os: string | null;
+  browser: string | null;
+  ipAddress: string;
+  city: string | null;
+  country: string | null;
+};
+
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
 function signAccessToken(
   payload: JWTPayload,
   sessionId: string,
@@ -68,6 +96,7 @@ function signAccessToken(
   );
 }
 
+<<<<<<< HEAD
 export class AuthService {
   /**
    * @description Initiate onboarding
@@ -431,6 +460,42 @@ export class AuthService {
    * @param {string} token - Token
    * @returns {Promise<{ accessToken: string; refreshToken: string }>} The result of refresh token
    */
+=======
+export interface RequestCodeInput {
+  email: string;
+  intent: "guest" | "host";
+}
+
+export interface BecomeHostInput {
+  tenantName: string;
+  tenantSlug: string;
+}
+
+type TwoFactorChallenge = {
+  twoFactorRequired: true;
+  challengeToken: string;
+  method: "totp";
+};
+
+export interface LoginInput {
+  email: string;
+  password: string;
+}
+
+export interface AuthTokens {
+  accessToken: string;
+  refreshToken: string;
+  user: {
+    id: string;
+    firstName?: string;
+    lastName?: string;
+    userType: UserType;
+    tenantId?: string;
+  };
+}
+
+export class AuthService {
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
   async refreshToken(
     token: string,
   ): Promise<{ accessToken: string; refreshToken: string }> {
@@ -553,6 +618,7 @@ export class AuthService {
     });
   }
 
+<<<<<<< HEAD
   /**
    * @description Resend otp
    * @param {string} email - Email
@@ -611,6 +677,8 @@ export class AuthService {
    * @param {SessionDeviceMeta} [device] - Device
    * @returns {Promise<AuthTokens>} The result of _build tokens
    */
+=======
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
   async _buildTokens(
     userId: string,
     userType: UserType,
@@ -837,6 +905,7 @@ export class AuthService {
     const user = await userRepository.findByEmail(email);
 
     if (!user) {
+      await bcrypt.compare(input.password, DUMMY_PASSWORD_HASH);
       await auditRepository.log({
         action: "login",
         resource: "user",
@@ -915,29 +984,9 @@ export class AuthService {
       throw AppError.forbidden("Please verify your email before logging in.");
     }
 
-    if (user.two_factor_enabled) {
-      const challengeToken = nanoid(32);
-      await redisClient.set(
-        twoFactorChallengeKey(challengeToken),
-        user.id,
-        "EX",
-        TWO_FACTOR_CHALLENGE_TTL_SEC,
-      );
-      await auditRepository.log({
-        action: "login",
-        resource: "user",
-        resourceId: user.id,
-        userId: user.id,
-        newValue: { outcome: "2fa_challenge_issued" },
-      });
-      logger.info("two_factor_challenge_issued", {
-        event: "two_factor_challenge_issued",
-        userId: user.id,
-      });
-      return { twoFactorRequired: true, challengeToken, method: "totp" };
-    }
+    if (user.two_factor_enabled) return this.issueTwoFactorChallenge(user.id);
 
-    const otp = String(Math.floor(100000 + Math.random() * 900000));
+    const otp = String(randomInt(100_000, 1_000_000));
     await redisClient.set(
       `login-otp:${user.email}`,
       JSON.stringify({ userId: user.id, otpHash: await bcrypt.hash(otp, 10) }),
@@ -1005,6 +1054,12 @@ export class AuthService {
 
     const { userId, otpHash } = parsed;
 
+    const used = await countAttempt("login-otp", normalizedEmail, 10 * 60);
+    if (used > MAX_ATTEMPTS) {
+      await redisClient.del(key);
+      throw AppError.badRequest("Too many attempts. Please sign in again.");
+    }
+
     if (!(await bcrypt.compare(code, otpHash))) {
       await auditRepository.log({
         action: "login",
@@ -1017,6 +1072,7 @@ export class AuthService {
     }
 
     await redisClient.del(key);
+    await clearAttempts("login-otp", normalizedEmail);
 
     const user = await userRepository.findById(userId);
     if (!user) throw AppError.notFound("User.");
@@ -1349,6 +1405,7 @@ export class AuthService {
 
     return { secret, qrCodeDataUrl };
   }
+<<<<<<< HEAD
 
   /**
    * @description Login with google
@@ -1357,6 +1414,319 @@ export class AuthService {
    * @param {SessionDeviceMeta} [device] - Device
    * @returns {Promise<AuthTokens>} The result of login with google
    */
+=======
+  private async provisionGuest(
+    client: PoolClient,
+    input: {
+      email: string;
+      passwordHash: string;
+      firstName?: string;
+      lastName?: string;
+      phone?: string;
+      googleId?: string;
+      reason: string;
+    },
+  ): Promise<{ id: string; name: string }> {
+    const user = await userRepository.create(
+      {
+        email: input.email,
+        passwordHash: input.passwordHash,
+        userType: "guest",
+        firstName: input.firstName,
+        lastName: input.lastName,
+        phone: input.phone,
+      },
+      client,
+    );
+    await userRepository.updateById(
+      user.id,
+      {
+        status: "active",
+        is_email_verified: true,
+        google_id: input.googleId,
+      },
+      client,
+    );
+    const name = [input.firstName, input.lastName].filter(Boolean).join(" ");
+    await profileRepository.create(
+      { userId: user.id, displayName: name || undefined },
+      client,
+    );
+    const guestRole = await roleRepository.findBySlug("guest");
+    if (!guestRole) {
+      throw AppError.internal(
+        "guest system role is not seeded. Registration cannot proceed.",
+      );
+    }
+    await userRoleRepository.assign(
+      {
+        userId: user.id,
+        tenantId: null,
+        roleId: guestRole.id,
+        assignedBy: user.id,
+        reason: input.reason,
+      },
+      client,
+    );
+    return { id: user.id, name };
+  }
+
+  /** Creates the tenant, claims its subdomain and makes the user its admin. */
+  private async provisionTenant(
+    client: PoolClient,
+    input: {
+      userId: string;
+      email: string;
+      ownerName: string;
+      tenantName: string;
+      tenantSlug: string;
+      reason: string;
+    },
+  ): Promise<string> {
+    const tenant = await tenantRepository.create(
+      {
+        slug: input.tenantSlug,
+        name: input.tenantName,
+        ownerUserId: input.userId,
+      },
+      client,
+    );
+    await userRepository.updateById(
+      input.userId,
+      { tenant_id: tenant.id },
+      client,
+    );
+    const hostRole = await roleRepository.findBySlug("host:admin");
+    if (!hostRole) {
+      throw AppError.internal(
+        "host:admin system role is not seeded. Registration cannot proceed.",
+      );
+    }
+    const subdomain = await tenantService.resolveAndClaimSubdomain(
+      tenant.id,
+      input.tenantSlug,
+      client,
+    );
+    await userRoleRepository.assign(
+      {
+        userId: input.userId,
+        tenantId: tenant.id,
+        roleId: hostRole.id,
+        assignedBy: input.userId,
+        reason: input.reason,
+      },
+      client,
+    );
+    await client.query(
+      `SELECT set_config('app.current_tenant_id', $1, true)`,
+      [tenant.id],
+    );
+    await auditEventRepository.record(
+      {
+        tenantId: tenant.id,
+        actor: {
+          type: "user",
+          id: input.userId,
+          email: input.email,
+          name: input.ownerName,
+        },
+        action: "tenant.registered",
+        targetType: "tenant",
+        targetId: tenant.id,
+        after: { subdomain },
+        outcome: "allowed",
+        requestId: requestContext.get()?.requestId,
+      },
+      client,
+    );
+    return tenant.id;
+  }
+
+  private async issueTwoFactorChallenge(
+    userId: string,
+  ): Promise<TwoFactorChallenge> {
+    const challengeToken = nanoid(32);
+    await redisClient.set(
+      twoFactorChallengeKey(challengeToken),
+      userId,
+      "EX",
+      TWO_FACTOR_CHALLENGE_TTL_SEC,
+    );
+    await auditRepository.log({
+      action: "login",
+      resource: "user",
+      resourceId: userId,
+      userId,
+      newValue: { outcome: "2fa_challenge_issued" },
+    });
+    logger.info("two_factor_challenge_issued", {
+      event: "two_factor_challenge_issued",
+      userId,
+    });
+    return { twoFactorRequired: true, challengeToken, method: "totp" };
+  }
+
+  /**
+   * Always resolves the same way, whether or not the email has an account or
+   * the request was throttled, so the endpoint cannot be used to probe emails.
+   */
+  async requestCode(input: RequestCodeInput): Promise<void> {
+    const email = input.email.toLowerCase().trim();
+    const code = await issueAuthCode(email);
+    if (!code) return;
+
+    if (process.env.NODE_ENV === "development") {
+      logger.info("auth_code_dev_only", { event: "auth_code_dev_only", email, code });
+      return;
+    }
+    publishNotifyAuthOtp({
+      notificationId: uuid(),
+      email,
+      firstName: "there",
+      otp: code,
+    });
+  }
+
+  /** Signs in with an emailed code, creating a guest account on first use. */
+  async verifyCode(
+    emailInput: string,
+    code: string,
+    device?: SessionDeviceMeta,
+  ): Promise<AuthTokens | TwoFactorChallenge> {
+    const email = emailInput.toLowerCase().trim();
+    await verifyAuthCode(email, code);
+
+    let user = await userRepository.findByEmail(email);
+
+    if (!user) {
+      const passwordHash = await bcrypt.hash(nanoid(32), 12);
+      let userId!: string;
+      await withTransaction(async (client) => {
+        const guest = await this.provisionGuest(client, {
+          email,
+          passwordHash,
+          reason: "Signed up with email code",
+        });
+        userId = guest.id;
+      });
+      await auditRepository.log({
+        action: "created",
+        resource: "user",
+        resourceId: userId,
+        userId,
+      });
+      publishNotifyAuthRegistered({
+        notificationId: uuid(),
+        email,
+        firstName: "there",
+        lastName: "",
+        userType: "guest",
+      });
+      user = await userRepository.findByIdWithSecrets(userId);
+      if (!user) throw AppError.internal("User creation failed unexpectedly.");
+    } else {
+      if (user.status === "suspended")
+        throw AppError.forbidden(
+          "Your account has been suspended. Contact support.",
+        );
+      if (user.status === "inactive")
+        throw AppError.forbidden("Your account is inactive.");
+      if (!user.is_email_verified) {
+        await userRepository.updateById(user.id, { is_email_verified: true });
+      }
+    }
+
+    if (user.two_factor_enabled) return this.issueTwoFactorChallenge(user.id);
+
+    await userRepository.updateById(user.id, { last_active_at: new Date() });
+    await auditRepository.log({
+      action: "login",
+      resource: "user",
+      resourceId: user.id,
+      userId: user.id,
+      newValue: { outcome: "success", via: "email_code" },
+    });
+    logger.info("user_logged_in_email_code", {
+      event: "user_logged_in_email_code",
+      userId: user.id,
+      requestId: requestContext.get()?.requestId,
+    });
+
+    const name = [user.first_name, user.last_name].filter(Boolean).join(" ");
+    return this._buildTokens(
+      user.id,
+      user.user_type,
+      name,
+      user.tenant_id ?? undefined,
+      device,
+    );
+  }
+
+  /** Upgrades the signed in guest to a host admin and re-issues tokens. */
+  async becomeHost(
+    userId: string,
+    input: BecomeHostInput,
+    device?: SessionDeviceMeta,
+  ): Promise<AuthTokens> {
+    const user = await userRepository.findById(userId);
+    if (!user) throw AppError.notFound("User.");
+    if (user.user_type !== "guest") {
+      throw AppError.conflict("This account already has a workspace.");
+    }
+    if (
+      (await tenantRepository.slugExists(input.tenantSlug)) ||
+      (await tenantRepository.findBySubdomain(input.tenantSlug))
+    ) {
+      throw AppError.conflict(
+        "This business URL is already taken. Please choose another.",
+      );
+    }
+
+    let tenantId!: string;
+    await withTransaction(async (client) => {
+      const promoted = await userRepository.promoteGuestToHost(userId, client);
+      if (!promoted) {
+        throw AppError.conflict("This account already has a workspace.");
+      }
+      tenantId = await this.provisionTenant(client, {
+        userId,
+        email: user.email,
+        ownerName: [user.first_name, user.last_name].filter(Boolean).join(" "),
+        tenantName: input.tenantName,
+        tenantSlug: input.tenantSlug,
+        reason: "Upgraded from guest",
+      });
+    });
+
+    // Other sessions still carry a guest token, so drop them.
+    await sessionVersionRepository.bump(userId);
+    await auditRepository.log({
+      action: "created",
+      resource: "tenant",
+      resourceId: tenantId,
+      userId,
+    });
+    publishNotifyAuthRegistered({
+      notificationId: uuid(),
+      email: user.email,
+      firstName: user.first_name || "there",
+      lastName: user.last_name ?? "",
+      tenantName: input.tenantName,
+      tenantSlug: input.tenantSlug,
+      userType: "host:admin",
+    });
+    logger.info("host_workspace_created", {
+      event: "host_workspace_created",
+      userId,
+      tenantId,
+      requestId: requestContext.get()?.requestId,
+    });
+
+    const name = [user.first_name, user.last_name].filter(Boolean).join(" ");
+    return this._buildTokens(userId, "host:admin", name, tenantId, device);
+  }
+
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
   async loginWithGoogle(
     code: string,
     codeVerifier: string,
@@ -1396,18 +1766,19 @@ export class AuthService {
         // never-revealed value, this account can only ever log in via
         // Google unless a separate "set a password" flow is added later.
         const randomPassword = await bcrypt.hash(nanoid(32), 12);
-        const created = await userRepository.create({
-          email: payload.email,
-          passwordHash: randomPassword,
-          userType: "guest",
-          firstName: payload.given_name,
-          lastName: payload.family_name,
+        let createdId!: string;
+        await withTransaction(async (client) => {
+          const guest = await this.provisionGuest(client, {
+            email: payload.email!,
+            passwordHash: randomPassword,
+            firstName: payload.given_name,
+            lastName: payload.family_name,
+            googleId: payload.sub,
+            reason: "Signed up with Google",
+          });
+          createdId = guest.id;
         });
-        await userRepository.updateById(created.id, {
-          google_id: payload.sub,
-          is_email_verified: true,
-        });
-        user = await userRepository.findByIdWithSecrets(created.id);
+        user = await userRepository.findByIdWithSecrets(createdId);
         if (!user)
           throw AppError.internal("User creation failed unexpectedly.");
       }
@@ -1445,13 +1816,8 @@ export class AuthService {
 }
 
 export const authService = instrumentService(new AuthService(), measureAuthOp, {
-  initiateOnboarding: "initiate_onboarding",
-  confirmEmail: "confirm_email",
-  registerGuest: "register_guest",
-  registerHost: "register_host",
   refreshToken: "refresh_token",
   logout: "logout",
-  resendOtp: "resend_otp",
   changePassword: "change_password",
   requestPasswordReset: "request_password_reset",
   confirmPasswordReset: "confirm_password_reset",
@@ -1459,5 +1825,8 @@ export const authService = instrumentService(new AuthService(), measureAuthOp, {
   verifyLoginEmailOtp: "verify_email_otp",
   verifyTwoFactorLogin: "verify_totp",
   loginWithGoogle: "login_google",
+  requestCode: "request_code",
+  verifyCode: "verify_code",
+  becomeHost: "become_host",
   disableTwoFactor: "disable_2fa",
 });

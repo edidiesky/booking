@@ -51,7 +51,7 @@ export default function StepTeam({
       subcopy="Invite the people who help you run properties. You can skip and invite later."
       onBack={onBack}
       preview={
-        <div className="flex flex-col gap-3 text-xs">
+        <div className="flex flex-col gap-3 text-sm">
           <p className="font-medium text-[#a3a6af] uppercase tracking-wide">
             Role permissions
           </p>
@@ -92,14 +92,14 @@ export default function StepTeam({
       <div className="flex flex-col gap-3">
         <div className="flex gap-2">
           <input
-            className="flex-1 h-11 px-3 rounded-xl border border-[#e8e6e3] text-sm bg-white"
+            className="flex-1 h-11 px-3 rounded-xl border border-[#e8e6e3] text-base bg-white"
             placeholder="colleague@email.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), add())}
           />
           <select
-            className="h-11 px-2 rounded-xl border border-[#e8e6e3] text-sm bg-white"
+            className="h-11 px-2 rounded-xl border border-[#e8e6e3] text-base bg-white"
             value={role}
             onChange={(e) => setRole(e.target.value as PendingInvite["role"])}
           >
@@ -112,7 +112,7 @@ export default function StepTeam({
           <button
             type="button"
             onClick={add}
-            className="h-11 px-4 rounded-xl text-sm bg-[var(--color-primary)] text-white"
+            className="h-11 px-4 rounded-xl text-base bg-[var(--color-primary)] text-white"
           >
             Invite
           </button>
@@ -122,11 +122,11 @@ export default function StepTeam({
           {invites.map((i) => (
             <li
               key={i.email}
-              className="flex items-center justify-between rounded-xl border border-[#e8e6e3] px-3 py-2 text-sm"
+              className="flex items-center justify-between rounded-xl border border-[#e8e6e3] px-3 py-2 text-base"
             >
               <span>
                 {i.email}{" "}
-                <span className="text-xs text-[#a3a6af]">
+                <span className="text-sm text-[#a3a6af]">
                   · {ROLES.find((r) => r.id === i.role)?.label}
                 </span>
               </span>
@@ -142,14 +142,14 @@ export default function StepTeam({
         type="button"
         disabled={isSending}
         onClick={onContinue}
-        className="w-full h-12 rounded-full text-sm font-medium text-white bg-[#2563eb] hover:opacity-90 disabled:opacity-50"
+        className="w-full h-12 rounded-xl text-base font-medium text-white bg-[#2563eb] hover:opacity-90 disabled:opacity-50"
       >
         {isSending ? "Sending…" : "Continue"}
       </button>
       <button
         type="button"
         onClick={onSkip}
-        className="w-full text-xs text-[#777b86] hover:text-[#17191c]"
+        className="w-full text-sm text-[#777b86] hover:text-[#17191c]"
       >
         I&apos;ll do this later
       </button>

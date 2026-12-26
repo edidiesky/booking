@@ -86,7 +86,7 @@ function maskEmail(email: string): string {
           Enter your code
         </h4>
         <p
-          className="text-sm"
+          className="text-base"
           style={{ color: "var(--color-muted-stone)" }}
         >
           We sent a 6-digit code to{" "}
@@ -124,7 +124,7 @@ function maskEmail(email: string): string {
       </div>
 
       {isLoading && (
-        <p className="text-xs" style={{ color: "var(--color-muted-stone)" }}>
+        <p className="text-sm" style={{ color: "var(--color-muted-stone)" }}>
           Verifying...
         </p>
       )}
@@ -132,7 +132,7 @@ function maskEmail(email: string): string {
       <button
         onClick={handleResend}
         disabled={countdown > 0 || isResending}
-        className="text-xs lg:text-[13px]   transition-opacity disabled:opacity-40 text-left"
+        className="text-sm lg:text-base  transition-opacity disabled:opacity-40 text-left"
         style={{ color: "var(--color-muted-stone)" }}
       >
         {countdown > 0
@@ -142,7 +142,7 @@ function maskEmail(email: string): string {
             : "Resend code"}
       </button>
 
-      <p className="text-xs" style={{ color: "var(--color-hint-of-grey)" }}>
+      <p className="text-sm" style={{ color: "var(--color-hint-of-grey)" }}>
         Wrong email?{" "}
         <button
           onClick={() => history.back()}

@@ -58,15 +58,15 @@ export default function OnboardingShell({
       >
         <header className="flex items-center justify-between gap-4 px-5 lg:px-8 h-14 border-b border-[#eeecea]">
           <Link to="/" className="flex items-center gap-2 shrink-0">
-            <span className="h-7 w-7 rounded-lg bg-[var(--color-primary)] text-white text-xs font-semibold flex items-center justify-center">
+            <span className="h-7 w-7 rounded-lg bg-[var(--color-primary)] text-white text-sm font-semibold flex items-center justify-center">
               B
             </span>
-            <span className="text-sm font-semibold tracking-tight text-[#17191c] hidden sm:inline">
+            <span className="text-base font-semibold tracking-tight text-[#17191c] hidden sm:inline">
               Bukking
             </span>
           </Link>
 
-          <nav className="flex items-center gap-0.5 sm:gap-1 text-[11px] sm:text-xs overflow-x-auto">
+          <nav className="flex items-center gap-0.5 sm:gap-1 text-[11px] sm:text-sm overflow-x-auto">
             {WIZARD_STEPS.map((s, i) => {
               const done = i < activeIdx;
               const active = i === activeIdx;
@@ -80,7 +80,7 @@ export default function OnboardingShell({
                     />
                   )}
                   <span
-                    className={`inline-flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-full transition-colors ${
+                    className={`inline-flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-xl transition-colors ${
                       active
                         ? "text-[#2563eb] font-medium"
                         : done
@@ -89,7 +89,7 @@ export default function OnboardingShell({
                     }`}
                   >
                     <span
-                      className={`h-4 w-4 rounded-full flex items-center justify-center text-[10px] shrink-0 ${
+                      className={`h-4 w-4 rounded-xl flex items-center justify-center text-[10px] shrink-0 ${
                         done
                           ? "bg-[#2563eb] text-white"
                           : active
@@ -116,12 +116,12 @@ export default function OnboardingShell({
         >
           <div className="flex flex-col px-5 lg:px-8 py-6 lg:py-8 min-h-[420px]">
             <div className="mb-6">
-              <p className="text-xs text-[#a3a6af] mb-1.5">{stepTitle}</p>
+              <p className="text-sm text-[#a3a6af] mb-1.5">{stepTitle}</p>
               <h1 className="text-[22px] lg:text-[26px] leading-[1.2] tracking-tight font-medium text-[#17191c]">
                 {headline}
               </h1>
               {subcopy && (
-                <p className="mt-1.5 text-sm text-[#777b86] max-w-md leading-relaxed">
+                <p className="mt-1.5 text-base text-[#777b86] max-w-md leading-relaxed">
                   {subcopy}
                 </p>
               )}
@@ -133,7 +133,7 @@ export default function OnboardingShell({
             <div className="hidden lg:flex flex-col justify-center border-l border-[#eeecea] bg-[#fafaf8] px-8 py-8">
               <div className="rounded-xl border border-[#e8e6e3] bg-white p-5 shadow-sm min-h-[280px] flex flex-col">
                 {preview ?? (
-                  <p className="text-sm text-[#a3a6af] m-auto text-center">
+                  <p className="text-base text-[#a3a6af] m-auto text-center">
                     Your workspace, shaped around your properties.
                   </p>
                 )}
@@ -148,7 +148,7 @@ export default function OnboardingShell({
               <button
                 type="button"
                 onClick={onBack}
-                className="text-sm text-[#777b86] hover:text-[#17191c] inline-flex items-center gap-1"
+                className="text-base text-[#777b86] hover:text-[#17191c] inline-flex items-center gap-1"
               >
                 ← Back
               </button>

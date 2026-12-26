@@ -25,7 +25,7 @@ export default function WishlistTab() {
         <p className="text-[13px] text-[#a3a6af]">
           Nothing saved yet. Tap the heart on any property to keep track of it here.
         </p>
-        <button onClick={() => navigate("/properties")} className="text-xs underline text-[#17191c]">
+        <button onClick={() => navigate("/properties")} className="text-sm underline text-[#17191c]">
           Browse properties
         </button>
       </div>

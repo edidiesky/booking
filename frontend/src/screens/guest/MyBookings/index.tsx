@@ -51,9 +51,9 @@ export default function MyBookings() {
           <div className="max-w-screen-xl mx-auto flex flex-col gap-12">
             {hasBookings && (
               <div className="flex items-center justify-between gap-4">
-                <h3 className="text-3xl flex-1 md:text-3xl text-[#17191c]">
+                <h3 className="text-3xl flex-1 md:text-3xl bold text-[#17191c]">
                   My Reservations
-                  <span className="block pt-3 font-normal text-xs lg:text-[13px]   md:text-xs lg:text-[13px]     text-[#4c4c4c]">
+                  <span className="block pt-3 font-normal text-sm lg:text-base  md:text-sm lg:text-base    text-[#4c4c4c]">
                     Here is your list of booked stays.
                   </span>
                 </h3>
@@ -63,7 +63,7 @@ export default function MyBookings() {
                     placeholder="Search by reference..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="max-w-[400px] h-9 px-3 text-xs lg:text-[13px]     border border-[#e8e6e3] outline-none rounded-lg"
+                    className="max-w-[400px] h-9 px-3 text-sm lg:text-base    border border-[#e8e6e3] outline-none rounded-lg"
                   />
                 </div>
               </div>
@@ -77,7 +77,7 @@ export default function MyBookings() {
               </div>
             ) : !hasBookings ? (
               <div className="w-full flex flex-col gap-4 justify-center items-center py-12">
-                <div className="w-[120px] h-[120px] rounded-full bg-[#f2f0ed] flex items-center justify-center">
+                <div className="w-[120px] h-[120px] rounded-xl bg-[#f2f0ed] flex items-center justify-center">
                   <span className="text-4xl">📭</span>
                 </div>
                 <div className="flex flex-col w-full gap-3 justify-center items-center">
@@ -86,7 +86,7 @@ export default function MyBookings() {
                   </h1>
                   <Link
                     to="/properties"
-                    className="text-xs lg:text-[13px]   md:text-xs lg:text-[13px]     font-normal pb-1 pt-3 w-fit border-b border-[#17191c] uppercase tracking-wider text-[#17191c]"
+                    className="text-sm lg:text-base  md:text-sm lg:text-base    font-normal pb-1 pt-3 w-fit border-b border-[#17191c] uppercase tracking-wider text-[#17191c]"
                   >
                     Visit our properties collection
                   </Link>

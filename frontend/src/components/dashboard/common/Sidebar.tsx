@@ -96,8 +96,7 @@ export default function Sidebar({
       transition={{ duration: 0.2, ease: "easeInOut" }}
       className={`hidden lg:flex flex-col shrink-0 border-r h-full py-4 px-3 overflow-hidden ${className}`}
       style={{
-        backgroundColor: "var(--color-surface, #f5f7fa)",
-        borderColor: "var(--color-border, #e1e5ea)",
+        backgroundColor: "#f2f0ed",
       }}
     >
       {/* Brand + collapse */}
@@ -119,7 +118,7 @@ export default function Sidebar({
 
           {!collapsed &&
             (typeof title === "string" ? (
-              <p className="text-[15px] font-semibold tracking-tight text-[var(--color-ink)] truncate">
+              <p className="text-base font-semibold tracking-tight text-[var(--color-ink)] truncate">
                 {title}
               </p>
             ) : (
@@ -141,7 +140,7 @@ export default function Sidebar({
           <Search size={16} />
         </button>
       ) : (
-        <div className="relative mb-4 shrink-0 rounded-full">
+        <div className="relative mb-4 shrink-0 rounded-xl">
           <Search
             size={15}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-hint-of-grey)] pointer-events-none"
@@ -158,7 +157,7 @@ export default function Sidebar({
             }}
             placeholder="Search anything…"
             aria-label="Search navigation"
-            className="h-9 w-full rounded-full border bg-white pl-9 pr-12 text-[13px] text-[var(--color-ink)] placeholder:text-[var(--color-hint-of-grey)] outline-none focus:border-[var(--color-primary)]"
+            className="h-9 w-full rounded-xl border bg-white pl-9 pr-12 text-[13px] text-[var(--color-ink)] placeholder:text-[var(--color-hint-of-grey)] outline-none focus:border-[var(--color-primary)]"
             style={{ borderColor: "var(--color-border)" }}
           />
           <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[var(--color-hint-of-grey)] pointer-events-none">
@@ -183,10 +182,10 @@ export default function Sidebar({
         {visibleGroups.length === 0 && (
           <div className="px-1 py-6 flex flex-col items-center text-center gap-2">
             <SearchX size={20} className="text-[var(--color-hint-of-grey)]" />
-            <p className="text-sm font-medium text-[var(--color-ink)]">
+            <p className="text-base font-medium text-[var(--color-ink)]">
               No pages match
             </p>
-            <p className="text-xs text-[var(--color-light-steel)]">
+            <p className="text-sm text-[var(--color-light-steel)]">
               Nothing called “{query}”.
             </p>
           </div>

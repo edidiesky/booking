@@ -42,15 +42,15 @@ export default function SettingsLayout({
         <div className="flex items-center justify-between gap-3 px-5 py-5">
           <div className="flex items-center gap-3 min-w-0">
             <span
-              className="w-11 h-11 rounded-full flex items-center justify-center text-xs lg:text-lg shrink-0"
+              className="w-11 h-11 rounded-xl flex items-center justify-center text-sm lg:text-lg bold shrink-0"
               style={{ backgroundColor: "var(--color-ink)", color: "var(--color-canvas)" }}
             >
               {headerName.charAt(0).toUpperCase()}
             </span>
             <div className="min-w-0">
-              <p className="text-xs lg:text-[13px]     truncate" style={{ color: "var(--color-ink)" }}>{headerName}</p>
+              <p className="text-sm lg:text-base    truncate" style={{ color: "var(--color-ink)" }}>{headerName}</p>
               {headerSubtitle && (
-                <p className="text-xs lg:text-[13px]   truncate" style={{ color: "#777b86" }}>{headerSubtitle}</p>
+                <p className="text-sm lg:text-base  truncate" style={{ color: "#777b86" }}>{headerSubtitle}</p>
               )}
             </div>
           </div>
@@ -78,7 +78,7 @@ export default function SettingsLayout({
                       }}
                     >
                       <Icon size={16} style={{ color: "#4c4c4c" }} className="shrink-0" />
-                      <span className="text-xs lg:text-[13px]     flex-1">{item.label}</span>
+                      <span className="text-sm lg:text-base    flex-1">{item.label}</span>
                       {item.badge}
                       <ChevronRight size={14} style={{ color: "#a3a6af" }} className="shrink-0" />
                     </button>
@@ -99,15 +99,15 @@ export default function SettingsLayout({
       >
         {panelTitle && (
           <div className="flex items-start gap-3 p-6 shrink-0" style={{ borderColor: "#f2f0ed" }}>
-            <button onClick={() => onSelect("")} className="lg:hidden p-1 -ml-1 rounded-full hover:bg-[#f2f0ed]">
+            <button onClick={() => onSelect("")} className="lg:hidden p-1 -ml-1 rounded-xl hover:bg-[#f2f0ed]">
               <ChevronLeft size={18} />
             </button>
-            <h3 className="text-lg lg:text-xl" style={{ color: "var(--color-ink)" }}>{panelTitle}</h3>
+            <h3 className="text-lg lg:text-xl bold" style={{ color: "var(--color-ink)" }}>{panelTitle}</h3>
           </div>
         )}
         <div className=" px-6 py-6 w-full overflow-y-auto">
           {activeKey ? children : (
-            <div className="hidden lg:flex h-full items-center justify-center text-xs" style={{ color: "#a3a6af" }}>
+            <div className="hidden lg:flex h-full items-center justify-center text-sm" style={{ color: "#a3a6af" }}>
               Select a setting from the list to get started.
             </div>
           )}

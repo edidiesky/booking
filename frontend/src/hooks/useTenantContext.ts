@@ -1,20 +1,22 @@
 import { useMemo } from "react";
-import { getSubdomainFromHostname } from "@/utils/subdomain";
-import { useResolveTenantBySubdomainQuery } from "@/redux/services/tenantContextApi";
+import { getStorefrontHost } from "@/utils/storefrontHost";
+import { useGetStorefrontByHostQuery } from "@/redux/services/storefrontApi";
 
 export function useTenantContext() {
-  const subdomain = useMemo(() => getSubdomainFromHostname(), []);
+  const host = useMemo(() => getStorefrontHost(), []);
 
-  const { data, isLoading, isError } = useResolveTenantBySubdomainQuery(subdomain!, {
-    skip: !subdomain,
+  const { data, isLoading, isError } = useGetStorefrontByHostQuery(host!, {
+    skip: !host,
   });
 
   return {
-    isSubdomainContext: !!subdomain,
-    subdomain,
+    isStorefrontContext: !!host,
+    host,
     tenantId: data?.tenantId ?? null,
     tenantName: data?.tenantName ?? null,
-    isUnresolvedSubdomain: !!subdomain && !isLoading && (isError || !data),
-    isLoading: !!subdomain && isLoading,
+    avatarUrl: data?.avatarUrl ?? null,
+    config: data?.config ?? null,
+    isUnresolvedHost: !!host && !isLoading && (isError || !data),
+    isLoading: !!host && isLoading,
   };
 }

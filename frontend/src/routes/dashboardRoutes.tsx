@@ -10,6 +10,7 @@ const DashboardProperties = lazy(
   () => import("@/screens/dashboard/Properties/index"),
 );
 const DashboardBookings = lazy(() => import("@/screens/dashboard/Bookings"));
+const DashboardPayouts = lazy(() => import("@/screens/dashboard/Payouts"));
 const DashboardPayments = lazy(() => import("@/screens/dashboard/Payment"));
 const DashboardEscrow = lazy(() => import("@/screens/dashboard/Escrow"));
 const DashboardMessages = lazy(() => import("@/screens/dashboard/Messages"));
@@ -50,6 +51,7 @@ export const dashboardRoutes: RouteObject[] = [
       { path: "messages", element: s(<DashboardMessages />) }, // DashboardMessages
       { path: "bookings", element: s(<DashboardBookings />) },
       { path: "payments", element: s(<DashboardPayments />) },
+      { path: "payouts", element: s(<DashboardPayouts />) },
       { path: "escrow", element: s(<DashboardEscrow />) },
       { path: "roles", element: s(<DashboardRoles />) },
       { path: "calendar", element: s(<DashboardCalendar />) },

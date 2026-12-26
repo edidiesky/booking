@@ -97,7 +97,7 @@ export default function AdminNotifications() {
             {getPageWindow(page, totalPages).map((p, i) =>
               p === "ellipsis" ? (
                 <PaginationItem key={`e-${i}`}>
-                  <span className="px-2 text-xs" style={{ color: "#a3a6af" }}>...</span>
+                  <span className="px-2 text-sm" style={{ color: "#a3a6af" }}>...</span>
                 </PaginationItem>
               ) : (
                 <PaginationItem key={p}>

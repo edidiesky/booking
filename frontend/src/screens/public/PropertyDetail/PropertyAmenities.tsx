@@ -77,7 +77,7 @@ const LABEL_FALLBACK: Record<string, ReactNode> = {
   parking: <Car size={24} />,
   security: <ShieldAlert size={24} />,
   breakfast: <Coffee size={24} />,
-  pool: <Waves size={24} />,
+pool: <Waves size={24} />,
   "swimming pool": <Waves size={24} />,
   gym: <Dumbbell size={24} />,
   restaurant: <Utensils size={24} />,
@@ -91,11 +91,11 @@ function getIcon(amenity: string): ReactNode {
   return match ? (
     match[1]
   ) : (
-    <span className="w-5 h-5 rounded-full bg-[#f2f0ed] inline-block" />
+    <span className="w-5 h-5 rounded-xl bg-[#f2f0ed] inline-block" />
   );
 }
 
-function getLabel(amenity: string): string {
+function getAmenityLabel(amenity: string): string {
   const found = AMENITY_OPTIONS.find((o) => o.id === amenity);
   return found?.label ?? amenity;
 }
@@ -109,9 +109,9 @@ export default function PropertyAmenities({ property }: Props) {
 
   return (
     <div className="w-full flex flex-col gap-6">
-      <h3 className="text-xl md:text-xl  text-[#17191c]">
+      <h3 className="text-3xl md:text-4xl text-[#17191c]">
         Room Services
-        <span className="block text-sm  text-[#777b86] pt-1">
+        <span className="block text-base  text-[#777b86] pt-1">
           Enjoy the comforts of home and beyond with these distinctive features.
         </span>
       </h3>
@@ -119,10 +119,10 @@ export default function PropertyAmenities({ property }: Props) {
         {property.amenities.map((amenity, i) => (
           <div
             key={i}
-            className="flex items-center gap-3 text-sm lg:text-base    text-[#4c4c4c]"
+            className="flex items-center gap-3 text-base md:text-lg  text-[#4c4c4c]"
           >
             <span className="text-[#17191c]">{getIcon(amenity)}</span>
-            <span>{getLabel(amenity)}</span>
+            <span>{getAmenityLabel(amenity)}</span>
           </div>
         ))}
       </div>

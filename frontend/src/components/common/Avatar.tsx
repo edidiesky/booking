@@ -27,7 +27,7 @@ export default function Avatar({ src, email, name, size = 40, className = "" }: 
         src={imageUrl}
         alt={name ?? ""}
         onError={() => setFailed(true)}
-        className={`rounded-full object-cover shrink-0 ${className}`}
+        className={`rounded-xl object-cover shrink-0 ${className}`}
         style={{ width: size, height: size }}
       />
     );
@@ -37,7 +37,7 @@ export default function Avatar({ src, email, name, size = 40, className = "" }: 
 
   return (
     <span
-      className={`rounded-full flex items-center justify-center shrink-0 ${className}`}
+      className={`rounded-xl flex items-center justify-center shrink-0 bold ${className}`}
       style={{
         width: size,
         height: size,

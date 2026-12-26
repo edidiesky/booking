@@ -50,27 +50,27 @@ export default function StepWorkspace({
       subcopy="A few local defaults so prices, receipts and alerts look right."
       onBack={onBack}
       preview={
-        <div className="flex flex-col gap-3 text-sm">
-          <p className="text-xs font-medium text-[#a3a6af] uppercase tracking-wide">
+        <div className="flex flex-col gap-3 text-base">
+          <p className="text-sm font-medium text-[#a3a6af] uppercase tracking-wide">
             {business.tenantName}
           </p>
           <div className="rounded-xl border border-[#e8e6e3] p-4 bg-[#fafaf9] space-y-2">
-            <div className="flex justify-between text-xs">
+            <div className="flex justify-between text-sm">
               <span className="text-[#777b86]">Currency</span>
               <span className="text-[#17191c]">{currency}</span>
             </div>
-            <div className="flex justify-between text-xs">
+            <div className="flex justify-between text-sm">
               <span className="text-[#777b86]">Country</span>
               <span className="text-[#17191c]">{country}</span>
             </div>
-            <div className="flex justify-between text-xs">
+            <div className="flex justify-between text-sm">
               <span className="text-[#777b86]">URL</span>
               <span className="text-[#17191c]">
                 {business.tenantSlug}.bukkings.com
               </span>
             </div>
           </div>
-          <p className="text-xs text-[#a3a6af]">
+          <p className="text-sm text-[#a3a6af]">
             Naira pricing and WAT timezone work out of the box for Nigeria.
           </p>
         </div>
@@ -82,9 +82,9 @@ export default function StepWorkspace({
       >
         <div className="grid grid-cols-2 gap-3">
           <label className="flex flex-col gap-1.5">
-            <span className="text-xs text-[#777b86]">Country</span>
+            <span className="text-sm text-[#777b86]">Country</span>
             <select
-              className="h-11 px-3 rounded-xl border border-[#e8e6e3] text-sm bg-white"
+              className="h-11 px-3 rounded-xl border border-[#e8e6e3] text-base bg-white"
               {...register("country")}
             >
               <option value="Nigeria">Nigeria</option>
@@ -94,9 +94,9 @@ export default function StepWorkspace({
             </select>
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="text-xs text-[#777b86]">Currency</span>
+            <span className="text-sm text-[#777b86]">Currency</span>
             <select
-              className="h-11 px-3 rounded-xl border border-[#e8e6e3] text-sm bg-white"
+              className="h-11 px-3 rounded-xl border border-[#e8e6e3] text-base bg-white"
               {...register("currency")}
             >
               <option value="NGN">NGN — Nigerian Naira</option>
@@ -108,9 +108,9 @@ export default function StepWorkspace({
         </div>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-xs text-[#777b86]">Business address (optional)</span>
+          <span className="text-sm text-[#777b86]">Business address (optional)</span>
           <input
-            className="h-11 px-3 rounded-xl border border-[#e8e6e3] text-sm bg-white"
+            className="h-11 px-3 rounded-xl border border-[#e8e6e3] text-base bg-white"
             placeholder="Street, area, city"
             {...register("address")}
           />
@@ -118,17 +118,17 @@ export default function StepWorkspace({
 
         <div className="grid grid-cols-2 gap-3">
           <label className="flex flex-col gap-1.5">
-            <span className="text-xs text-[#777b86]">Phone</span>
+            <span className="text-sm text-[#777b86]">Phone</span>
             <input
-              className="h-11 px-3 rounded-xl border border-[#e8e6e3] text-sm bg-white"
+              className="h-11 px-3 rounded-xl border border-[#e8e6e3] text-base bg-white"
               placeholder="+234..."
               {...register("phone")}
             />
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="text-xs text-[#777b86]">Timezone</span>
+            <span className="text-sm text-[#777b86]">Timezone</span>
             <select
-              className="h-11 px-3 rounded-xl border border-[#e8e6e3] text-sm bg-white"
+              className="h-11 px-3 rounded-xl border border-[#e8e6e3] text-base bg-white"
               {...register("timezone")}
             >
               <option value="Africa/Lagos">West Africa Time</option>
@@ -140,13 +140,13 @@ export default function StepWorkspace({
         </div>
 
         {(errors.country || errors.currency || errors.timezone) && (
-          <p className="text-xs text-red-600">Please complete required fields.</p>
+          <p className="text-sm text-red-600">Please complete required fields.</p>
         )}
 
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full h-12 rounded-full text-sm font-medium text-white bg-[#2563eb] hover:opacity-90 disabled:opacity-50"
+          className="w-full h-12 rounded-xl text-base font-medium text-white bg-[#2563eb] hover:opacity-90 disabled:opacity-50"
         >
           {isLoading ? "Creating workspace…" : "Continue"}
         </button>

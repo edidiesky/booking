@@ -32,8 +32,8 @@ export default function LoginWithPinTab() {
       <div className="flex items-center gap-3">
         <KeyRound size={16} style={{ color: "#4c4c4c" }} />
         <div>
-          <p className="text-xs lg:text-[13px]   " style={{ color: "var(--color-ink)" }}>Log in with PIN</p>
-          <p className="text-xs lg:text-[13px]   mt-0.5" style={{ color: "#777b86" }}>
+          <p className="text-sm lg:text-base  " style={{ color: "var(--color-ink)" }}>Log in with PIN</p>
+          <p className="text-sm lg:text-base  mt-0.5" style={{ color: "#777b86" }}>
             Use your transaction PIN instead of your password to log in.
           </p>
         </div>
@@ -43,11 +43,11 @@ export default function LoginWithPinTab() {
         aria-checked={loginWithPinEnabled}
         onClick={handleToggle}
         disabled={saving}
-        className="w-11 h-6 rounded-full relative transition-colors disabled:opacity-50 shrink-0"
+        className="w-11 h-6 rounded-xl relative transition-colors disabled:opacity-50 shrink-0"
         style={{ backgroundColor: loginWithPinEnabled ? "var(--color-ink)" : "#e8e6e3" }}
       >
         <span
-          className="absolute top-0.5 w-5 h-5 rounded-full bg-white transition-transform"
+          className="absolute top-0.5 w-5 h-5 rounded-xl bg-white transition-transform"
           style={{ transform: loginWithPinEnabled ? "translateX(22px)" : "translateX(2px)" }}
         />
       </button>

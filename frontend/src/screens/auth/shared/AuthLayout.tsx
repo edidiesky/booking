@@ -19,7 +19,7 @@ function DefaultLeftPanel() {
   return (
     <div className="flex flex-col gap-4">
       <h3
-        className="text-[28px]  text-[#17191c]"
+        className="text-[28px] bold  text-[#17191c]"
         style={{ letterSpacing: "-0.5px" }}
       >
         Start selling in minutes.
@@ -48,7 +48,7 @@ function StepChecklist({ steps }: { steps: StepItem[] }) {
             <Circle size={18} className="shrink-0" style={{ color: "#d1d5db" }} />
           )}
           <span
-            className="text-xs"
+            className="text-sm"
             style={{
               color: step.status === "pending" ? "#9ca3af" : "#17191c",
               fontWeight: step.status === "active" ? 600 : 400,
@@ -102,13 +102,13 @@ export default function AuthLayout({
                 {leftContent ?? (
                   <>
                     <h3
-                      className="text-[22px]"
+                      className="text-[22px] bold"
                       style={{ color: "#17191c", letterSpacing: "-0.3px" }}
                     >
                       Create Account
                     </h3>
                     {remainingCount != null && remainingCount > 0 && (
-                      <p className="text-xs" style={{ color: "#6b7280" }}>
+                      <p className="text-sm" style={{ color: "#6b7280" }}>
                         {remainingCount} step{remainingCount > 1 ? "s" : ""} remaining
                       </p>
                     )}
@@ -122,7 +122,7 @@ export default function AuthLayout({
           )}
         </div>
 
-        <p className="text-xs" style={{ color: "#9ca3af" }}>
+        <p className="text-sm" style={{ color: "#9ca3af" }}>
           © {new Date().getFullYear()} Bukkings Technologies
         </p>
       </div>
@@ -139,7 +139,7 @@ export default function AuthLayout({
         >
           <Link
             to="/"
-            className="text-xs lg:text-[13px]     mb-8 block lg:hidden"
+            className="text-sm lg:text-base    mb-8 block lg:hidden"
             style={{ color: "#17191c" }}
           >
             Bukkings

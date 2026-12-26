@@ -150,13 +150,13 @@ export default function BulkPropertyImagesModal({ onClose, batchId }: Props) {
             >
               Bulk upload <br /> property photos
             </h3>
-            <p className="text-xs lg:text-sm text-[#777b86] mt-1">
+            <p className="text-sm lg:text-base text-[#777b86] mt-1">
               Name files as{" "}
               <span className="font-medium text-[#17191c]">
                 property_ref__position.jpg
               </span>{" "} <br />
               (e.g.{" "}
-              <span className="text-sm text-[#17191c]">
+              <span className="text-base text-[#17191c]">
                 LKI-001__1.jpg
               </span>
               ). Photos are matched to properties by{" "}
@@ -200,7 +200,7 @@ export default function BulkPropertyImagesModal({ onClose, batchId }: Props) {
                 className="border-2 border-dashed border-[#e8e6e3] rounded-xl h-36 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-[#17191c] hover:bg-[#fafaf9] transition-colors"
               >
                 <Upload size={20} className="text-[#a3a6af]" />
-                <span className="text-xs lg:text-[13px] text-[#777b86]">
+                <span className="text-sm lg:text-basetext-[#777b86]">
                   Drop images here or click to choose
                 </span>
                 <span className="text-[11px] text-[#a3a6af]">
@@ -250,7 +250,7 @@ export default function BulkPropertyImagesModal({ onClose, batchId }: Props) {
             )}
 
             {fileError && (
-              <p className="text-xs text-red-600 flex items-start gap-1.5">
+              <p className="text-sm text-red-600 flex items-start gap-1.5">
                 <XCircle size={14} className="shrink-0 mt-0.5" />
                 {fileError}
               </p>
@@ -260,7 +260,7 @@ export default function BulkPropertyImagesModal({ onClose, batchId }: Props) {
               <button
                 type="button"
                 onClick={handleClose}
-                className="h-9 px-4 rounded-lg border border-[#e8e6e3] text-xs lg:text-[13px] hover:bg-[#f2f0ed]"
+                className="h-9 px-4 rounded-lg border border-[#e8e6e3] text-sm lg:text-basehover:bg-[#f2f0ed]"
               >
                 Cancel
               </button>
@@ -268,7 +268,7 @@ export default function BulkPropertyImagesModal({ onClose, batchId }: Props) {
                 type="button"
                 disabled={!pending.length}
                 onClick={() => void handleUpload()}
-                className="h-9 px-5 rounded-lg bg-[var(--color-primary)] text-white text-xs lg:text-[13px] hover:opacity-90 disabled:opacity-40"
+                className="h-9 px-5 rounded-lg bg-[var(--color-primary)] text-white text-sm lg:text-basehover:opacity-90 disabled:opacity-40"
               >
                 Upload &amp; link
               </button>
@@ -279,7 +279,7 @@ export default function BulkPropertyImagesModal({ onClose, batchId }: Props) {
         {(phase.kind === "uploading" || phase.kind === "linking") && (
           <div className="flex flex-col items-center gap-3 py-8">
             <Loader2 size={24} className="animate-spin text-[#17191c]" />
-            <p className="text-xs lg:text-[13px] text-[#17191c]">
+            <p className="text-sm lg:text-basetext-[#17191c]">
               {phase.kind === "uploading"
                 ? `Uploading ${phase.done} of ${phase.total}…`
                 : "Linking photos to properties…"}
@@ -302,7 +302,7 @@ export default function BulkPropertyImagesModal({ onClose, batchId }: Props) {
                 />
               )}
               <div>
-                <p className="text-sm text-[#17191c] font-medium">
+                <p className="text-base text-[#17191c] font-medium">
                   Linked {phase.linked} photo
                   {phase.linked === 1 ? "" : "s"}
                   {phase.unmatched > 0
@@ -311,7 +311,7 @@ export default function BulkPropertyImagesModal({ onClose, batchId }: Props) {
                   .
                 </p>
                 {phase.unmatched > 0 && (
-                  <p className="text-xs text-[#777b86] mt-1">
+                  <p className="text-sm text-[#777b86] mt-1">
                     Names must look like{" "}
                     <span className="">{phase.example}</span> and
                     match an existing property_ref.
@@ -325,7 +325,7 @@ export default function BulkPropertyImagesModal({ onClose, batchId }: Props) {
                 {unmatchedResults.map((r) => (
                   <div
                     key={r.fileName + r.url}
-                    className="px-3 py-2 text-xs flex flex-col gap-0.5"
+                    className="px-3 py-2 text-sm flex flex-col gap-0.5"
                   >
                     <span className="font-medium text-[#17191c] truncate">
                       {r.fileName}
@@ -345,14 +345,14 @@ export default function BulkPropertyImagesModal({ onClose, batchId }: Props) {
                   setPhase({ kind: "choose" });
                   setFileError(null);
                 }}
-                className="h-9 px-4 rounded-lg border border-[#e8e6e3] text-xs lg:text-[13px] hover:bg-[#f2f0ed]"
+                className="h-9 px-4 rounded-lg border border-[#e8e6e3] text-sm lg:text-basehover:bg-[#f2f0ed]"
               >
                 Upload more
               </button>
               <button
                 type="button"
                 onClick={handleClose}
-                className="h-9 px-5 rounded-lg bg-[var(--color-primary)] text-white text-xs lg:text-[13px] hover:opacity-90"
+                className="h-9 px-5 rounded-lg bg-[var(--color-primary)] text-white text-sm lg:text-basehover:opacity-90"
               >
                 Done
               </button>

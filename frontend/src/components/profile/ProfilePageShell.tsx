@@ -83,13 +83,13 @@ export default function ProfilePageShell({
               </h1>
               <div className="flex items-center gap-2 flex-wrap mt-1.5">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium ${STATUS_STYLES[statusTone]}`}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-2 py-0.5 text-[11px] font-medium ${STATUS_STYLES[statusTone]}`}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-current opacity-80" />
+                  <span className="w-1.5 h-1.5 rounded-xl bg-current opacity-80" />
                   {statusLabel}
                 </span>
                 {secondaryId && (
-                  <span className="text-xs text-[#a3a6af]">{secondaryId}</span>
+                  <span className="text-sm text-[#a3a6af]">{secondaryId}</span>
                 )}
               </div>
             </div>
@@ -107,7 +107,7 @@ export default function ProfilePageShell({
               <button
                 type="button"
                 onClick={onPrimaryAction}
-                className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-[#e8e6e3] bg-white text-sm font-medium text-[#17191c] hover:bg-[#fafaf9]"
+                className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-[#e8e6e3] bg-white text-base font-medium text-[#17191c] hover:bg-[#fafaf9]"
               >
                 <MessageSquare size={15} className="text-[#777b86]" />
                 {primaryActionLabel}
@@ -142,7 +142,7 @@ export default function ProfilePageShell({
                   key={t.key}
                   type="button"
                   onClick={() => onTabChange(t.key)}
-                  className={`relative px-3 py-2.5 text-sm whitespace-nowrap transition-colors ${
+                  className={`relative px-3 py-2.5 text-base whitespace-nowrap transition-colors ${
                     active
                       ? "text-[#17191c] font-semibold border-black border-b-4"
                       : "text-[#a3a6af] hover:text-[#777b86]"

@@ -78,7 +78,7 @@ export const propertyApi = apiSlice.injectEndpoints({
 
     createProperty: builder.mutation<PropertyResponse, CreatePropertyPayload>({
       query: (body) => ({ url: PROPERTY_URL, method: "POST", body }),
-      invalidatesTags: ["Property"],
+      invalidatesTags: ["Property", "SetupStatus"],
     }),
 
     updateProperty: builder.mutation<

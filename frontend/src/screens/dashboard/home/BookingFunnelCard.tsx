@@ -36,7 +36,7 @@ export default function RecentTransactionsCard({ recentTransactions }: Props) {
   return (
     <div className="rounded-2xl border border-[var(--color-fog)] bg-[var(--color-canvas)] flex flex-col">
       <div className="px-5 py-4">
-        <p className="font-bold text-sm">Recent Transactions</p>
+        <p className="font-bold text-base">Recent Transactions</p>
       </div>
 
       {recent.length === 0 ? (
@@ -65,7 +65,7 @@ export default function RecentTransactionsCard({ recentTransactions }: Props) {
                   className="flex cursor-pointer hover:bg-[#f2f0ed58] transition-all items-center gap-3 px-5 py-3.5"
                 >
                   <div
-                    className="w-12 h-12 rounded-full flex items-center justify-center shrink-0 text-xs lg:text-[13px]   "
+                    className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 text-sm lg:text-base  "
                     style={{
                       backgroundColor: "var(--color-fog)",
                       color: "var(--color-ink)",
@@ -79,20 +79,20 @@ export default function RecentTransactionsCard({ recentTransactions }: Props) {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p
-                      className="text-xs lg:text-[13px]     truncate"
+                      className="text-sm lg:text-base    truncate"
                       style={{ color: "var(--color-ink)" }}
                     >
                       {name} &middot; {fmtNaira(amount_ngn)} via{" "}
                       <span className="capitalize">{gateway}</span>
                     </p>
                     <p
-                      className="text-xs lg:text-[13px]     medium mt-0.5 truncate"
+                      className="text-sm lg:text-base    medium mt-0.5 truncate"
                       style={{ color: "var(--color-muted-stone)" }}
                     >
                       {transaction_id ?? booking_ref}
                     </p>
                   </div>
-                  <span className="text-xs lg:text-[13px]     medium shrink-0">
+                  <span className="text-sm lg:text-base    medium shrink-0">
                     <StatusBadge status={status} />
                   </span>
                 </div>

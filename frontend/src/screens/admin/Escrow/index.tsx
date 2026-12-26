@@ -34,11 +34,11 @@ export default function AdminEscrow() {
       />
 
       <div className="border border-[#e8e6e3] rounded-xl overflow-hidden">
-        <table className="w-full text-xs">
+        <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-[#e8e6e3]">
               {HEADERS.map((h) => (
-                <th key={h} className="px-5 py-3 text-left text-xs lg:text-xs text-[#a3a6af] uppercase whitespace-nowrap">
+                <th key={h} className="px-5 py-3 text-left text-sm lg:text-sm text-[#a3a6af] uppercase whitespace-nowrap">
                   {h}
                 </th>
               ))}
@@ -57,7 +57,7 @@ export default function AdminEscrow() {
               ))
             ) : escrows.length === 0 ? (
               <tr>
-                <td colSpan={8} className="px-5 py-10 text-center text-xs lg:text-sm text-[#a3a6af]">
+                <td colSpan={8} className="px-5 py-10 text-center text-sm lg:text-base text-[#a3a6af]">
                   No escrow records yet.
                 </td>
               </tr>
@@ -69,9 +69,9 @@ export default function AdminEscrow() {
       </div>
 
       <div className="flex items-center gap-3">
-        <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} className="text-xs disabled:opacity-40">Previous</button>
-        <span className="text-xs" style={{ color: "var(--color-muted-stone)" }}>Page {page}</span>
-        <button onClick={() => setPage((p) => (escrows.length < 10 ? p : p + 1))} disabled={isFetching || escrows.length < 10} className="text-xs disabled:opacity-40">Next</button>
+        <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} className="text-sm disabled:opacity-40">Previous</button>
+        <span className="text-sm" style={{ color: "var(--color-muted-stone)" }}>Page {page}</span>
+        <button onClick={() => setPage((p) => (escrows.length < 10 ? p : p + 1))} disabled={isFetching || escrows.length < 10} className="text-sm disabled:opacity-40">Next</button>
       </div>
     </motion.div>
   );

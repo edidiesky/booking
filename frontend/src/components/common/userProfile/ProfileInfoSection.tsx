@@ -16,7 +16,7 @@ export default function ProfileInfoSection({ title, rows }: Props) {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-xs lg:text-[13px] font-semibold text-[#17191c]">{title}</p>
+      <p className="text-sm lg:text-basefont-semibold text-[#17191c]">{title}</p>
       <div className="grid grid-cols-[20px_110px_1fr] gap-y-2.5 items-start">
         {rows.map((row) => (
           <RowItem key={row.label} row={row} />
@@ -31,8 +31,8 @@ function RowItem({ row }: { row: InfoRow }) {
   return (
     <>
       <Icon size={13} className="text-[#a3a6af] mt-0.5" />
-      <span className="text-xs text-[#a3a6af]">{row.label}</span>
-      <span className="text-xs lg:text-[13px] text-[#17191c] break-words">{row.value}</span>
+      <span className="text-sm text-[#a3a6af]">{row.label}</span>
+      <span className="text-sm lg:text-basetext-[#17191c] break-words">{row.value}</span>
     </>
   );
 }

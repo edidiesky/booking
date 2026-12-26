@@ -21,12 +21,43 @@ import {
   verifyDomainTXT,
 } from "../../utils/domainVerification";
 import { PoolClient } from "pg";
+<<<<<<< HEAD
 export class TenantService {
   /**
    * @description Get my tenant
    * @param {string} tenantId - Tenant id
    * @returns The result of get my tenant
    */
+=======
+export const tenantService = {
+  async getSetupStatus(tenantId: string) {
+    const row = await tenantRepository.getSetupStatus(tenantId);
+    if (!row) throw AppError.notFound("Workspace.");
+    return {
+      property: row.has_property,
+      payouts: row.has_payout,
+      team: row.has_teammate,
+    };
+  },
+
+  async checkSlugAvailable(
+    slug: string,
+  ): Promise<{ available: boolean; suggestion?: string }> {
+    const taken = async (candidate: string) =>
+      (await tenantRepository.slugExists(candidate)) ||
+      Boolean(await tenantRepository.findBySubdomain(candidate));
+
+    if (!(await taken(slug))) return { available: true };
+    for (let n = 1; n <= 10; n++) {
+      const candidate = `${slug.slice(0, 46)}-${n}`;
+      if (!(await taken(candidate))) {
+        return { available: false, suggestion: candidate };
+      }
+    }
+    return { available: false };
+  },
+
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
   async getMyTenant(tenantId: string) {
     const tenant = await tenantRepository.findById(tenantId);
     if (!tenant) throw AppError.notFound("Tenant not found.");

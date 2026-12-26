@@ -15,7 +15,7 @@ export default function MyFavorites() {
       <Header />
       <main className="flex-1 max-w-screen-xl mx-auto w-full px-4 md:px-0 py-10">
         <h1
-          className="text-xl lg:text-2xl mb-6"
+          className="text-xl lg:text-2xl bold mb-6"
           style={{ color: "#17191c" }}
         >
           My Favorites
@@ -34,13 +34,13 @@ export default function MyFavorites() {
         ) : favorites.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 gap-3 text-center">
             <Heart size={28} style={{ color: "#d1d1d1" }} />
-            <p className="text-xs" style={{ color: "#777b86" }}>
+            <p className="text-sm" style={{ color: "#777b86" }}>
               Nothing saved yet. Tap the heart on any property to keep track of
               it here.
             </p>
             <button
               onClick={() => navigate("/properties")}
-              className="text-xs lg:text-[13px]     underline"
+              className="text-sm lg:text-base    underline"
               style={{ color: "#17191c" }}
             >
               Browse properties

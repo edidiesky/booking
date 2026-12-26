@@ -3,6 +3,16 @@ import { authenticate } from "../../middleware/auth.middleware";
 import { authorize } from "../../middleware/auth.middleware";
 import { adminController } from "./admin.controller";
 import { requirePermission } from "../../middleware/require-permission.middleware";
+import { validate } from "../../middleware/validate.middleware";
+import {
+  ListStorefrontsAdminHandler,
+  GetStorefrontStatsAdminHandler,
+  GetStorefrontAdminHandler,
+} from "../storefront/storefront.admin.controller";
+import {
+  adminListQuerySchema,
+  adminTenantParamSchema,
+} from "../storefront/storefront.admin.schema";
 
 const router = Router();
 router.use(authenticate, authorize("platform:admin"));
@@ -31,8 +41,25 @@ router.get(
   requirePermission("booking", "read"),
   adminController.getGanttBookingsInRange,
 );
+<<<<<<< HEAD
 router.post("/administrators/:userId/promote", adminController.promoteAdministrator);
 router.post("/administrators/:userId/demote", adminController.demoteAdministrator);
 router.get("/tenants/:tenantId/activity", adminController.getTenantActivity);
+=======
+router.post("/administrators/:userId/promote", PromoteAdministratorHandler);
+router.post("/administrators/:userId/demote", DemoteAdministratorHandler);
+router.get("/tenants/:tenantId/activity", GetTenantActivityHandler);
+router.get("/storefronts/stats", GetStorefrontStatsAdminHandler);
+router.get(
+  "/storefronts",
+  validate(adminListQuerySchema, "query"),
+  ListStorefrontsAdminHandler,
+);
+router.get(
+  "/storefronts/:tenantId",
+  validate(adminTenantParamSchema, "params"),
+  GetStorefrontAdminHandler,
+);
+>>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
 
 export default router;

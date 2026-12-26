@@ -43,14 +43,14 @@ function DiscoveryRow({
               );
             })}
           </h2>
-          <p className="text-sm text-[var(--primary)] md:text-base">
+          <p className="text-base text-[var(--primary)] md:text-base">
             {subtitle}
           </p>
         </div>
         <div className="flex lg:justify-end">
           <Link
             to={seeAllHref}
-            className="btn family1 rounded-full px-6 py-3.5 text-xs font-normal text-white md:px-8 md:text-base"
+            className="btn family1 rounded-xl px-6 py-3.5 text-sm font-normal text-white md:px-8 md:text-base"
           >
             See all
           </Link>
@@ -66,7 +66,7 @@ function DiscoveryRow({
           ))}
         </div>
       ) : data.length === 0 ? (
-        <p className="py-8 text-sm" style={{ color: "var(--color-muted-stone)" }}>
+        <p className="py-8 text-base" style={{ color: "var(--color-muted-stone)" }}>
           Nothing to show here yet.
         </p>
       ) : (

@@ -149,15 +149,15 @@ export default function DashboardBookings() {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h4 className="text-lg lg:text-xl  text-[#17191c]">
+            <h4 className="text-lg lg:text-xl bold  text-[#17191c]">
               Bookings
             </h4>
-            <p className="text-xs lg:text-[13px]   text-[#64645f] mt-1 max-w-[420px]">
+            <p className="text-sm lg:text-base  text-[#64645f] mt-1 max-w-[420px] bold">
               Manage guest reservations. Click a row to view details and take
               actions.
             </p>
           </div>
-          <span className="text-xs lg:text-[13px]     text-[#a3a6af] mt-2">
+          <span className="text-sm lg:text-base    text-[#a3a6af] mt-2">
             {bookings.length} total
           </span>
         </div>
@@ -220,7 +220,7 @@ export default function DashboardBookings() {
             />
             <button
               onClick={resetFilters}
-              className="text-xs lg:text-[13px]     underline"
+              className="text-sm lg:text-base    underline"
               style={{ color: "#777b86" }}
             >
               Reset
@@ -236,13 +236,13 @@ export default function DashboardBookings() {
         </div>
         <div className="w-full flex flex-col gap-4">
           <div className="border border-[#e8e6e3] overflow-x-auto">
-            <table className="w-full text-xs">
+            <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-[#e8e6e3]">
                   {HEADERS.map((h) => (
                     <th
                       key={h}
-                      className="px-5 py-3 text-left text-xs lg:text-xs text-[#a3a6af] uppercase whitespace-nowrap"
+                      className="px-5 py-3 text-left text-sm lg:text-sm text-[#a3a6af] uppercase whitespace-nowrap"
                     >
                       {h}
                     </th>
@@ -264,7 +264,7 @@ export default function DashboardBookings() {
                   <tr>
                     <td
                       colSpan={7}
-                      className="px-5 py-10 text-center text-xs lg:text-[13px]     text-[#a3a6af]"
+                      className="px-5 py-10 text-center text-sm lg:text-base    text-[#a3a6af]"
                     >
                       No bookings found{search ? ` for "${search}"` : ""}
                     </td>
@@ -290,12 +290,12 @@ export default function DashboardBookings() {
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="text-xs disabled:opacity-40"
+              className="text-sm disabled:opacity-40"
             >
               Previous
             </button>
             <span
-              className="text-xs"
+              className="text-sm"
               style={{ color: "var(--color-muted-stone)" }}
             >
               Page {page}
@@ -303,7 +303,7 @@ export default function DashboardBookings() {
             <button
               onClick={() => setPage((p) => (bookings.length < 20 ? p : p + 1))}
               disabled={bookings.length < 20}
-              className="text-xs disabled:opacity-40"
+              className="text-sm disabled:opacity-40"
             >
               Next
             </button>

@@ -29,7 +29,7 @@ export default function GuestProfileSidebar({
           label="Customer source"
           value={
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
+              <span className="w-1.5 h-1.5 rounded-xl bg-[#22c55e]" />
               Platform
             </span>
           }
@@ -48,12 +48,12 @@ export default function GuestProfileSidebar({
             <p className="text-[13px] font-medium text-[#17191c]">
               {profile?.displayName || user?.firstName || "Guest"}
             </p>
-            <p className="text-sm text-[#777b86] leading-relaxed">
+            <p className="text-base text-[#777b86] leading-relaxed">
               {addressLine}
             </p>
           </div>
         ) : (
-          <p className="text-sm text-[#a3a6af]">No address on file</p>
+          <p className="text-base text-[#a3a6af]">No address on file</p>
         )}
       </ProfileSidebarCard>
 
@@ -62,7 +62,7 @@ export default function GuestProfileSidebar({
           {user?.email && <SidebarChip>{user.email}</SidebarChip>}
           {profile?.phone && <SidebarChip>{profile.phone}</SidebarChip>}
           {!user?.email && !profile?.phone && (
-            <p className="text-sm text-[#a3a6af]">No contact info</p>
+            <p className="text-base text-[#a3a6af]">No contact info</p>
           )}
         </div>
       </ProfileSidebarCard>

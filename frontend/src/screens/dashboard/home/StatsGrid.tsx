@@ -125,7 +125,7 @@ export default function StatsGrid({
               </h3>
               <TickBar fillPercent={fillPercent} color={color} />
               <p
-                className="text-xs lg:text-[13px]     medium"
+                className="text-sm lg:text-base    medium"
                 style={{ color: "var(--color-muted-stone)" }}
               >
                 {sub}

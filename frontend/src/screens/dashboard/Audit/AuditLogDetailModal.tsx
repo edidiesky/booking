@@ -87,20 +87,20 @@ export default function AuditLogDetailModal({ event, onClose }: Props) {
         />
         <div className="min-w-0 pt-0.5">
           <div className="flex items-center gap-2 flex-wrap">
-            <p className="text-sm font-semibold text-[#17191c] truncate">
+            <p className="text-base font-semibold text-[#17191c] truncate">
               {name}
             </p>
             {role && (
-              <span className="inline-flex items-center rounded-full bg-[#e8f0ff] text-[#1a56ff] text-[11px] font-medium px-2 py-0.5">
+              <span className="inline-flex items-center rounded-xl bg-[#e8f0ff] text-[#1a56ff] text-[11px] font-medium px-2 py-0.5">
                 {role}
               </span>
             )}
           </div>
-          <p className="text-xs text-[#a3a6af] mt-0.5">
+          <p className="text-sm text-[#a3a6af] mt-0.5">
             {formatDateTime(event.occurredAt)}
           </p>
           {event.actorEmail && event.actorName && (
-            <p className="text-xs text-[#777b86] mt-0.5 truncate">
+            <p className="text-sm text-[#777b86] mt-0.5 truncate">
               {event.actorEmail}
             </p>
           )}

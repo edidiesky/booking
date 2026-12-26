@@ -63,14 +63,14 @@ export default function AdminPaymentDrawer({ payment, onClose }: Props) {
             ) : null}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs lg:text-xs text-[#17191c] truncate">
+            <p className="text-sm lg:text-sm bold text-[#17191c] truncate">
               {payment.roomTypeName}
             </p>
-            <p className="text-xs text-[#777b86]">
+            <p className="text-sm text-[#777b86]">
               {nights} night{nights !== 1 ? "s" : ""}
             </p>
           </div>
-          <p className="text-xs text-[#17191c] whitespace-nowrap">
+          <p className="text-sm bold text-[#17191c] whitespace-nowrap">
             {formatCurrency(Number(payment.amountNgn))}
           </p>
         </div>
@@ -115,15 +115,15 @@ export default function AdminPaymentDrawer({ payment, onClose }: Props) {
           {TIMELINE_STEPS.map((step, i) => (
             <div key={step.key} className="flex items-start gap-3">
               <div
-                className={`w-2.5 h-2.5 rounded-full mt-1 shrink-0 border-2 ${i <= idx ? "bg-[var(--color-primary)] border-[#17191c]" : "bg-white border-[#e8e6e3]"}`}
+                className={`w-2.5 h-2.5 rounded-xl mt-1 shrink-0 border-2 ${i <= idx ? "bg-[var(--color-primary)] border-[#17191c]" : "bg-white border-[#e8e6e3]"}`}
               />
               <div>
                 <p
-                  className={`text-xs ${i <= idx ? "text-[#17191c]" : "text-[#a3a6af]"}`}
+                  className={`text-sm bold ${i <= idx ? "text-[#17191c]" : "text-[#a3a6af]"}`}
                 >
                   {step.label}
                 </p>
-                <p className="text-xs medium text-[#a3a6af]">
+                <p className="text-sm medium text-[#a3a6af]">
                   {step.description}
                 </p>
               </div>
@@ -135,7 +135,7 @@ export default function AdminPaymentDrawer({ payment, onClose }: Props) {
       <div className="border-t sticky bottom-0 left-0 bg-white border-[#e8e6e3] px-6 py-4 flex items-center justify-between">
         <button
           onClick={onClose}
-          className="text-xs text-[#777b86] hover:text-[#17191c]"
+          className="text-sm text-[#777b86] bold hover:text-[#17191c]"
         >
           Close
         </button>
@@ -144,7 +144,7 @@ export default function AdminPaymentDrawer({ payment, onClose }: Props) {
             onClick={() =>
               window.open(payment.receiptUrl!, "_blank", "noopener,noreferrer")
             }
-            className="text-xs text-[#fff] bg-black rounded-full px-4 py-2"
+            className="text-sm bold text-[#fff] bg-black rounded-xl px-4 py-2"
           >
             View receipt
           </button>

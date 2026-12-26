@@ -46,7 +46,7 @@ export default function Expert() {
               Our Expert Services
             </AnimateTextWord>
           </h2>
-          <p className="text-sm md:text-base max-w-80 text-[var(--primary)]">
+          <p className="text-base md:text-base max-w-80 text-[var(--primary)]">
             Bukkings offers a complete range of services designed to simplify
             property buying, selling, and investing.
           </p>
@@ -59,7 +59,7 @@ export default function Expert() {
               </div>
               <div className="flex w-full flex-col gap-4">
                 <h3 className="text-xl lg:text-2xl">{title}</h3>
-                <p className="text-sm lg:text-base">{body}</p>
+                <p className="text-base lg:text-base">{body}</p>
               </div>
             </div>
           ))}

@@ -55,7 +55,7 @@ export default function FAQ() {
       >
         <div>
           <p
-            className="text-xs lg:text-[13px]     uppercase sticky"
+            className="text-sm lg:text-base    uppercase sticky"
             style={{ color: "var(--color-hint-of-grey)", top: "24px" }}
           >
             Before you commit
@@ -70,7 +70,7 @@ export default function FAQ() {
                 Real answers here.
               </AnimateTextWord>
             </h2>
-            <p className="text-sm text-[var(--primary)] md:text-base">
+            <p className="text-base text-[var(--primary)] md:text-base">
               Straight answers on listing, payouts, refunds and team access,
               before you commit to anything.
             </p>

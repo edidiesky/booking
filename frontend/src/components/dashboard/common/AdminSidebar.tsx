@@ -11,6 +11,7 @@ import {
   LuCalendar,
   LuBell,
   LuVault,
+  LuStore,
   // LuShield
 } from "react-icons/lu";
 import { selectCurrentUser, clearCredentials } from "@/redux/slices/authSlice";
@@ -66,6 +67,12 @@ const ADMIN_NAV_GROUPS = [
   {
     label: "Marketplace",
     items: [
+      {
+        icon: LuStore,
+        text: "Storefronts",
+        path: "storefronts",
+        tour: "admin-storefronts",
+      },
       {
         icon: LuBuilding2,
         text: "Properties",

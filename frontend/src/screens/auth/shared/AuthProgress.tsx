@@ -15,7 +15,7 @@ export default function AuthProgress({
         {Array.from({ length: totalSteps }).map((_, i) => (
           <div
             key={i}
-            className="h-2 flex-1 rounded-full transition-all duration-300"
+            className="h-2 flex-1 rounded-xl transition-all duration-300"
             style={{
               backgroundColor:
                 i < currentStep
@@ -26,7 +26,7 @@ export default function AuthProgress({
         ))}
       </div>
       <p
-        className="text-xs lg:text-[13px]   "
+        className="text-sm lg:text-base  "
         style={{ color: "var(--color-light-steel)" }}
       >
         Step {currentStep} of {totalSteps} — {labels[currentStep - 1]}

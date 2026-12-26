@@ -12,44 +12,6 @@ const email = Joi.string()
     "any.required": "Email is required.",
   });
 
-const password = Joi.string()
-  .min(8)
-  .max(24)
-  .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/)
-  .required()
-  .messages({
-    "string.min": "Password must be at least 8 characters.",
-    "string.max": "Password must be at most 24 characters.",
-    "string.pattern.base":
-      "Password must include at least one uppercase letter, one lowercase letter, and one number.",
-    "string.empty": "Password is required.",
-    "any.required": "Password is required.",
-  });
-
-const name = Joi.string()
-  .trim()
-  .min(2)
-  .max(50)
-  .pattern(/^[a-zA-Z][a-zA-Z\s'-]*$/)
-  .required()
-  .messages({
-    "string.min": "Name must be at least 2 characters.",
-    "string.max": "Name must be at most 50 characters.",
-    "string.pattern.base":
-      "Name may only contain letters, spaces, hyphens, and apostrophes.",
-    "any.required": "This field is required.",
-  });
-
-const phone = Joi.string()
-  .trim()
-  .pattern(/^\+?[0-9]{7,15}$/)
-  .optional()
-  .allow(null, "")
-  .messages({
-    "string.pattern.base":
-      "Phone must be 7–15 digits and may start with +.",
-  });
-
 const otpToken = Joi.string()
   .length(6)
   .pattern(/^\d{6}$/)
@@ -60,29 +22,23 @@ const otpToken = Joi.string()
     "any.required": "Code is required.",
   });
 
-export const initiateSchema = Joi.object({
+export const requestCodeSchema = Joi.object({
   email,
-  password,
+  intent: Joi.string().valid("guest", "host").required(),
 }).required();
 
-export const confirmEmailSchema = Joi.object({
+export const verifyCodeSchema = Joi.object({
   email,
-  token: otpToken,
+  code: Joi.string()
+    .pattern(/^\d{6}$/)
+    .required()
+    .messages({
+      "string.pattern.base": "Enter the 6 digit code.",
+      "any.required": "Code is required.",
+    }),
 }).required();
 
-export const registerGuestSchema = Joi.object({
-  email,
-  firstName: name.label("First name"),
-  lastName: name.label("Last name"),
-  phone,
-}).required();
-
-export const registerHostSchema = Joi.object({
-  email,
-  firstName: name.label("First name"),
-  lastName: name.label("Last name"),
-  phone,
-  tenantName: Joi.string()
+const tenantName = Joi.string()
     .trim()
     .min(2)
     .max(100)
@@ -91,8 +47,9 @@ export const registerHostSchema = Joi.object({
       "string.min": "Business name must be at least 2 characters.",
       "string.max": "Business name must be at most 100 characters.",
       "any.required": "Business name is required.",
-    }),
-  tenantSlug: Joi.string()
+    });
+
+const tenantSlug = Joi.string()
     .trim()
     .lowercase()
     .min(3)
@@ -105,8 +62,11 @@ export const registerHostSchema = Joi.object({
       "string.pattern.base":
         "Slug may only contain lowercase letters, numbers, and single hyphens (no leading/trailing hyphen).",
       "any.required": "Slug is required.",
-    }),
-  platformFeePct: Joi.number().min(0).max(100).precision(2).optional(),
+    });
+
+export const becomeHostSchema = Joi.object({
+  tenantName,
+  tenantSlug,
 }).required();
 
 export const loginSchema = Joi.object({
@@ -115,7 +75,7 @@ export const loginSchema = Joi.object({
     "string.empty": "Password is required.",
     "any.required": "Password is required.",
   }),
-  // login should not enforce complexity — only presence
+  // login should not enforce complexity, only presence
 }).required();
 
 export const refreshSchema = Joi.object({
@@ -123,10 +83,6 @@ export const refreshSchema = Joi.object({
     "string.min": "Invalid refresh token.",
     "any.required": "Refresh token is required.",
   }),
-}).required();
-
-export const resendOtpSchema = Joi.object({
-  email,
 }).required();
 
 export const verifyEnableTwoFactorSchema = Joi.object({

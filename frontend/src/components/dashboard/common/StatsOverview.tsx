@@ -70,7 +70,7 @@ export default function StatsOverview({
         <div className="flex items-center justify-end px-4 pb-3">
           <span
             title={growthTooltip}
-            className="text-xs lg:text-[13px]     medium px-2.5 py-1 rounded-full"
+            className="text-sm lg:text-base    medium px-2.5 py-1 rounded-xl"
             style={{
               color: growthPct >= 0 ? "#166534" : "#991b1b",
               backgroundColor: growthPct >= 0 ? "#dcfce7" : "#fee2e2",
@@ -97,7 +97,7 @@ export default function StatsOverview({
             </p>
             <div className="w-full flex flex-col gap-2">
               <h4
-                className="text-2xl mt-1 lg:text-3xl"
+                className="text-2xl mt-1 bold lg:text-3xl"
                 style={{ color: "var(--color-ink)" }}
               >
                 {value}

@@ -80,7 +80,7 @@ function ClickDatePicker({
         <button
           type="button"
           onClick={() => setMonth((m) => subMonths(m, 1))}
-          className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-[#f3f4f6]"
+          className="flex h-8 w-8 items-center justify-center rounded-xl hover:bg-[#f3f4f6]"
         >
           <ChevronLeft size={16} />
         </button>
@@ -90,7 +90,7 @@ function ClickDatePicker({
         <button
           type="button"
           onClick={() => setMonth((m) => addMonths(m, 1))}
-          className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-[#f3f4f6]"
+          className="flex h-8 w-8 items-center justify-center rounded-xl hover:bg-[#f3f4f6]"
         >
           <ChevronRight size={16} />
         </button>
@@ -114,7 +114,7 @@ function ClickDatePicker({
               disabled={disabled}
               onClick={() => handleDayClick(day)}
               className={cn(
-                "relative mx-auto flex h-9 w-9 items-center justify-center rounded-full text-[13px]",
+                "relative mx-auto flex h-9 w-9 items-center justify-center rounded-xl text-[13px]",
                 outside && "text-[#c4c6ce]",
                 disabled && "cursor-not-allowed opacity-30",
                 !disabled && !isStart && !isEnd && "hover:bg-[#f3f4f6]",
@@ -178,7 +178,7 @@ function Chip({
       type="button"
       onClick={onClick}
       className={cn(
-        "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] transition-colors",
+        "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border px-3.5 text-[13px] transition-colors",
         active
           ? "border-[#17191c] bg-[#f7f7f5] font-medium text-[#17191c]"
           : "border-[#e8e6e3] bg-white text-[#444] hover:border-[#c4c6ce]",
@@ -282,11 +282,11 @@ export default function SearchFilterBar({
         <button
           type="button"
           onClick={onOpenMoreFilters}
-          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e8e6e3] px-3.5 text-[13px] hover:border-[#c4c6ce]"
+          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-[#e8e6e3] px-3.5 text-[13px] hover:border-[#c4c6ce]"
         >
           More filters
           {activeMoreCount > 0 && (
-            <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-primary)] px-1 text-[10px] font-semibold text-white">
+            <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-xl bg-[var(--color-primary)] px-1 text-[10px] font-semibold text-white">
               {activeMoreCount}
             </span>
           )}
@@ -298,7 +298,7 @@ export default function SearchFilterBar({
               onReset();
               setOpen(null);
             }}
-            className="h-10 rounded-full border border-[#e8e6e3] px-4 text-[13px] text-[#777b86] hover:border-[#c4c6ce] hover:text-[#17191c]"
+            className="h-10 rounded-xl border border-[#e8e6e3] px-4 text-[13px] text-[#777b86] hover:border-[#c4c6ce] hover:text-[#17191c]"
           >
             Reset
           </button>
@@ -308,7 +308,7 @@ export default function SearchFilterBar({
               onApply();
               setOpen(null);
             }}
-            className="h-10 rounded-full bg-[var(--color-primary)] px-5 text-[13px] font-semibold text-white hover:bg-black"
+            className="h-10 rounded-xl bg-[var(--color-primary)] px-5 text-[13px] font-semibold text-white hover:bg-black"
           >
             Apply
           </button>
@@ -322,7 +322,7 @@ export default function SearchFilterBar({
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search"
-            className="h-10 w-full rounded-full border border-[#e8e6e3] pl-9 pr-3 text-[13px] outline-none focus:border-[#c4c6ce]"
+            className="h-10 w-full rounded-xl border border-[#e8e6e3] pl-9 pr-3 text-[13px] outline-none focus:border-[#c4c6ce]"
           />
         </div>
 
@@ -330,7 +330,7 @@ export default function SearchFilterBar({
           type="button"
           onClick={() => onSortChange("newest")}
           className={cn(
-            "h-10 shrink-0 rounded-full border px-3.5 text-[13px]",
+            "h-10 shrink-0 rounded-xl border px-3.5 text-[13px]",
             sort === "newest" ? "border-[#17191c] bg-[#f7f7f5] font-medium" : "border-[#e8e6e3] text-[#444]",
           )}
         >
@@ -340,7 +340,7 @@ export default function SearchFilterBar({
           type="button"
           onClick={() => onSortChange(sort === "price_asc" ? "newest" : "price_asc")}
           className={cn(
-            "h-10 shrink-0 rounded-full border px-3.5 text-[13px]",
+            "h-10 shrink-0 rounded-xl border px-3.5 text-[13px]",
             sort === "price_asc" || sort === "price_desc"
               ? "border-[#17191c] bg-[#f7f7f5] font-medium"
               : "border-[#e8e6e3] text-[#444]",
@@ -349,12 +349,12 @@ export default function SearchFilterBar({
           Sort by price
         </button>
 
-        <div className="ml-auto flex items-center gap-1 rounded-full border border-[#e8e6e3] p-1 lg:hidden">
+        <div className="ml-auto flex items-center gap-1 rounded-xl border border-[#e8e6e3] p-1 lg:hidden">
           <button
             type="button"
             onClick={() => onViewModeChange("list")}
             className={cn(
-              "flex h-8 w-8 items-center justify-center rounded-full",
+              "flex h-8 w-8 items-center justify-center rounded-xl",
               viewMode === "list" ? "bg-[var(--color-primary)] text-white" : "text-[#777b86]",
             )}
           >
@@ -364,7 +364,7 @@ export default function SearchFilterBar({
             type="button"
             onClick={() => onViewModeChange("map")}
             className={cn(
-              "flex h-8 w-8 items-center justify-center rounded-full",
+              "flex h-8 w-8 items-center justify-center rounded-xl",
               viewMode === "map" ? "bg-[var(--color-primary)] text-white" : "text-[#777b86]",
             )}
           >
@@ -375,7 +375,7 @@ export default function SearchFilterBar({
           type="button"
           disabled
           title="Coming soon"
-          className="hidden h-10 shrink-0 cursor-not-allowed items-center gap-1.5 rounded-full bg-[#f2f0ed] px-3.5 text-[13px] text-[#a3a6af] lg:flex"
+          className="hidden h-10 shrink-0 cursor-not-allowed items-center gap-1.5 rounded-xl bg-[#f2f0ed] px-3.5 text-[13px] text-[#a3a6af] lg:flex"
         >
           Bookmark Results
         </button>
@@ -500,7 +500,7 @@ export default function SearchFilterBar({
                       <div className="flex items-center gap-3">
                         <button
                           type="button"
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-[#ddd]"
+                          className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#ddd]"
                           onClick={() => {
                             const next =
                               Math.max(0, (val ?? 0) - 1) || undefined;
@@ -519,7 +519,7 @@ export default function SearchFilterBar({
                         </span>
                         <button
                           type="button"
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-[#ddd]"
+                          className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#ddd]"
                           onClick={() => {
                             const next = (val ?? 0) + 1;
                             if (key === "guests")
