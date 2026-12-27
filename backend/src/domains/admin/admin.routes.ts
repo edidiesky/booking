@@ -41,14 +41,9 @@ router.get(
   requirePermission("booking", "read"),
   adminController.getGanttBookingsInRange,
 );
-<<<<<<< HEAD
 router.post("/administrators/:userId/promote", adminController.promoteAdministrator);
 router.post("/administrators/:userId/demote", adminController.demoteAdministrator);
 router.get("/tenants/:tenantId/activity", adminController.getTenantActivity);
-=======
-router.post("/administrators/:userId/promote", PromoteAdministratorHandler);
-router.post("/administrators/:userId/demote", DemoteAdministratorHandler);
-router.get("/tenants/:tenantId/activity", GetTenantActivityHandler);
 router.get("/storefronts/stats", GetStorefrontStatsAdminHandler);
 router.get(
   "/storefronts",
@@ -60,6 +55,5 @@ router.get(
   validate(adminTenantParamSchema, "params"),
   GetStorefrontAdminHandler,
 );
->>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
 
 export default router;

@@ -1,4 +1,5 @@
 import Joi from "joi";
+import { COMPANY_SIZES } from "./auth.dto";
 
 const email = Joi.string()
   .trim()
@@ -21,22 +22,6 @@ const otpToken = Joi.string()
     "string.pattern.base": "Code must be 6 digits.",
     "any.required": "Code is required.",
   });
-
-export const requestCodeSchema = Joi.object({
-  email,
-  intent: Joi.string().valid("guest", "host").required(),
-}).required();
-
-export const verifyCodeSchema = Joi.object({
-  email,
-  code: Joi.string()
-    .pattern(/^\d{6}$/)
-    .required()
-    .messages({
-      "string.pattern.base": "Enter the 6 digit code.",
-      "any.required": "Code is required.",
-    }),
-}).required();
 
 const tenantName = Joi.string()
     .trim()
@@ -64,88 +49,124 @@ const tenantSlug = Joi.string()
       "any.required": "Slug is required.",
     });
 
-export const becomeHostSchema = Joi.object({
-  tenantName,
-  tenantSlug,
-}).required();
+export class AuthValidator {
+  static readonly requestCode = Joi.object({
+    email,
+    intent: Joi.string().valid("guest", "host").required(),
+  }).required();
 
-export const loginSchema = Joi.object({
-  email,
-  password: Joi.string().min(1).max(72).required().messages({
-    "string.empty": "Password is required.",
-    "any.required": "Password is required.",
-  }),
-  // login should not enforce complexity, only presence
-}).required();
+  static readonly verifyCode = Joi.object({
+    email,
+    code: Joi.string()
+      .pattern(/^\d{6}$/)
+      .required()
+      .messages({
+        "string.pattern.base": "Enter the 6 digit code.",
+        "any.required": "Code is required.",
+      }),
+  }).required();
 
-export const refreshSchema = Joi.object({
-  refreshToken: Joi.string().trim().min(20).required().messages({
-    "string.min": "Invalid refresh token.",
-    "any.required": "Refresh token is required.",
-  }),
-}).required();
+  static readonly becomeHost = Joi.object({
+    tenantName,
+    tenantSlug,
+    companySize: Joi.string().valid(...COMPANY_SIZES),
+  }).required();
 
-export const verifyEnableTwoFactorSchema = Joi.object({
-  token: otpToken,
-}).required();
-
-export const disableTwoFactorSchema = Joi.object({
-  password: Joi.string().min(1).max(72).required().messages({
-    "string.empty": "Password is required.",
-    "any.required": "Password is required.",
-  }),
-}).required();
-
-export const verifyTwoFactorLoginSchema = Joi.object({
-  challengeToken: Joi.string().trim().min(16).max(128).required().messages({
-    "string.min": "Invalid or expired challenge.",
-    "any.required": "Challenge token is required.",
-  }),
-  code: Joi.string()
-    .trim()
-    .min(6)
-    .max(16)
-    .pattern(/^[A-Za-z0-9]+$/)
-    .required()
-    .messages({
-      "string.min": "Code must be at least 6 characters.",
-      "string.max": "Code is too long.",
-      "string.pattern.base": "Code contains invalid characters.",
-      "any.required": "Code is required.",
+  static readonly login = Joi.object({
+    email,
+    password: Joi.string().min(1).max(72).required().messages({
+      "string.empty": "Password is required.",
+      "any.required": "Password is required.",
     }),
-}).required();
+    // login should not enforce complexity, only presence
+  }).required();
 
-export const oauthGoogleSchema = Joi.object({
-  code: Joi.string().trim().min(10).required().messages({
-    "any.required": "Authorization code is required.",
-  }),
-  codeVerifier: Joi.string()
-    .trim()
-    .min(43)
-    .max(128)
-    .pattern(/^[A-Za-z0-9\-._~]+$/)
-    .required()
-    .messages({
-      "string.min": "Invalid code verifier.",
-      "string.pattern.base": "Invalid code verifier format.",
-      "any.required": "Code verifier is required.",
+  static readonly refresh = Joi.object({
+    refreshToken: Joi.string().trim().min(20).required().messages({
+      "string.min": "Invalid refresh token.",
+      "any.required": "Refresh token is required.",
     }),
-}).required();
+  }).required();
 
-export const verifyLoginEmailOtpSchema = Joi.object({
-  email: Joi.string()
-    .trim()
-    .lowercase()
-    .email({ tlds: { allow: false } })
-    .max(254)
-    .required(),
-  code: Joi.string()
-    .length(6)
-    .pattern(/^\d{6}$/)
-    .required()
-    .messages({
-      "string.length": "Code must be exactly 6 digits.",
-      "string.pattern.base": "Code must be 6 digits.",
-      "any.required": "Code is required.",
+  static readonly verifyEnableTwoFactor = Joi.object({
+    token: otpToken,
+  }).required();
+
+  static readonly disableTwoFactor = Joi.object({
+    password: Joi.string().min(1).max(72).required().messages({
+      "string.empty": "Password is required.",
+      "any.required": "Password is required.",
     }),
-}).required();
+  }).required();
+
+  static readonly verifyTwoFactorLogin = Joi.object({
+    challengeToken: Joi.string().trim().min(16).max(128).required().messages({
+      "string.min": "Invalid or expired challenge.",
+      "any.required": "Challenge token is required.",
+    }),
+    code: Joi.string()
+      .trim()
+      .min(6)
+      .max(16)
+      .pattern(/^[A-Za-z0-9]+$/)
+      .required()
+      .messages({
+        "string.min": "Code must be at least 6 characters.",
+        "string.max": "Code is too long.",
+        "string.pattern.base": "Code contains invalid characters.",
+        "any.required": "Code is required.",
+      }),
+  }).required();
+
+  static readonly oauthGoogle = Joi.object({
+    code: Joi.string().trim().min(10).required().messages({
+      "any.required": "Authorization code is required.",
+    }),
+    codeVerifier: Joi.string()
+      .trim()
+      .min(43)
+      .max(128)
+      .pattern(/^[A-Za-z0-9\-._~]+$/)
+      .required()
+      .messages({
+        "string.min": "Invalid code verifier.",
+        "string.pattern.base": "Invalid code verifier format.",
+        "any.required": "Code verifier is required.",
+      }),
+  }).required();
+
+  static readonly verifyLoginEmailOtp = Joi.object({
+    email: Joi.string()
+      .trim()
+      .lowercase()
+      .email({ tlds: { allow: false } })
+      .max(254)
+      .required(),
+    code: Joi.string()
+      .length(6)
+      .pattern(/^\d{6}$/)
+      .required()
+      .messages({
+        "string.length": "Code must be exactly 6 digits.",
+        "string.pattern.base": "Code must be 6 digits.",
+        "any.required": "Code is required.",
+      }),
+  }).required();
+
+  static readonly profile = Joi.object({
+      name: Joi.string().trim().min(1).max(100).required(),
+      jobTitle: Joi.string().trim().min(1).max(120).required(),
+    }).required();
+
+  static readonly passwordResetRequest = Joi.object({ email }).required();
+
+  static readonly passwordResetConfirm = Joi.object({
+      token: Joi.string().required(),
+      password: Joi.string().min(8).max(72).required(),
+    }).required();
+
+  static readonly changePassword = Joi.object({
+      currentPassword: Joi.string().required(),
+      newPassword: Joi.string().min(8).max(72).required(),
+    }).required();
+}

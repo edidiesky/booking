@@ -27,7 +27,7 @@ jest.mock("../review/review.repository", () => ({ reviewRepository: {} }));
 jest.mock("../../utils/domainVerification", () => ({ verifyDomainCNAME: jest.fn(), verifyDomainTXT: jest.fn() }));
 jest.mock("../../infra/providers/caddy.service", () => ({ caddyService: { registerRoute: jest.fn() } }));
 jest.mock("nanoid", () => ({ nanoid: jest.fn(() => "token") }));
-type Mocked = Record<string, jest.Mock<(...args: any[]) => any>>;
+type Mocked = Record<string, jest.Mock<(...args: unknown[]) => Promise<unknown>>>;
 const tenants = tenantRepository as unknown as Mocked;
 const cache = redisClient as unknown as Mocked;
 const db = query as unknown as jest.Mock;

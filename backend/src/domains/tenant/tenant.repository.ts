@@ -31,21 +31,18 @@ export interface Tenant {
   caddy_custom_route_id: string | null;
 }
 
-<<<<<<< HEAD
-export class TenantRepository {
-  /**
-   * @description Find by slug
-   * @param {string} slug - Slug
-   * @returns {Promise<Tenant | null>} The query result
-   */
-=======
 export interface SetupStatusRow {
   has_property: boolean;
   has_payout: boolean;
   has_teammate: boolean;
 }
 
-export const tenantRepository = {
+export class TenantRepository {
+  /**
+   * @description Get setup status
+   * @param {string} tenantId - Tenant id
+   * @returns {Promise<SetupStatusRow | null>} The query result
+   */
   getSetupStatus(tenantId: string): Promise<SetupStatusRow | null> {
     return queryOne<SetupStatusRow>(
       `SELECT
@@ -59,9 +56,13 @@ export const tenantRepository = {
            AS has_teammate`,
       [tenantId],
     );
-  },
+  }
 
->>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
+  /**
+   * @description Find by slug
+   * @param {string} slug - Slug
+   * @returns {Promise<Tenant | null>} The query result
+   */
   async findBySlug(slug: string): Promise<Tenant | null> {
     return queryOne<Tenant>(`SELECT * FROM tenants WHERE slug = $1 LIMIT 1`, [
       slug,
@@ -89,21 +90,33 @@ export const tenantRepository = {
       name: string;
       ownerUserId: string;
       platformFeePct?: number;
+      companySize?: string;
     },
     client?: PoolClient,
   ): Promise<Tenant> {
-    const sql = `INSERT INTO tenants (slug, name, owner_user_id, platform_fee_pct, status)
-               VALUES ($1, $2, $3, $4, 'active') RETURNING *`;
+    const sql = `INSERT INTO tenants (slug, name, owner_user_id, platform_fee_pct, status, company_size)
+               VALUES ($1, $2, $3, $4, 'active', $5) RETURNING *`;
     const params = [
       data.slug,
       data.name,
       data.ownerUserId,
       data.platformFeePct ?? 10.0,
+      data.companySize ?? null,
     ];
     const row = client
       ? ((await client.query(sql, params)).rows[0] as Tenant)
       : await queryOne<Tenant>(sql, params);
     return row!;
+  }
+
+  /**
+   * @description Scope the rest of the transaction to a tenant for RLS
+   * @param {string} tenantId - Tenant id
+   * @param {PoolClient} client - Client
+   * @returns {Promise<void>} Nothing
+   */
+  async setSessionTenant(tenantId: string, client: PoolClient): Promise<void> {
+    await client.query(`SELECT set_config('app.current_tenant_id', $1, true)`, [tenantId]);
   }
 
   /**

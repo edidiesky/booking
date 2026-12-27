@@ -6,28 +6,7 @@ import {
   requireTenantMember,
 } from "../../middleware/auth.middleware";
 import { validate } from "../../middleware/validate.middleware";
-<<<<<<< HEAD
 import { tenantController } from "./tenant.controller";
-=======
-import {
-  GetMyTenantHandler,
-  UpdateTenantSettingsHandler,
-  UpdateTenantProfileHandler,
-  UpdateCancellationPolicyHandler,
-  ListTenantsHandler,
-  SuspendTenantHandler,
-  ActivateTenantHandler,
-  GetPublicTenantProfileHandler,
-  GetAdminTenantDetailHandler,
-  ResolveSubdomainHandler,
-  ClaimSubdomainHandler,
-  AddCustomDomainHandler,
-  VerifyCustomDomainHandler,
-  RemoveCustomDomainHandler,
-  SlugAvailableHandler,
-  GetSetupStatusHandler,
-} from "./tenant.controller";
->>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
 import { requirePermission } from "../../middleware/require-permission.middleware";
 import { requireInternalSecret } from "../../middleware/internal.middleware";
 
@@ -70,18 +49,14 @@ const slugAvailableSchema = Joi.object({
 const router = Router();
 
 // static routes
-<<<<<<< HEAD
 router.get("/me", authenticate, tenantController.getMyTenant);
-=======
-router.get("/me", authenticate, GetMyTenantHandler);
-router.get("/me/setup-status", authenticate, requireTenantMember, GetSetupStatusHandler);
+router.get("/me/setup-status", authenticate, requireTenantMember, tenantController.getSetupStatus);
 router.get(
   "/slug-available",
   authenticate,
   validate(slugAvailableSchema, "query"),
-  SlugAvailableHandler,
+  tenantController.slugAvailable,
 );
->>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
 router.patch(
   "/me/settings",
   authenticate,

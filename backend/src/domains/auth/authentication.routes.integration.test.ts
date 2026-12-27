@@ -1,4 +1,5 @@
-import { describe, it, expect } from "@jest/globals";
+import { describe, it, expect, jest } from "@jest/globals";
+import { publishNotifyAuthOtp } from "../../messaging/publisher";
 import request from "supertest";
 import { seedUser } from "../../__tests__/integration/helpers/seeders";
 import buildApp from "../../__tests__/integration/helpers/buildApp";
@@ -8,66 +9,6 @@ const app = buildApp();
 const SEED_PASSWORD = "TestPass123!";
 
 
-<<<<<<< HEAD:backend/src/domains/auth/authentication.routes.integration.test.ts
-describe("POST /api/v1/auth/register/guest", () => {
-  describe("Happy Path", () => {
-    /**
-     * 1. It creates a real user row and returns tokens for a genuinely new email
-     */
-
-    it("creates a real user row and returns tokens for a genuinely new email", async () => {
-      const email = `new-${Date.now()}@example.com`;
-
-      const res = await request(app).post("/api/v1/auth/register/guest").send({
-        email,
-        password: "Password1!",
-        firstName: "Jane",
-        lastName: "Doe",
-      });
-
-      expect(res.status).toBe(201);
-      expect(res.body.data.accessToken).toBeDefined();
-      expect(res.body.data.user.email).toBe(email);
-    });
-  });
-
-  describe("Edge Cases", () => {
-    /**
-     * 1. It 400s on a malformed email, against real validation, not a mock
-     * 2. It 400s when the password field is missing entirely
-     */
-
-    it.each([
-      { name: "a malformed email", body: { email: "not-an-email", password: "Password1!" } },
-      { name: "a missing password", body: { email: "missing-pw@example.com" } },
-    ])("400s on $name, against real validation", async ({ body }) => {
-      const res = await request(app)
-        .post("/api/v1/auth/register/guest")
-        .send({ firstName: "Jane", lastName: "Doe", ...body });
-
-      expect(res.status).toBe(400);
-    });
-
-  });
-
-  describe("Failure Path", () => {
-    /**
-     * 1. It 409s against real duplicate-email detection, seeding the same email first
-     */
-
-    it("409s against real duplicate-email detection, seeding the same email first", async () => {
-      const existing = await seedUser();
-
-      const res = await request(app).post("/api/v1/auth/register/guest").send({
-        email: existing.email,
-        password: "Password1!",
-        firstName: "Jane",
-        lastName: "Doe",
-      });
-
-      expect(res.status).toBe(409);
-    });
-=======
 describe("removed legacy routes", () => {
   it.each([
     ["POST", "/api/v1/auth/register/guest"],
@@ -78,27 +19,31 @@ describe("removed legacy routes", () => {
   ])("%s %s no longer exists", async (_method, path) => {
     const res = await request(app).post(path).send({});
     expect(res.status).toBe(404);
->>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7:backend/src/__tests__/integration/authentication.routes.integration.test.ts
   });
 });
 
 describe("POST /api/v1/auth/login", () => {
   describe("Happy Path", () => {
     /**
-     * 1. It returns real tokens for a seeded user's correct email/password
+     * 1. It returns tokens after password plus emailed code
      */
 
-    it("returns real tokens for a seeded user's correct email/password", async () => {
+    it("returns tokens once the emailed code is confirmed", async () => {
       const user = await seedUser();
 
-      const res = await request(app).post("/api/v1/auth/login").send({
+      const challenge = await request(app).post("/api/v1/auth/login").send({
         email: user.email,
         password: SEED_PASSWORD,
       });
+      expect(challenge.body.data).toMatchObject({ emailOtpRequired: true });
+
+      const { otp } = jest.mocked(publishNotifyAuthOtp).mock.calls[0][0];
+      const res = await request(app)
+        .post("/api/v1/auth/login/verify-email-otp")
+        .send({ email: user.email, code: otp });
 
       expect(res.status).toBe(200);
       expect(res.body.data.accessToken).toBeDefined();
-      expect(res.body.data.user.id).toBe(user.id);
     });
   });
 

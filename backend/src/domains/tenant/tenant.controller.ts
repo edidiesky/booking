@@ -146,7 +146,33 @@ export class TenantController {
     },
   );
 
-<<<<<<< HEAD
+  /**
+   * @description Get setup status
+   * @route GET /api/v1/tenants/me/setup-status
+   * @access Private
+   */
+  getSetupStatus = asyncHandler(
+    async (req: Request, res: Response): Promise<void> => {
+      const tenantId = req.tenantId ?? req.user?.tenantId;
+      if (!tenantId) throw AppError.badRequest("Tenant context required.");
+      const data = await tenantService.getSetupStatus(tenantId);
+      res.status(200).json({ success: true, data });
+    },
+  );
+
+  /**
+   * @description Check slug availability
+   * @route GET /api/v1/tenants/slug-available
+   * @access Private
+   */
+  slugAvailable = asyncHandler(
+    async (req: Request, res: Response): Promise<void> => {
+      const { slug } = req.query as { slug: string };
+      const data = await tenantService.checkSlugAvailable(slug);
+      res.status(200).json({ success: true, data });
+    },
+  );
+
   /**
    * @description Claim subdomain
    * @route PATCH /api/v1/tenants/me/subdomain
@@ -168,40 +194,6 @@ export class TenantController {
       res.status(200).json({ success: true, data: updated });
     },
   );
-=======
-export const GetSetupStatusHandler = asyncHandler(
-  async (req: Request, res: Response): Promise<void> => {
-    const tenantId = req.tenantId ?? req.user?.tenantId;
-    if (!tenantId) throw AppError.badRequest("Tenant context required.");
-    const data = await tenantService.getSetupStatus(tenantId);
-    res.status(200).json({ success: true, data });
-  },
-);
-
-export const SlugAvailableHandler = asyncHandler(
-  async (req: Request, res: Response): Promise<void> => {
-    const { slug } = req.query as { slug: string };
-    const data = await tenantService.checkSlugAvailable(slug);
-    res.status(200).json({ success: true, data });
-  },
-);
-
-export const ClaimSubdomainHandler = asyncHandler(
-  async (req: Request, res: Response): Promise<void> => {
-    if (!req.tenantId || !req.user)
-      throw AppError.badRequest("Tenant context required.");
-    const { subdomain } = req.body as { subdomain: string };
-    if (!subdomain?.trim())
-      throw AppError.badRequest("A subdomain is required.");
-    const updated = await tenantService.claimSubdomain(
-      req.tenantId,
-      subdomain,
-      req.user.userId,
-    );
-    res.status(200).json({ success: true, data: updated });
-  },
-);
->>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
 
   /**
    * @description Resolve subdomain

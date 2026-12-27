@@ -1,8 +1,8 @@
 import { describe, it, expect, jest, beforeEach } from "@jest/globals";
-import { expectAppError } from "../../helpers/expectAppError";
+import { expectAppError } from "../../__tests__/helpers/expectAppError";
 
 const store = new Map<string, string>();
-jest.mock("../../../config/redis", () => ({
+jest.mock("../../config/redis", () => ({
   __esModule: true,
   default: {
     get: jest.fn(async (k: string) => store.get(k) ?? null),
@@ -31,7 +31,7 @@ import {
   generateCode,
   MAX_ATTEMPTS,
   MAX_CODES_PER_HOUR,
-} from "../../../domains/auth/authCode";
+} from "./authCode";
 
 const EMAIL = "guest@test.com";
 

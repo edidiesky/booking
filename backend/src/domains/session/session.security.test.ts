@@ -15,7 +15,7 @@ const bump = jest.fn();
 jest.mock("../auth/sessionVersion.repository", () => ({
   sessionVersionRepository: {
     bump: (...a: unknown[]) => bump(...a),
-    get: jest.fn<(...args: any[]) => any>().mockResolvedValue(0),
+    get: jest.fn<(...args: unknown[]) => Promise<unknown>>().mockResolvedValue(0),
   },
 }));
 

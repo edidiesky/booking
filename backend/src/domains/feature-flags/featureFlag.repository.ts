@@ -19,18 +19,14 @@ export interface FeatureFlagUpdateMessage {
 export class FeatureFlagRepository {
   constructor(private readonly redis: Redis) {}
 
-<<<<<<< HEAD
   /**
    * @description Parse feature flag
    * @param {string | null} raw - Raw
+   * @param {FeatureFlagKey} key - Flag key
    * @returns {boolean} The query result
    */
-  private parse(raw: string | null): boolean {
-    if (raw === null) return FEATURE_FLAG_DEFAULT;
-=======
   private parse(raw: string | null, key: FeatureFlagKey): boolean {
     if (raw === null) return defaultFor(key);
->>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
     return raw === "true";
   }
 

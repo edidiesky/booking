@@ -23,8 +23,11 @@ export function makeJwt(
     tenantId: overrides.tenantId ?? null,
     name: overrides.name ?? "Test User",
   };
-  return jwt.sign(payload, process.env.JWT_CODE ?? "test-secret", {
+  // Same shape authenticate() verifies: claims under `user`, with issuer and audience.
+  return jwt.sign({ user: payload }, process.env.JWT_SECRET ?? "test-secret", {
     expiresIn: "15m",
+    issuer: "booking-platform",
+    audience: "booking-client",
   });
 }
 

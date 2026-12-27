@@ -268,12 +268,6 @@ export class UserRepository {
     );
   }
 
-<<<<<<< HEAD
-  /**
-   * @description Get guest breakdown
-   * @returns {Promise<{ total: number; verified: number; viaGoogle: number; }>} The query result
-   */
-=======
   /** Returns null when the user is not a guest, so concurrent calls promote once. */
   async promoteGuestToHost(
     userId: string,
@@ -285,9 +279,12 @@ export class UserRepository {
       [userId],
     );
     return (result.rows[0] as User | undefined) ?? null;
-  },
+  }
 
->>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
+  /**
+   * @description Get guest breakdown
+   * @returns {Promise<{ total: number; verified: number; viaGoogle: number; }>} The query result
+   */
   async getGuestBreakdown(): Promise<{
     total: number;
     verified: number;

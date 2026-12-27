@@ -21,15 +21,12 @@ import {
   verifyDomainTXT,
 } from "../../utils/domainVerification";
 import { PoolClient } from "pg";
-<<<<<<< HEAD
 export class TenantService {
   /**
-   * @description Get my tenant
+   * @description Get the workspace setup checklist
    * @param {string} tenantId - Tenant id
-   * @returns The result of get my tenant
+   * @returns Which setup steps are done
    */
-=======
-export const tenantService = {
   async getSetupStatus(tenantId: string) {
     const row = await tenantRepository.getSetupStatus(tenantId);
     if (!row) throw AppError.notFound("Workspace.");
@@ -38,8 +35,13 @@ export const tenantService = {
       payouts: row.has_payout,
       team: row.has_teammate,
     };
-  },
+  }
 
+  /**
+   * @description Check whether a workspace URL is free
+   * @param {string} slug - Slug
+   * @returns Availability, with a suggestion when taken
+   */
   async checkSlugAvailable(
     slug: string,
   ): Promise<{ available: boolean; suggestion?: string }> {
@@ -55,9 +57,13 @@ export const tenantService = {
       }
     }
     return { available: false };
-  },
+  }
 
->>>>>>> bb9dc0c59d9e4d621e3e34caf549c7a0bac6c2e7
+  /**
+   * @description Get my tenant
+   * @param {string} tenantId - Tenant id
+   * @returns The result of get my tenant
+   */
   async getMyTenant(tenantId: string) {
     const tenant = await tenantRepository.findById(tenantId);
     if (!tenant) throw AppError.notFound("Tenant not found.");
