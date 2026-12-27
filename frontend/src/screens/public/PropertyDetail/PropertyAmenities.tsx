@@ -95,7 +95,7 @@ function getIcon(amenity: string): ReactNode {
   );
 }
 
-function getAmenityLabel(amenity: string): string {
+export function getAmenityLabel(amenity: string): string {
   const found = AMENITY_OPTIONS.find((o) => o.id === amenity);
   return found?.label ?? amenity;
 }
