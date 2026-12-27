@@ -148,12 +148,12 @@ export default function TeamManagementTab({ onManageRoles }: Props) {
             placeholder="Search members"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-9 px-3 text-sm lg:text-baseborder rounded-lg outline-none w-full sm:w-64"
+            className="h-9 px-3 text-sm lg:text-base border rounded-lg outline-none w-full sm:w-64"
             style={{ borderColor: "var(--color-fog)", color: "var(--color-ink)" }}
           />
           <button
             type="button"
-            className="h-9 px-3 rounded-lg border text-sm lg:text-baseinline-flex items-center gap-1.5 shrink-0 hover:bg-[#fafaf9]"
+            className="h-9 px-3 rounded-lg border text-sm lg:text-base inline-flex items-center gap-1.5 shrink-0 hover:bg-[#fafaf9]"
             style={{ borderColor: "var(--color-fog)", color: "var(--color-ink)" }}
           >
             <Filter size={14} />
@@ -164,7 +164,7 @@ export default function TeamManagementTab({ onManageRoles }: Props) {
         <div className="flex items-center gap-2 shrink-0 flex-wrap">
           <button
             type="button"
-            className="h-9 px-3 rounded-lg border text-sm lg:text-baseinline-flex items-center gap-1.5 hover:bg-[#fafaf9]"
+            className="h-9 px-3 rounded-lg border text-sm lg:text-base inline-flex items-center gap-1.5 hover:bg-[#fafaf9]"
             style={{ borderColor: "var(--color-fog)", color: "var(--color-ink)" }}
           >
             <ShieldCheck size={14} />
@@ -173,7 +173,7 @@ export default function TeamManagementTab({ onManageRoles }: Props) {
           <button
             type="button"
             onClick={onManageRoles}
-            className="h-9 px-3 rounded-lg border text-sm lg:text-baseinline-flex items-center gap-1.5 hover:bg-[#fafaf9]"
+            className="h-9 px-3 rounded-lg border text-sm lg:text-base inline-flex items-center gap-1.5 hover:bg-[#fafaf9]"
             style={{ borderColor: "var(--color-fog)", color: "var(--color-ink)" }}
           >
             <UserCog size={14} />

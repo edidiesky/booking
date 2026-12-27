@@ -3,16 +3,16 @@ import { motion } from "framer-motion";
 import {
   Users,
   ShieldCheck,
-  Settings2,
+  // Settings2,
   MonitorSmartphone,
-  LifeBuoy,
+  // LifeBuoy,
   Globe,
-  Palette,
+  // Palette,
 } from "lucide-react";
 import TeamManagementTab from "./tabs/TeamManagementTab";
 import RolesPermissionsTab from "./tabs/RolesPermissionsTab";
 import DomainSettingsTab from "./tabs/domain/DomainSettingsTab";
-import StorefrontTab from "./tabs/storefront/StorefrontTab";
+// import StorefrontTab from "./tabs/storefront/StorefrontTab";
 import SessionsTab from "./tabs/sessions/SessionsTab";
 type TopTab = "general" | "team" | "roles" | "domain" | "storefront" | "sessions" | "support";
 
@@ -22,12 +22,12 @@ const TOP_TABS: {
   icon: typeof Users;
 }[] = [
   { key: "domain", label: "Domain", icon: Globe },
-  { key: "storefront", label: "Storefront", icon: Palette },
-  { key: "general", label: "General", icon: Settings2 },
+  // { key: "storefront", label: "Storefront", icon: Palette },
+  // { key: "general", label: "General", icon: Settings2 },
   { key: "team", label: "Team", icon: Users },
   { key: "roles", label: "Roles", icon: ShieldCheck },
   { key: "sessions", label: "Sessions", icon: MonitorSmartphone },
-  { key: "support", label: "Support", icon: LifeBuoy },
+  // { key: "support", label: "Support", icon: LifeBuoy },
 ];
 
 export default function DashboardRoles() {
@@ -60,7 +60,7 @@ export default function DashboardRoles() {
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className="flex items-center gap-2 px-4 py-3 text-sm lg:text-baserelative -mb-px whitespace-nowrap"
+              className="flex items-center gap-2 px-4 py-3 text-sm lg:text-base relative mb-px whitespace-nowrap"
               style={{
                 color: active ? "var(--color-ink)" : "var(--color-muted-stone)",
                 borderBottom: active
@@ -82,16 +82,16 @@ export default function DashboardRoles() {
 
       {activeTab === "domain" && <DomainSettingsTab />}
 
-      {activeTab === "storefront" && <StorefrontTab />}
+      {/* {activeTab === "storefront" && <StorefrontTab />} */}
 
       {activeTab === "roles" && <RolesPermissionsTab />}
 
-      {activeTab === "general" && (
+      {/* {activeTab === "general" && (
         <PlaceholderTab
           title="General"
           description="Workspace name, branding, and default preferences will live here."
         />
-      )}
+      )} */}
      {activeTab === "sessions" && <SessionsTab />}
       {activeTab === "support" && (
         <PlaceholderTab
@@ -117,7 +117,7 @@ function PlaceholderTab({
     >
       <div className="flex items-center justify-center gap-2 mb-2">
         <ShieldCheck size={18} className="text-[#777b86]" />
-        <h3 className="text-base font-medium text-[#17191c]">{title}</h3>
+        <h3 className="text-xl font-bold text-[#17191c]">{title}</h3>
       </div>
       <p className="text-sm lg:text-basetext-[#777b86] max-w-md mx-auto">
         {description}

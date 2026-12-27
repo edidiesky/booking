@@ -71,7 +71,7 @@ export default function InviteMemberModal({ roles, onClose, onSubmit, isSaving }
               value={emailsRaw}
               onChange={(e) => setEmailsRaw(e.target.value)}
               placeholder="user@company.com, user@company.com"
-              className="w-full h-10 px-3 text-sm lg:text-baseborder rounded-lg outline-none"
+              className="w-full h-10 px-3 text-sm lg:text-base border rounded-lg outline-none"
               style={{ borderColor: "#e8e6e3", color: "#17191c" }}
               autoComplete="email"
             />
@@ -88,7 +88,7 @@ export default function InviteMemberModal({ roles, onClose, onSubmit, isSaving }
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-4 rounded-xl text-sm lg:text-baseborder transition-opacity hover:opacity-80"
+              className="h-9 px-4 rounded-xl text-sm lg:text-base border transition-opacity hover:opacity-80"
               style={{ borderColor: "#e8e6e3", color: "#17191c" }}
             >
               Cancel

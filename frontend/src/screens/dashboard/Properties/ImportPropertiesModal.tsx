@@ -242,7 +242,7 @@ export default function ImportPropertiesModal({ onClose }: Props) {
             <button
               type="button"
               onClick={() => void downloadTemplate()}
-              className="self-start h-9 px-4 rounded-lg border border-[#e8e6e3] text-sm lg:text-baseinline-flex items-center gap-2 hover:bg-[#f2f0ed]"
+              className="self-start h-9 px-4 rounded-lg border border-[#e8e6e3] text-sm lg:text-base inline-flex items-center gap-2 hover:bg-[#f2f0ed]"
             >
               <Download size={14} />
               Download template

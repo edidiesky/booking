@@ -56,7 +56,7 @@ export default function TablePagination({
             onClick={() => go(page - 1)}
             disabled={page === 1 || isFetching}
             aria-label="Previous page"
-            className="h-8 px-2 rounded-lg text-sm lg:text-baseborder border-[#e8e6e3] text-[#4c4c4c] disabled:opacity-40 hover:bg-[#f2f0ed] inline-flex items-center"
+            className="h-8 px-2 rounded-lg text-sm lg:text-base border border-[#e8e6e3] text-[#4c4c4c] disabled:opacity-40 hover:bg-[#f2f0ed] inline-flex items-center"
           >
             <ChevronLeft size={14} />
           </button>
@@ -73,7 +73,7 @@ export default function TablePagination({
                 onClick={() => go(item)}
                 disabled={isFetching}
                 aria-current={item === page ? "page" : undefined}
-                className={`h-8 min-w-8 px-2 rounded-lg text-sm lg:text-baseborder ${
+                className={`h-8 min-w-8 px-2 rounded-lg text-sm lg:text-base border ${
                   item === page
                     ? "bg-[var(--color-primary)] text-white border-[#17191c]"
                     : "border-[#e8e6e3] text-[#4c4c4c] hover:bg-[#f2f0ed]"
@@ -89,7 +89,7 @@ export default function TablePagination({
             onClick={() => go(page + 1)}
             disabled={page === totalPages || isFetching}
             aria-label="Next page"
-            className="h-8 px-2 rounded-lg text-sm lg:text-baseborder border-[#e8e6e3] text-[#4c4c4c] disabled:opacity-40 hover:bg-[#f2f0ed] inline-flex items-center"
+            className="h-8 px-2 rounded-lg text-sm lg:text-base border border-[#e8e6e3] text-[#4c4c4c] disabled:opacity-40 hover:bg-[#f2f0ed] inline-flex items-center"
           >
             <ChevronRight size={14} />
           </button>

@@ -33,7 +33,7 @@ export default function InviteRoleSelect({ roles, value, onChange }: Props) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full h-10 px-3 flex items-center justify-between text-sm lg:text-baseborder rounded-lg outline-none"
+        className="w-full h-10 px-3 flex items-center justify-between text-sm lg:text-base border rounded-lg outline-none"
         style={{ borderColor: "#e8e6e3", color: "#17191c" }}
       >
         <span className="flex items-center gap-2">

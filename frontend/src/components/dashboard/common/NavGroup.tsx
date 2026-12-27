@@ -47,7 +47,7 @@ export default function NavGroup({
                 collapsed ? "justify-center" : "",
                 isActive
                   ? "bg-[var(--color-primary)] text-[var(--color-canvas)]"
-                  : " hover:bg-[var(--color-canvas)] text-[var(--color-ink)] ",
+                  : " hover:bg-[var(--color-hover)] text-[var(--color-ink)] ",
               ].join(" ")
             }
           >

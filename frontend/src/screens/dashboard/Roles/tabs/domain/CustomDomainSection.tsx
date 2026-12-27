@@ -73,7 +73,7 @@ export default function CustomDomainSection({ info }: Props) {
             value={domain}
             onChange={(e) => setDomain(e.target.value)}
             placeholder="yourstore.com"
-            className="h-10 px-3 text-sm lg:text-baseborder rounded-lg outline-none flex-1"
+            className="h-10 px-3 text-sm lg:text-base border rounded-lg outline-none flex-1"
             style={{ borderColor: "#e8e6e3", color: "#17191c" }}
           />
           <button

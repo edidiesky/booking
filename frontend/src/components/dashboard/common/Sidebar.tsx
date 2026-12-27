@@ -96,7 +96,7 @@ export default function Sidebar({
       transition={{ duration: 0.2, ease: "easeInOut" }}
       className={`hidden lg:flex flex-col shrink-0 border-r h-full py-4 px-3 overflow-hidden ${className}`}
       style={{
-        backgroundColor: "#f2f0ed",
+        backgroundColor: "#FAFAFA",
       }}
     >
       {/* Brand + collapse */}

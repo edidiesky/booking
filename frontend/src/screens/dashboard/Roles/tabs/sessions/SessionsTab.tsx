@@ -111,7 +111,7 @@ export default function SessionsTab() {
             type="button"
             onClick={() => setPending({ kind: "others", count: otherCount })}
             disabled={otherCount === 0 || isWorking}
-            className="h-9 px-3 rounded-lg border text-sm lg:text-baseinline-flex items-center gap-1.5 hover:bg-[#fafaf9] disabled:opacity-50"
+            className="h-9 px-3 rounded-lg border text-sm lg:text-base inline-flex items-center gap-1.5 hover:bg-[#fafaf9] disabled:opacity-50"
             style={{ borderColor: "var(--color-fog)", color: "var(--color-ink)" }}
           >
             <LogOut size={13} />

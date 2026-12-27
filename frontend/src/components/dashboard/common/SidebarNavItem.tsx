@@ -64,7 +64,7 @@ export default function SidebarNavItem({
           </motion.div>
           {!collapsed && (
             <span
-              className="font-medium tracking-tight text-[13px] truncate"
+              className="font-normal tracking-tight text-[13px] truncate"
               style={{ color: "inherit" }}
             >
               {label}

@@ -33,7 +33,7 @@
     --color-vivid: #0d7377;
     --color-vivid-foreground: #ffffff;
 
-    --color-surface: #F4F3F0;
+    --color-surface: #FAFAFA;
     --color-fog: #e8edf2;
     --color-hover: #edf1f5;
     --color-border: #e1e5ea;
@@ -135,7 +135,7 @@ th,
 tbody,
 td {
   font-family: "Bricolage Grotesque", sans-serif !important;
-  font-size: 14px !important;
+  font-size: 15px !important;
 }
 
 

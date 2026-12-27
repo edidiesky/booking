@@ -127,7 +127,7 @@ export default function DashboardProperties() {
             <div className="relative">
               <button
                 onClick={() => setShowImportPicker((v) => !v)}
-                className="border border-[#e8e6e3] flex rounded-xl items-center gap-2 hover:bg-[#f2f0ed] transition-colors text-[#17191c] text-sm lg:text-basep-2 bold px-6"
+                className="border border-[#e8e6e3] flex rounded-xl items-center gap-2 hover:bg-[#f2f0ed] transition-colors text-[#17191c] text-sm lg:text-base p-2 bold px-6"
               >
                 Bulk Import
               </button>
@@ -148,7 +148,7 @@ export default function DashboardProperties() {
                         setImportPropertiesOpen(true);
                         setShowImportPicker(false);
                       }}
-                      className="w-full text-left text-sm lg:text-basepx-2 py-3 rounded-lg hover:bg-[#f2f0ed] transition-colors font-medium"
+                      className="w-full text-left text-sm lg:text-base px-2 py-3 rounded-lg hover:bg-[#f2f0ed] transition-colors font-medium"
                       style={{ color: "#17191c" }}
                     >
                       New properties and room types
@@ -158,7 +158,7 @@ export default function DashboardProperties() {
                         setBulkPropertyImagesOpen(true);
                         setShowImportPicker(false);
                       }}
-                      className="w-full text-left text-sm lg:text-basepx-2 py-3 rounded-lg hover:bg-[#f2f0ed] transition-colors font-medium"
+                      className="w-full text-left text-sm lg:text-base px-2 py-3 rounded-lg hover:bg-[#f2f0ed] transition-colors font-medium"
                       style={{ color: "#17191c" }}
                     >
                       Property photos
@@ -178,7 +178,7 @@ export default function DashboardProperties() {
 
                     {properties.length === 0 ? (
                       <p
-                        className="text-sm lg:text-basepx-2 py-2"
+                        className="text-sm lg:text-base px-2 py-2"
                         style={{ color: "#a3a6af" }}
                       >
                         Add a property first.
@@ -192,7 +192,7 @@ export default function DashboardProperties() {
                               setImportPropertyId(p.id);
                               setShowImportPicker(false);
                             }}
-                            className="w-full text-left text-sm lg:text-basepx-2 py-3 rounded-lg hover:bg-[#f2f0ed] transition-colors truncate"
+                            className="w-full text-left text-sm lg:text-base px-2 py-3 rounded-lg hover:bg-[#f2f0ed] transition-colors truncate"
                             style={{ color: "#17191c" }}
                           >
                             {p.name}
@@ -207,7 +207,7 @@ export default function DashboardProperties() {
 
             <button
               onClick={handleOpenCreate}
-              className="bg-[var(--color-primary)] flex rounded-xl items-center gap-2 hover:opacity-90 text-white text-sm lg:text-basep-2 bold px-6"
+              className="bg-[var(--color-primary)] flex rounded-xl items-center gap-2 hover:opacity-90 text-white text-sm lg:text-base p-2 bold px-6"
             >
               Add Property
             </button>

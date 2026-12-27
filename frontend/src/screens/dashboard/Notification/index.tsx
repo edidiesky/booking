@@ -167,20 +167,20 @@ export default function DashboardNotifications() {
                   <tr
                     key={n.id}
                     onClick={() => !n.is_read && markRead(n.id)}
-                    className="border-b last:border-0 cursor-pointer transition-colors hover:bg-[#fafaf9]"
+                    className="border-b text-base last:border-0 cursor-pointer transition-colors hover:bg-[#fafaf9]"
                     style={{
                       borderColor: "#f2f0ed",
                       backgroundColor: n.is_read ? "transparent" : "#f8f7ff",
                     }}
                   >
                     <td className="px-5 py-3">
-                      <span>{cfg.label}</span>
+                      <div>{cfg.label}</div>
                     </td>
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-2">
-                        <span className="bold" style={{ color: "#17191c" }}>
+                        <div className="bold" style={{ color: "#17191c" }}>
                           {n.title}
-                        </span>
+                        </div>
                       </div>
                     </td>
                     <td
@@ -221,9 +221,9 @@ export default function DashboardNotifications() {
             {getPageWindow(page, totalPages).map((p, i) =>
               p === "ellipsis" ? (
                 <PaginationItem key={`e-${i}`}>
-                  <span className="px-2 text-sm" style={{ color: "#a3a6af" }}>
+                  <div className="px-2 text-sm" style={{ color: "#a3a6af" }}>
                     ...
-                  </span>
+                  </div>
                 </PaginationItem>
               ) : (
                 <PaginationItem key={p}>
