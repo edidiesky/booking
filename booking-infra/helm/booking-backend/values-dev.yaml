@@ -2,7 +2,7 @@ replicaCount: 1
 
 images:
   repository: 606754308364.dkr.ecr.us-east-1.amazonaws.com/booking-backend
-  newTag: f3d270c3454f58e1397100e86fca72deb55e5f0b
+  newTag: cd579df218f28d9b334289126f229cf8ea37a566
 
 resources:
   requests:
