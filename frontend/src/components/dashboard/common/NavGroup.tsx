@@ -44,7 +44,7 @@ export default function NavGroup({
             className={({ isActive }) =>
               [
                 "flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-base font-semibold transition-colors w-full",
-                collapsed ? "justify-center" : "",
+                collapsed ? "justify-center text-xl" : "",
                 isActive
                   ? "bg-[var(--color-primary)] text-[var(--color-canvas)]"
                   : " hover:bg-[var(--color-hover)] text-[var(--color-ink)] ",

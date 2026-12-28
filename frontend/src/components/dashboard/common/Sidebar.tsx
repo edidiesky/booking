@@ -4,8 +4,8 @@ import { ChevronsLeft, ChevronsRight, Search, SearchX } from "lucide-react";
 import NavGroup from "./NavGroup";
 import type { NavGroup as NavGroupType } from "@/types/ui";
 
-const EXPANDED_WIDTH = 240;
-const COLLAPSED_WIDTH = 72;
+const EXPANDED_WIDTH = 300;
+const COLLAPSED_WIDTH = 132;
 
 type Props = {
   groups: NavGroupType[];
@@ -94,7 +94,7 @@ export default function Sidebar({
       initial={false}
       animate={{ width: collapsed ? COLLAPSED_WIDTH : EXPANDED_WIDTH }}
       transition={{ duration: 0.2, ease: "easeInOut" }}
-      className={`hidden lg:flex flex-col shrink-0 border-r h-full py-4 px-3 overflow-hidden ${className}`}
+      className={`hidden lg:flex flex-col shrink-0 border-r h-full py-4 px-10 overflow-hidden ${className}`}
       style={{
         backgroundColor: "#FAFAFA",
       }}
@@ -118,7 +118,7 @@ export default function Sidebar({
 
           {!collapsed &&
             (typeof title === "string" ? (
-              <p className="text-base font-semibold tracking-tight text-[var(--color-ink)] truncate">
+              <p className="text-lg font-semibold tracking-tight text-[var(--color-ink)] truncate">
                 {title}
               </p>
             ) : (

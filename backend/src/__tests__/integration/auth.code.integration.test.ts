@@ -31,7 +31,7 @@ async function clearThrottle(email: string) {
   void email;
 }
 
-beforeEach(() => otpMock.mockClear());
+beforeEach(() => {otpMock.mockClear()});
 
 describe("POST /api/v1/auth/code/request", () => {
   it("202s and publishes a 6 digit code", async () => {

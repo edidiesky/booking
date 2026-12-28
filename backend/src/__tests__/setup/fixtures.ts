@@ -31,7 +31,7 @@ export function makeJwt(
   });
 }
 
-export function makeGuestToken(userId = randomUUIDv7()): string {
+export function makeGuestToken(userId: string = randomUUIDv7()): string {
   return makeJwt({ userId, userType: "guest" });
 }
 
