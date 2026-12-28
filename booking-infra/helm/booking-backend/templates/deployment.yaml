@@ -15,6 +15,8 @@ spec:
     metadata:
       labels:
         {{- include "booking-backend.selectorLabels" . | nindent 8 }}
+      annotations:
+        linkerd.io/inject: enabled
     spec:
       containers:
         - name: {{ include "booking-backend.name" . }}
