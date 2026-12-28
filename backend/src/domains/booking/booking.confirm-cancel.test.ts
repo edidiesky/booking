@@ -144,12 +144,13 @@ describe("BookingService – confirm + cancel", () => {
   let service: BookingService;
 
   beforeEach(() => {
-    {jest.clearAllMocks()};
+    jest.clearAllMocks();
     service = new BookingService();
     mockedUserRepo.findById.mockResolvedValue(makeGuest() as never);
     mockedAvailRepo.decrementAvailability.mockResolvedValue(undefined as never);
     mockedAvailRepo.incrementAvailability.mockResolvedValue(undefined as never);
     mockedAvailRepo.releaseLock.mockResolvedValue(undefined as never);
+    mockedAvailRepo.isAvailable.mockResolvedValue(true as never);
     mockedEscrowRepo.create.mockResolvedValue({
       id: "escrow-1",
       booking_id: "booking-1",
@@ -199,7 +200,7 @@ describe("BookingService – confirm + cancel", () => {
         expect.objectContaining({ bookingId: "booking-1" }),
         expect.anything(),
       );
-      expect(mockedAvailRepo.releaseLock).toHaveBeenCalledWith("session-1");
+      expect(mockedAvailRepo.releaseLock).toHaveBeenCalledWith("session-1", expect.anything());
       expect(bookingConfirmedCounter.inc).toHaveBeenCalled();
     });
 

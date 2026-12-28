@@ -25,7 +25,7 @@ jest.mock("../availability/availability.repository", () => ({
   availabilityRepository: {
     decrementAvailability: jest.fn(),
     incrementAvailability: jest.fn(),
-    releaseLock: jest.fn(async () => undefined),
+    lockRoomType: jest.fn(), isAvailable: jest.fn(async () => true), releaseLock: jest.fn(async () => undefined),
   },
 }));
 jest.mock("../tenant/tenant.repository", () => ({ tenantRepository: { findById: jest.fn() } }));
@@ -118,6 +118,7 @@ describe("BookingService — status × event table", () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    (bookingRepository.updateStatus as jest.Mock<(...args: any[]) => any>).mockResolvedValue(baseBooking("confirmed"));
   });
 
   it.each(TRANSITIONS)(

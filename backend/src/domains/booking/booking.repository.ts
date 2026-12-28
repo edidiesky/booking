@@ -94,7 +94,13 @@ function tenantBookingWhere(tenantId: string, f: TenantBookingFilters) {
   return { clause: conditions.join(" AND "), params };
 }
 
-export const bookingRepository = {
+export class BookingRepository {
+  /**
+   * @description Find a booking by ID
+   * @param {string} id - Booking ID
+   * @param {PoolClient} [client] - Transaction client
+   * @returns {Promise<Booking | null>} The booking, or null if none matched
+   */
   async findById(id: string, client?: PoolClient): Promise<Booking | null> {
   const sql = `SELECT * FROM public.booking_get_by_id($1::uuid)`;
   try {
@@ -113,9 +119,16 @@ export const bookingRepository = {
     });
     throw err;
   }
-},
+  }
 
-async findByIdForActor(
+  /**
+   * @description Find a booking only if the actor may see it
+   * @param {string} id - Booking ID
+   * @param {string} userId - User ID
+   * @param {string | null} [tenantId] - Tenant ID
+   * @returns {Promise<Booking | null>} The booking, or null if none matched
+   */
+  async findByIdForActor(
   id: string,
   userId: string,
   tenantId?: string | null,
@@ -124,7 +137,14 @@ async findByIdForActor(
     `SELECT * FROM public.booking_get_for_actor($1, $2, $3)`,
     [id, userId, tenantId ?? null],
   );
-},
+  }
+
+  /**
+   * @description Insert a pending booking
+   * @param {object} data - Booking column values
+   * @param {PoolClient} client - Transaction client
+   * @returns {Promise<Booking>} The booking
+   */
   async create(
     data: {
       tenantId: string;
@@ -192,14 +212,26 @@ async findByIdForActor(
       });
       throw err;
     }
-  },
+  }
+
+  /**
+   * @description Save the receipt URL
+   * @param {string} id - Booking ID
+   * @param {string} receiptUrl - Stored receipt URL
+   * @returns {Promise<void>} Nothing
+   */
   async updateReceiptUrl(id: string, receiptUrl: string): Promise<void> {
     await query(
       `UPDATE bookings SET receipt_url = $1, updated_at = now() WHERE id = $2`,
       [receiptUrl, id],
     );
-  },
+  }
 
+  /**
+   * @description Find a booking by its reference
+   * @param {string} ref - Booking reference
+   * @returns {Promise<Booking | null>} The booking, or null if none matched
+   */
   async findByRef(ref: string): Promise<Booking | null> {
     try {
       return await queryOne<Booking>(
@@ -210,13 +242,23 @@ async findByIdForActor(
       trackError("booking_find_failed", "booking_repository", "medium");
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Change status, optionally only from an expected status
+   * @param {string} id - Booking ID
+   * @param {BookingStatus} status - New status
+   * @param {object} [extra] - Cancellation fields to set with the status
+   * @param {PoolClient} [client] - Transaction client
+   * @param {BookingStatus} [expectedStatus] - Only update if the booking still has this status
+   * @returns {Promise<Booking | null>} The booking, or null if none matched
+   */
   async updateStatus(
     id: string,
     status: BookingStatus,
     extra?: Partial<Pick<Booking, "cancellation_reason" | "cancelled_at">>,
     client?: PoolClient,
+    expectedStatus?: BookingStatus,
   ): Promise<Booking | null> {
     const fields = ["status = $1", "updated_at = now()"];
     const values: unknown[] = [status];
@@ -232,7 +274,13 @@ async findByIdForActor(
     }
 
     values.push(id);
-    const sql = `UPDATE bookings SET ${fields.join(", ")} WHERE id = $${idx} RETURNING *`;
+    // Conditional on the status the caller read, so a concurrent change wins cleanly.
+    let guard = "";
+    if (expectedStatus) {
+      values.push(expectedStatus);
+      guard = ` AND status = $${idx + 1}`;
+    }
+    const sql = `UPDATE bookings SET ${fields.join(", ")} WHERE id = $${idx}${guard} RETURNING *`;
 
     try {
       const row = client
@@ -259,8 +307,14 @@ async findByIdForActor(
       });
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description List a guest's bookings
+   * @param {string} guestUserId - Guest user ID
+   * @param {object} [opts] - Filters and paging
+   * @returns {Promise<Booking[]>} The bookings
+   */
   async listByGuest(
     guestUserId: string,
     opts: {
@@ -308,8 +362,17 @@ async findByIdForActor(
       trackError("booking_list_failed", "booking_repository", "medium");
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description List a page of a tenant's bookings
+   * @param {string} tenantId - Tenant ID
+   * @param {BookingStatus | undefined} status - New status
+   * @param {unknown} [page] - Page number
+   * @param {unknown} [limit] - Page size
+   * @param {TenantBookingFilters} [filters] - Status, search and date filters
+   * @returns {Promise<Booking[]>} The bookings
+   */
   async listByTenant(
     tenantId: string,
     status: BookingStatus | undefined,
@@ -340,8 +403,14 @@ async findByIdForActor(
      LIMIT $${limitIdx} OFFSET $${offsetIdx}`,
       params,
     );
-  },
+  }
 
+  /**
+   * @description Count a tenant's bookings that match the filters
+   * @param {string} tenantId - Tenant ID
+   * @param {TenantBookingFilters} [filters] - Status, search and date filters
+   * @returns {Promise<number>} The count
+   */
   async countByTenant(
     tenantId: string,
     filters: TenantBookingFilters = {},
@@ -357,8 +426,13 @@ async findByIdForActor(
       trackError("booking_count_failed", "booking_repository", "low");
       throw err;
     }
-  },
+  }
 
+  /**
+   * @description Aggregate booking statistics for a tenant
+   * @param {string} tenantId - Tenant ID
+   * @returns {Promise<BookingStats>} The aggregated figures
+   */
   async getStatsForTenant(tenantId: string): Promise<BookingStats> {
     const row = await queryOne<{
       confirmed_count: string;
@@ -408,8 +482,13 @@ async findByIdForActor(
       previousMonthRevenueNgn: previous,
       revenueGrowthPct: Math.round(growthPct * 10) / 10,
     };
-  },
+  }
 
+  /**
+   * @description List bookings across all tenants
+   * @param {object} [opts] - Filters and paging
+   * @returns {Promise<Booking[]>} The bookings
+   */
   async listAllForAdmin(
     opts: { status?: BookingStatus; page?: number; limit?: number } = {},
   ): Promise<Booking[]> {
@@ -434,8 +513,14 @@ async findByIdForActor(
     ORDER BY b.created_at DESC LIMIT $1 OFFSET $2`,
       params,
     );
-  },
+  }
 
+  /**
+   * @description List bookings that fall in a date range
+   * @param {string} startDate - Start date
+   * @param {string} endDate - End date
+   * @returns {Promise<Booking[]>} The bookings
+   */
   async listForDateRange(
     startDate: string,
     endDate: string,
@@ -454,8 +539,14 @@ async findByIdForActor(
      ORDER BY b.check_in ASC`,
       [startDate, endDate],
     );
-  },
+  }
 
+  /**
+   * @description Aggregate daily revenue for a tenant
+   * @param {string} tenantId - Tenant ID
+   * @param {number} days - Number of days to cover
+   * @returns The aggregated figures
+   */
   async getRevenueTrend(
     tenantId: string,
     days: number,
@@ -489,7 +580,12 @@ async findByIdForActor(
       hostPayout: Number(r.host_payout),
       platformFee: Number(r.platform_fee),
     }));
-  },
+  }
+
+  /**
+   * @description Aggregate platform-wide booking statistics
+   * @returns The aggregated figures
+   */
   async getPlatformStats(): Promise<
     Omit<
       BookingStats,
@@ -518,8 +614,12 @@ async findByIdForActor(
       cancelledCount: Number(row?.cancelled_count ?? 0),
       pendingCount: Number(row?.pending_count ?? 0),
     };
-  },
+  }
 
+  /**
+   * @description Aggregate platform fees and host payouts
+   * @returns {Promise<{ hostPayoutNgn: number; platformFeeNgn: number }>} The platform fee and host payout totals
+   */
   async getRevenueSplitPlatformWide(): Promise<{
     hostPayoutNgn: number;
     platformFeeNgn: number;
@@ -536,8 +636,13 @@ async findByIdForActor(
       hostPayoutNgn: Number(row?.host_payout ?? 0),
       platformFeeNgn: Number(row?.platform_fee ?? 0),
     };
-  },
+  }
 
+  /**
+   * @description Aggregate daily revenue across the platform
+   * @param {number} days - Number of days to cover
+   * @returns The aggregated figures
+   */
   async getRevenueTrendPlatformWide(
     days: number,
   ): Promise<{ day: string; hostPayout: number; platformFee: number }[]> {
@@ -569,8 +674,15 @@ async findByIdForActor(
       hostPayout: Number(r.host_payout),
       platformFee: Number(r.platform_fee),
     }));
-  },
+  }
 
+  /**
+   * @description Aggregate daily performance for a property
+   * @param {string} propertyId - Property ID
+   * @param {string} tenantId - Tenant ID
+   * @param {number} days - Number of days to cover
+   * @returns The aggregated figures
+   */
   async getPropertyPerformance(
     propertyId: string,
     tenantId: string,
@@ -616,8 +728,14 @@ async findByIdForActor(
       revenueNgn: Number(r.revenue),
       avgOrderValueNgn: Number(r.avg_order_value),
     }));
-  },
+  }
 
+  /**
+   * @description Compare a property's sales with the tenant's other properties
+   * @param {string} tenantId - Tenant ID
+   * @param {string} propertyId - Property ID
+   * @returns The aggregated figures
+   */
   async getPropertySaleComparison(
     tenantId: string,
     propertyId: string,
@@ -647,5 +765,7 @@ async findByIdForActor(
         isCurrent: r.property_id === propertyId,
       })),
     );
-  },
-};
+  }
+}
+
+export const bookingRepository = new BookingRepository();

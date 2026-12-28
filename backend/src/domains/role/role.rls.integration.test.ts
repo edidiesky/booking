@@ -3,7 +3,7 @@ import { randomUUID } from "crypto";
 import { asApp, asOwner, seedBookingFor } from "../../test-support/helpers/rls";
 
 describe("database protection for role permissions", () => {
-  it("CURRENT BUG: a tenant scope can add a permission to a shared system role", async () => {
+  it("KNOWN GAP: only roleService protects system roles; the database itself does not", async () => {
     const { tenantId } = await seedBookingFor();
     const roleId = randomUUID();
     const permissionId = randomUUID();

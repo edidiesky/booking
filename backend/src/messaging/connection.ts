@@ -41,7 +41,7 @@ export const ROUTING_KEYS = {
 
 
 let _connection: amqp.ChannelModel | null = null;
-let _channel: amqp.Channel | null = null;
+let _channel: amqp.ConfirmChannel | null = null;
 
 const MAX_RETRIES = 10;
 const BASE_DELAY_MS = 1_000;
@@ -50,7 +50,7 @@ export async function connectRabbitMQ(): Promise<void> {
   for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
     try {
       _connection = await amqp.connect(process.env.RABBITMQ_URL!);
-      _channel = await _connection.createChannel();
+      _channel = await _connection.createConfirmChannel();
 
       for (const exchange of Object.values(EXCHANGES)) {
         await _channel.assertExchange(exchange, "topic", { durable: true });
@@ -88,7 +88,7 @@ export async function connectRabbitMQ(): Promise<void> {
   }
 }
 
-export function getRabbitMQChannel(): amqp.Channel {
+export function getRabbitMQChannel(): amqp.ConfirmChannel {
   if (!_channel) throw new Error("RabbitMQ channel not initialized");
   return _channel;
 }

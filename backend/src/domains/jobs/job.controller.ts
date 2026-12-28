@@ -37,10 +37,11 @@ export class JobController {
       res.write(`event: job_progress\ndata: ${JSON.stringify(payload)}\n\n`);
     };
 
+    // Subscribe first, then read. Pub/sub keeps no history, so the other order
+    // loses any update published between the read and the subscription.
+    const unsubscribe = await jobService.subscribe(jobType, jobId, send);
     const current = await jobService.getState(jobType, jobId);
     if (current) send(current);
-
-    const unsubscribe = await jobService.subscribe(jobType, jobId, send);
 
     req.on("close", () => {
       void unsubscribe();

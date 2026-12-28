@@ -112,14 +112,17 @@ describe("roleService.updateRolePermissions", () => {
     expect(resolver.invalidate).toHaveBeenCalledWith("u-9", "t-1");
   });
 
-  // System roles are shared by every tenant. permissionService refuses to edit
-  // them; this path does not, and role_permissions has no row level security.
-  it("CURRENT BUG: a tenant can rewrite a shared system role", async () => {
-    roles.findById.mockResolvedValue({ id: "sys-1", tenant_id: null, is_system: true });
+  it.each([
+    { name: "a shared system role", role: { tenant_id: null, is_system: true } },
+    { name: "another tenant's role", role: { tenant_id: "t-2", is_system: false } },
+  ])("refuses to change $name", async ({ role }) => {
+    roles.findById.mockResolvedValue({ id: "r-9", ...role });
 
-    await roleService.updateRolePermissions("sys-1", "t-1", "a-1", { permissionIds: [PERM] });
-
-    expect(links.add).toHaveBeenCalledWith("sys-1", PERM);
+    await expect(
+      roleService.updateRolePermissions("r-9", "t-1", "a-1", { permissionIds: [PERM] }),
+    ).rejects.toMatchObject({ statusCode: 403 });
+    expect(links.add).not.toHaveBeenCalled();
+    expect(links.remove).not.toHaveBeenCalled();
   });
 });
 

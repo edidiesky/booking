@@ -3,21 +3,7 @@ import { Router } from "express";
 import { authenticate, authorize, requireTenantMember } from "../../middleware/auth.middleware";
 import { requirePermission } from "../../middleware/require-permission.middleware";
 import { validate } from "../../middleware/validate.middleware";
-import {
-  CancelBookingHandler,
-  CheckInHandler,
-  CheckOutHandler,
-  GetBookingHandler,
-  GetMyBookingsHandler,
-  GetTenantBookingsHandler,
-  GetTenantBookingStatsHandler,
-  InitiateBookingHandler,
-  InternalCancelBookingHandler,
-  ExportTenantBookingsHandler,
-  TransitionBookingStatusHandler,
-  GetRevenueTrendHandler,
-  GetPropertyPerformanceHandler,
-} from "./booking.controller";
+import { bookingController } from "./booking.controller";
 
 import {
   cancelSchema,
@@ -31,9 +17,9 @@ import { requireInternalSecret } from "../../middleware/internal.middleware";
 const router = Router();
 
 // Guest
-router.post("/", authenticate, authorize("guest"), validate(initiateSchema), InitiateBookingHandler);
-router.get("/mine", authenticate, authorize("guest"), validate(listQuerySchema, "query"), GetMyBookingsHandler);
-router.patch("/:bookingId/cancel", authenticate, authorize("guest"), validate(cancelSchema), CancelBookingHandler);
+router.post("/", authenticate, authorize("guest"), validate(initiateSchema), bookingController.initiate);
+router.get("/mine", authenticate, authorize("guest"), validate(listQuerySchema, "query"), bookingController.getMine);
+router.patch("/:bookingId/cancel", authenticate, authorize("guest"), validate(cancelSchema), bookingController.cancel);
 
 // Tenant reads
 router.get(
@@ -42,42 +28,42 @@ router.get(
   requireTenantMember,
   requirePermission("booking", "read"),
   validate(tenantListQuerySchema, "query"),
-  GetTenantBookingsHandler,
+  bookingController.listForTenant,
 );
 router.get(
   "/tenant/stats",
   authenticate,
   requireTenantMember,
   requirePermission("booking", "read"),
-  GetTenantBookingStatsHandler,
+  bookingController.getTenantStats,
 );
 router.get(
   "/tenant/revenue-trend",
   authenticate,
   requireTenantMember,
   requirePermission("report", "read"),
-  GetRevenueTrendHandler,
+  bookingController.getRevenueTrend,
 );
 router.post(
   "/tenant/export",
   authenticate,
   requireTenantMember,
   requirePermission("booking", "export"),
-  ExportTenantBookingsHandler,
+  bookingController.exportForTenant,
 );
 router.get(
   "/property/:propertyId/performance",
   authenticate,
   requireTenantMember,
   requirePermission("report", "read"),
-  GetPropertyPerformanceHandler,
+  bookingController.getPropertyPerformance,
 );
 
 // Internal
-router.post("/internal/:bookingId/cancel", requireInternalSecret, InternalCancelBookingHandler);
+router.post("/internal/:bookingId/cancel", requireInternalSecret, bookingController.cancelInternal);
 
 // Shared read
-router.get("/:bookingId", authenticate, GetBookingHandler);
+router.get("/:bookingId", authenticate, bookingController.getById);
 
 // Tenant mutations
 router.patch(
@@ -85,14 +71,14 @@ router.patch(
   authenticate,
   requireTenantMember,
   requirePermission("booking", "update"),
-  CheckInHandler,
+  bookingController.checkIn,
 );
 router.patch(
   "/:bookingId/checkout",
   authenticate,
   requireTenantMember,
   requirePermission("booking", "update"),
-  CheckOutHandler,
+  bookingController.checkOut,
 );
 router.patch(
   "/:bookingId/status",
@@ -100,7 +86,7 @@ router.patch(
   requireTenantMember,
   requirePermission("booking", "approve"),
   validate(transitionStatusSchema),
-  TransitionBookingStatusHandler,
+  bookingController.transitionStatus,
 );
 
 export default router;

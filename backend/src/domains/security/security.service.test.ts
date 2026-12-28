@@ -91,9 +91,10 @@ describe("securityService OTP", () => {
     expect(users.updateById).toHaveBeenCalledWith("u-1", { is_email_verified: true }, expect.anything());
   });
 
-  it("CURRENT BUG: two_factor_enable consumes a valid code and then fails", async () => {
-    await expect(verify("two_factor_enable")).rejects.toMatchObject({ statusCode: 400 });
-    expect(redis.del).toHaveBeenCalled();
+  it("turns two factor off with a valid code", async () => {
+    await verify("two_factor_disable");
+
+    expect(users.updateById).toHaveBeenCalledWith("u-1", { two_factor_enabled: false }, expect.anything());
   });
 
   it("needs a phone number for SMS verification", async () => {

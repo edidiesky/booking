@@ -1,8 +1,4 @@
-/**
- * Characterization tests: they record what BookingService does TODAY.
- * Tests named "CURRENT BUG" assert the faulty behaviour on purpose. When the
- * bug is fixed, flip the assertion in the same commit as the fix.
- */
+/** BookingService: booking creation and payment confirmation. */
 import { describe, it, expect, jest, beforeEach } from "@jest/globals";
 import { BookingService } from "./booking.service";
 import { bookingRepository } from "./booking.repository";
@@ -11,6 +7,7 @@ import { propertyRepository } from "../property/property.repository";
 import { tenantRepository } from "../tenant/tenant.repository";
 import { escrowRepository } from "../escrow/escrow.repository";
 import { userRepository } from "../auth/auth.repository";
+import { auditEventRepository } from "../audit/auditEvent.repository";
 
 jest.mock("@booking/shared", () => ({
   withTransaction: jest.fn(async (fn: (c: object) => Promise<unknown>) => fn({ query: jest.fn() })),
@@ -59,6 +56,7 @@ const properties = propertyRepository as unknown as Mocked;
 const tenants = tenantRepository as unknown as Mocked;
 const escrow = escrowRepository as unknown as Mocked;
 const users = userRepository as unknown as Mocked;
+const audit = auditEventRepository as unknown as Mocked;
 
 const input = {
   propertyId: "prop-1", roomTypeId: "rt-1", guestUserId: "guest-1",
@@ -73,7 +71,7 @@ const pending = {
 };
 
 beforeEach(() => {
-  {jest.clearAllMocks()};
+  jest.clearAllMocks();
   properties.findPropertyById.mockResolvedValue({ id: "prop-1", tenant_id: "tenant-1", status: "active" });
   properties.findRoomTypeById.mockResolvedValue({
     id: "rt-1", property_id: "prop-1", status: "active", quantity: 5, base_price_ngn: "10000.00",
@@ -115,24 +113,42 @@ describe("BookingService.initiateBooking", () => {
 });
 
 describe("BookingService.confirmBookingByPayment", () => {
-  it("CURRENT BUG: confirms without rechecking availability", async () => {
+  it("locks, drops its own hold, rechecks, then decrements", async () => {
     await new BookingService().confirmBookingByPayment("booking-1", "tx-1");
 
-    expect(availability.isAvailable).not.toHaveBeenCalled();
-    expect(availability.lockRoomType).not.toHaveBeenCalled();
-    expect(availability.decrementAvailability).toHaveBeenCalled();
+    const order = [
+      availability.lockRoomType, availability.releaseLock, availability.isAvailable, availability.decrementAvailability,
+    ].map((m) => m!.mock.invocationCallOrder[0]!);
+    expect(order).toEqual([...order].sort((x, y) => x - y));
   });
 
-  it("CURRENT BUG: the status update is not conditional on pending_payment", async () => {
-    await new BookingService().confirmBookingByPayment("booking-1", "tx-1");
+  it("cancels and flags a refund when the room was sold while payment was pending", async () => {
+    availability.isAvailable!.mockResolvedValue(false);
+    bookings.updateStatus!.mockResolvedValue({ ...pending, status: "cancelled" });
 
-    expect(bookings.updateStatus).toHaveBeenCalledWith("booking-1", "confirmed", undefined, expect.anything());
+    const result = await new BookingService().confirmBookingByPayment("booking-1", "tx-1");
+
+    expect(result.status).toBe("cancelled");
+    expect(availability.decrementAvailability).not.toHaveBeenCalled();
+    expect(escrow.create).not.toHaveBeenCalled();
+    expect(audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({ action: "booking.refund_required" }), expect.anything(),
+    );
+  });
+
+  it("changes nothing else when the booking stopped being pending", async () => {
+    bookings.updateStatus!.mockResolvedValue(null);
+
+    await expect(new BookingService().confirmBookingByPayment("booking-1", "tx-1")).rejects.toMatchObject({
+      statusCode: 409,
+    });
+    expect(availability.decrementAvailability).not.toHaveBeenCalled();
+    expect(escrow.create).not.toHaveBeenCalled();
   });
 
   it("propagates an escrow insert failure and skips post-commit effects", async () => {
     escrow.create.mockRejectedValueOnce(new Error("duplicate key"));
 
     await expect(new BookingService().confirmBookingByPayment("booking-1", "tx-1")).rejects.toThrow("duplicate key");
-    expect(availability.releaseLock).not.toHaveBeenCalled();
   });
 });

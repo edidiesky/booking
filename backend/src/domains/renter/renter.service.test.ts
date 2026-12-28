@@ -9,7 +9,7 @@ type Mocked = Record<string, jest.Mock<(...args: any[]) => any>>;
 const repo = renterRepository as unknown as Mocked;
 const db = query as unknown as jest.Mock;
 
-beforeEach(() => {jest.clearAllMocks()});
+beforeEach(() => jest.clearAllMocks());
 
 describe("renterService", () => {
   it("counts renters with a phone and an emergency contact", async () => {
@@ -29,10 +29,19 @@ describe("renterService", () => {
   });
 
   it("scopes the occupancy lookup to the same tenant", async () => {
-    repo.findByIdForOwner.mockResolvedValue({ id: "r-1", owner_id: "tenant-1" });
+    repo.findByIdForOwner.mockResolvedValue({ id: "r-1", owner_id: "tenant-1", guest_user_id: "g-1" });
 
     await renterService.getRenterDetail("r-1", "tenant-1");
 
-    expect(db).toHaveBeenCalledWith(expect.stringContaining("b.tenant_id = $2"), ["r-1", "tenant-1"]);
+    expect(db).toHaveBeenCalledWith(expect.stringContaining("b.tenant_id = $2"), ["g-1", "tenant-1"]);
+  });
+
+  it("skips the occupancy lookup for a renter with no user account", async () => {
+    repo.findByIdForOwner.mockResolvedValue({ id: "r-1", owner_id: "tenant-1", guest_user_id: null });
+
+    const result = await renterService.getRenterDetail("r-1", "tenant-1");
+
+    expect(result.occupancy).toBeNull();
+    expect(db).not.toHaveBeenCalled();
   });
 });

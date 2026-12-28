@@ -140,10 +140,10 @@ describe("POST /api/v1/security/pin/reset", () => {
 describe("POST /api/v1/security/otp/:purpose/request", () => {
   describe("Happy Path", () => {
     /**
-     * 1. It 200s for each of the four real, confirmed valid purposes
+     * 1. It 200s for each of the real, confirmed valid purposes
      */
 
-    it.each(["email_verify", "phone_verify", "two_factor_enable", "two_factor_disable"])(
+    it.each(["email_verify", "phone_verify", "two_factor_disable"])(
       "200s for the valid purpose %s",
       async (purpose) => {
         const user = await seedUser({ userType: "guest" });
@@ -161,6 +161,15 @@ describe("POST /api/v1/security/otp/:purpose/request", () => {
      * 1. It 400s a purpose outside the real VALID_PURPOSES allowlist, confirmed directly
      *    from source, not guessed
      */
+
+    it("400s two_factor_enable, which is a TOTP flow under /auth", async () => {
+      const user = await seedUser({ userType: "guest" });
+      const token = makeJwt({ userId: user.id, userType: "guest" });
+
+      const res = await request(app).post("/api/v1/security/otp/two_factor_enable/request").set("Authorization", `Bearer ${token}`);
+
+      expect(res.status).toBe(400);
+    });
 
     it("400s an invalid purpose", async () => {
       const user = await seedUser({ userType: "guest" });

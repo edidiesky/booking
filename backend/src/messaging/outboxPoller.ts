@@ -23,7 +23,7 @@ import { outboxProcessedCounter, trackError, logger } from "@booking/shared";
 
 const POLL_INTERVAL_MS = parseInt(process.env.OUTBOX_POLL_INTERVAL_MS ?? "5000", 10);
 
-type PublisherFn = (payload: unknown) => void;
+type PublisherFn = (payload: unknown) => Promise<void>;
 
 const PUBLISHER_MAP: Record<OutboxEventType, PublisherFn> = {
   "booking.created":            publishBookingCreated    as unknown as PublisherFn,
@@ -60,7 +60,7 @@ async function pollOnce(): Promise<void> {
         await outboxRepository.incrementRetry(evt.id, WORKER_ID, `Unknown event type: ${evt.event_type}`);
         continue;
       }
-      pub(evt.payload);
+      await pub(evt.payload);
       const wrote = await outboxRepository.markProcessed(evt.id, WORKER_ID);
       if (!wrote) {
         logger.warn("outbox_marked_processed_after_lease_lost", { event: "outbox_marked_processed_after_lease_lost", id: evt.id, type: evt.event_type });

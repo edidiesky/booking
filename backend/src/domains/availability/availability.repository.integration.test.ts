@@ -71,7 +71,7 @@ describe("availabilityRepository (Postgres)", () => {
     expect(results.filter(Boolean)).toHaveLength(1);
   });
 
-  it("CURRENT BUG: decrementAvailability can drive the count below zero", async () => {
+  it("does not guard the count itself, so callers must check availability first", async () => {
     for (let i = 0; i < 2; i += 1) {
       await inTransaction((c) =>
         availabilityRepository.decrementAvailability(roomTypeId, CHECK_IN, CHECK_OUT, 1, c),
