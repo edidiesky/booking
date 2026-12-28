@@ -32,6 +32,7 @@ export async function ensureRoles(): Promise<void> {
     throw new Error("APP_DB_PASSWORD and WORKER_DB_PASSWORD must be set");
   }
 
+  
   const esc = (s: string) => s.replace(/'/g, "''");
 
   const pool = new Pool({ connectionString: url });
